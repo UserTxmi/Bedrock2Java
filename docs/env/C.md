@@ -1,6 +1,6 @@
 # ENV-01-C · DOT 03
 
-**Status: IN_REVIEW** · Observed 2026-12-18 UTC. Cloud computer only. No TECH-01, project compilation, merge, CI change or other section work.
+**Status: IN_REVIEW** (assessment complete; draft for the director, no merge). **14 PASS · 3 FAIL · 3 BLOCKED.** Observed 2026-12-18 UTC. Cloud computer only. No TECH-01, project compilation, merge, CI change or other section work.
 
 - Repository: `UserTxmi/Bedrock2Java`. Director's frozen base: `888a7ca5d3bddc158d686c53aa51ee5cc454389b`.
 - Existing head `research/env-01-c` and PR base `research/env-01` both resolved to that SHA before any write. No open matching PR was found. No branch was created.
@@ -19,11 +19,11 @@ One state per row. A mixed row is marked FAIL for a known missing required compo
 | ENV-01.04 | Memory and container limit | BLOCKED | `/proc/meminfo`: 10,206,448 KiB total; 9,606,200 KiB available at sample. AS/RSS process limits unlimited; no observable memory cgroup quota. | Snapshot only; hard provider memory limit unknown. Use conservative worker/heap limits. |
 | ENV-01.05 | Free workspace storage | PASS | `df` on workspace: 19,866,877,952 bytes available of 20,957,446,144 bytes. | Snapshot, not a reserved cache budget. |
 | ENV-01.06 | JRE and JDK | FAIL | OpenJDK 21.0.13.1. Disposable Java source ran; embedded `jdk.compiler/com.sun.tools.javac.Main` compiled a class and `java -cp` ran it (printed `ENV-JAVA-OK=7`). `javac --version` exit 127; `--release 21` via the module exit 2, `lib/ct.sym` absent. | Runtime and minimal compilation work. No complete command-line JDK/release toolchain demonstrated. Provision a full pinned JDK in cloud or CI. |
-| ENV-01.07 | Gradle or wrapper | FAIL | `gradle --version` exit 127. `git ls-tree -r --name-only <base>`: no Gradle wrapper, wrapper JAR/properties or Gradle build files. | No Gradle build tested. Supply an approved compatible wrapper/JDK in TECH-01; do not infer compatibility. |
+| ENV-01.07 | Gradle or wrapper | FAIL | `gradle --version` exit 127. No executable in PATH or examined system, SDKMAN or wrapper-cache locations (21:23:28Z); frozen Git tree contains no wrapper, wrapper JAR/properties or Gradle build files. | No distribution/version pinned; did not install an arbitrary Gradle or resolve a project. Supply an approved compatible wrapper/JDK in TECH-01. |
 | ENV-01.08 | Python | PASS | Python 3.12.16 executed arithmetic; stdlib also validated network metadata. | Available for bounded auxiliary checks. |
 | ENV-01.09 | Git | PASS | `git --version`: 2.56.1. Fresh HTTPS clone of assigned branch and detached worktree both returned the base SHA. | Native read/checkout work; authenticated push is a separate check. |
 | ENV-01.10 | Authenticated repository read and base | PASS | GitHub connector authenticated as `UserTxmi` and fetched all three assigned documents by the exact SHA. Repository public. Git `ls-remote` independently returned the same base for both requested refs. | Connector identity verified; public CLI reads alone are not proof of authentication. No separate DOT identity verified. |
-| ENV-01.11 | Isolated branch push and remote verification | BLOCKED | Native HTTPS `git push --dry-run` to the exact C ref: could not read Username with terminal prompts disabled; `gh api user` reported no CLI login. | Read access does not grant Git transport write access. Testing the authenticated connector as an alternative; see handoff. |
+| ENV-01.11 | Isolated branch push and remote verification | BLOCKED | Real `git push origin HEAD:refs/heads/research/env-01-c` exit 128: no HTTPS username available without prompting. `gh api user` indicated no login. Connector fast-forward and native readback succeeded independently (handoff). | Native authenticated push is blocked in this shell. The verified API route does not prove CLI push rights or independent credentials for three workers. |
 | ENV-01.12 | Maven Central metadata | PASS | HTTPS GET, HTTP 200; parsed XML for `org.junit.jupiter:junit-jupiter-api`, 115 versions, 4,101 bytes. | Metadata works; no Gradle graph resolution or build inferred. |
 | ENV-01.13 | Fabric Maven metadata | PASS | HTTPS GET, HTTP 200; parsed XML for `net.fabricmc:fabric-loader`, 255 versions, 9,509 bytes. | Metadata works; no pinned loader or artifact build tested. |
 | ENV-01.14 | Mojang metadata / Minecraft dependency access | PASS | HTTPS GET version manifest v2, HTTP 200; parsed JSON, located `latest.release` among 936 versions, 283,077 bytes. | Metadata only. No game binary, library graph, assets or target download; defer to TECH-01. |
@@ -40,7 +40,7 @@ All times below are UTC on 2026-12-18. These are direct worker task intervals, n
 
 | Worker marker | Start | End / checkpoint | Work observed |
 |---|---|---|---|
-| `C-WRITE` | 21:19:11 | 21:20:54 or later | Opened repository at base, cloned C, tested worktrees and created persistence marker. |
+| `C-WRITE` | 21:19:11 | 21:22:52 checkpoint; handoff continued | Opened repository at base, cloned C, tested worktrees and created persistence marker. |
 | `C-REQ-LECTURA` | 21:19:15 | 21:20:47 | Read the directives; measured resources and toolchains (21:19:47–21:20:34). |
 | `C-RED-RUNTIME` | 21:19:38 | 21:20:24 | Performed HTTPS/format and loopback/display checks (21:20:06–21:20:24). |
 
@@ -54,6 +54,8 @@ Network probes used bounded HTTPS GETs (12 s timeout, 1.5 MB cap), parsed the re
 
 ## Handoff
 
-This is the first documentation checkpoint. Publishing, isolated remote recovery and draft-PR rights are not inferred from reported repository permissions. The final handoff will record those operations only after observation.
-
-For a separately approved TECH-01, pin the target/toolchain and demonstrate a full JDK + Gradle dependency resolution and build in cloud/CI first. Use graphics-enabled CI for client checks or later director acceptance. Do not rely on direct parallel Git pushes without an authenticated transport or an explicitly accepted connector recovery route.
+- **Git write transport:** Native CLI push was attempted on the actual report commit and failed before authentication (exit 128), not a rejection by branch protection. The GitHub connector authenticated as `UserTxmi` supplied the alternative: created the reviewed blob, tree and single-parent commit, then advanced only `research/env-01-c` with the expected old SHA and `force=false`. The locally staged tree equalled the API tree; no token was copied to the shell.
+- **Recovery:** First remote checkpoint `cd095c6178c9ce09577dd2669457c9168ea8c179`. Writer HEAD = `git ls-remote` for the exact C ref. A fresh isolated single-branch clone recovered that HEAD; `cmp` matched the report byte for byte (SHA-256 `4c9e0570ea5d64f7146e4da0fce5910ae5014743b62dc22db7e2361c31a851fa`). Base-to-checkpoint diff: only `docs/env/C.md`. Observed 21:22:52Z. The final handoff commit's SHA is verified externally, not self-embedded.
+- **Draft PR rights: PASS.** [PR #3](https://github.com/UserTxmi/Bedrock2Java/pull/3) was created at 21:23:01Z as `UserTxmi`, then read back: open, draft, not merged. Base `research/env-01` ← head `research/env-01-c`; the PR file list contained only `docs/env/C.md`. No integration branch or main update.
+- **Not tested:** hard provider quotas, machine persistence after restart/re-provisioning, a complete JDK + Gradle build, target artifacts/graph resolution, Minecraft client/server or simultaneous independent authenticated Git pushes. No target was pinned at the base. A local harmless Java probe, a loopback socket and successful metadata fetches are not substitutes for these tests.
+- **Next decision:** For a separately approved TECH-01, pin the target and a complete JDK/Gradle wrapper; verify dependency resolution and compilation in cloud or CI. Use graphics-enabled CI or later director acceptance for the client. Provision least-privilege Git credentials or explicitly accept the connector route before relying on parallel writes. No TECH-01 work was started.
