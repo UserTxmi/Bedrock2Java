@@ -1,0 +1,106 @@
+# Director decisions · 2026-12-18
+
+All entries approved. A dash identifies direct instructions. Preserve the original IDs when superseding a decision. Approval of scope does not imply implementation or publication.
+
+| ID | Choice | Approved direction |
+|---|---|---|
+| D01 | C | Deliver an installable JAR, editable project and report. |
+| D02 | B | Target Fabric first with a future NeoForge adapter. |
+| D03 | B | Start with one stable Java Edition target and allow later versions. |
+| D04 | B | Start with a CLI and add a desktop application. |
+| D05 | C | Provide strict and permissive conversion modes. |
+| D06 | B | Allow external mod libraries when they improve fidelity. |
+| D07 | B | Use deterministic conversion with optional AI deferred. |
+| D08 | B | Support Linux and Windows. |
+| D09 | B | Develop publicly as open source. |
+| D10 | A | Convert one logical add-on per run, including related packs. |
+| D11 | D | Support embedded or shared compatibility components as needed. |
+| D12 | B | Maximize visual fidelity to the original. |
+| D13 | C | Support singleplayer and dedicated servers from the first playable stage. |
+| D14 | B | Provide automatic defaults and advanced configuration. |
+| D15 | B | Accept .mcaddon, .mcpack, .zip and unpacked directories. |
+| D16 | B | Reuse compatible tests, algorithms and code from Bedrock-Port-Toolkit. |
+| D17 | C | Combine direct conversion, semantic translation and runtime support. |
+| D18 | B | Design separately generated mods to coexist and detect predictable conflicts. |
+| D19 | B | Build custom runtime components only for unmet needs. |
+| D20 | B | Permit documented approximations where the mode allows them. |
+| D21 | C | Report element, component and property details with a summary. |
+| D22 | B | Prefer mature compatible libraries after technical and licensing checks. |
+| D23 | B | Prioritize stable Bedrock features, then experimental ones. |
+| D24 | B | Allow initial downloads and support subsequent cached offline builds. |
+| D25 | A | Use Java as the primary language. |
+| D26 | A | Allow Python auxiliary tooling when useful. |
+| D27 | A | Use a Gradle multi-project monorepo. |
+| D28 | A | Apply P01 before custom development. |
+| D29 | B | License the project under Apache-2.0. |
+| D30 | A | Validate the stack experimentally in TECH-01 before E01. |
+| D31 | A | Use a modular monolith, hexagonal boundaries and a compiler pipeline. |
+| D32 | C | Separate source model, intermediate representation and conversion plan. |
+| D33 | C | Organize by technical layer and content family. |
+| D34 | B | Use internal registries and modular providers. |
+| D35 | A | Version shared contracts and supply conformance tests before parallel work. |
+| D36 | B | Require equivalent outcomes and reproducible sources. Pursue binary reproducibility. |
+| D37 | B | Produce JSON, HTML and technical logs. |
+| D38 | B | Introduce modules only as needed. |
+| D39 | A | Integrate isolation and input safety from the start. |
+| D40 | A | Maintain a technical research register. |
+| D41 | A | Adopt P01–P15. |
+| D42 | A | Use English for engineering and Spanish for direction. |
+| D43 | B | Use review thresholds with justified exceptions. |
+| D44 | A | Introduce automated quality checks progressively. |
+| D45 | A | Apply T01–T14 where relevant. |
+| D46 | A | Maintain synthetic, redistributable and private test cases separately. |
+| D47 | B | Calibrate component-specific coverage targets. |
+| D48 | A | Use central diagnostics with stable codes. |
+| D49 | A | Generate editable, organized, documented projects. |
+| D50 | A | Centralize versioned dependency review. |
+| D51 | A | Record technical debt with priorities and resolution conditions. |
+| D52 | A | Measure performance from TECH-01 and set budgets later. |
+| D53 | A | Define completion at task, section and stage level. |
+| D54 | A | Maintain progressive documentation and architecture decision records. |
+| D55 | - | Delegate all technical execution to subagents. |
+| D56 | - | Use GPT Astra 6.2 Max for subagents as configured by the director. |
+| D57 | - | Limit each DOT to three simultaneous subagents including reviewers. |
+| D58 | - | Continue autonomously while authorized work remains. |
+| D59 | - | Allow routine technical decisions within scope. |
+| D60 | - | Permit online research. |
+| D61 | - | Allow tools and dependencies in the scoped environment. |
+| D62 | - | Permit task reassignment. |
+| D63 | - | Balance quality with elapsed time. |
+| D64 | - | Prefer cloud execution independent of the director's computer. |
+| D65 | A | Use cloud workers, GitHub Actions and local acceptance. |
+| D66 | A | Assess all three cloud environments before TECH-01. |
+| D67 | B | Group related tasks flexibly. |
+| D68 | A | Disable recursive delegation. |
+| D69 | A | Use dynamic scheduling. |
+| D70 | B | Require independent R3/R4 review and selective R2 review. |
+| D71 | B | Validate every section and audit in depth by risk. |
+| D72 | A | Recover autonomously and reassess failing strategies. |
+| D73 | A | Checkpoint meaningful milestones remotely. |
+| D74 | A | Provide a Spanish executive summary and an English technical report. |
+| D75 | A | Respect technical, coordinated and director-only authority boundaries. |
+| D76 | D | Name the project Bedrock2Java. |
+| D77 | A | Start independently with clean history. |
+| D78 | A | Use main, stage, section, task, fix, research and hotfix branches. |
+| D79 | B | Rotate stage integrators with CI support. |
+| D80 | B | Allow early integration without creating new sibling dependencies. |
+| D81 | A | Use one pull request per section and one per stage by default. |
+| D82 | A | Protect main strictly and control integration branches. |
+| D83 | A | Investigate distinct least-privilege GitHub identities. |
+| D84 | A | Phase CI checks by verification level. |
+| D85 | A | Deliver candidates with application, test inputs, mods, reports and Spanish instructions. |
+| D86 | A | Use SemVer independently of stage numbering. |
+| D87 | A | Use Conventional Commits with traceability. |
+| D88 | A | Keep plans in Markdown, defects in Issues and integrations in PRs. |
+| D89 | A | Push periodically at meaningful milestones. |
+| D90 | C | Tag approved stages and decide public Releases individually. |
+| D91 | A | Approve H00–H08. |
+| D92 | A | Keep the 53-stage projection flexible. |
+| D93 | A | Deliver a minimal installable conversion in E01. |
+| D94 | A | Prioritize conventional content, visuals, entities, world and dynamic systems in order. |
+| D95 | A | Retain integrated consolidation stages. |
+| D96 | A | Add a preliminary functional desktop interface after H02. |
+| D97 | A | Analyze real add-ons from E02 and increase conversion coverage progressively. |
+| D98 | A | Research proportionally under P01. |
+| D99 | A | Defer NeoForge, multi-version output, AI and public plugins beyond the 1.0 commitment. |
+| D100 | A | Reassess at milestones and on material technical evidence. |
