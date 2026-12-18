@@ -104,3 +104,28 @@ All entries approved. A dash identifies direct instructions. Preserve the origin
 | D98 | A | Research proportionally under P01. |
 | D99 | A | Defer NeoForge, multi-version output, AI and public plugins beyond the 1.0 commitment. |
 | D100 | A | Reassess at milestones and on material technical evidence. |
+| D101 | - | Accept ENV-01 with the limitations below. |
+| D102 | - | Retain DOT 01, DOT 02 and DOT 03. |
+| D103 | - | Keep cloud environments as the primary development platform. |
+| D104 | - | Allow GitHub API publication and assess scalability in TECH-01. |
+| D105 | - | Retain GitHub Actions for complementary builds and tests. |
+| D106 | - | Retain Java and Gradle. |
+| D107 | - | Investigate outstanding ENV-01 capabilities during TECH-01. |
+| D108 | - | Apply consistent evidence criteria to future investigations. |
+| D109 | - | Integrate the three reports into research/env-01 and prepare a PR to main. |
+
+## ENV-01 acceptance · 2026-12-18
+
+The director accepted the assessment. Original observations remain in [A](env/A.md), [B](env/B.md) and [C](env/C.md). The following interpretation applies to all three.
+
+- All three teams published individual reports and opened draft PRs through the connector as UserTxmi. Native CLI push was blocked. Recover from GitHub. Independent identities and large or binary updates remain unverified.
+- ENV-01.06 demonstrated runtime and minimal compiler functionality. B marked the narrower compiler check PASS. The full JDK criterion failed on all three. No Gradle build or complete dependency resolution was demonstrated.
+- ENV-01.18 demonstrated same-host persistence across turns. Persistence after a fresh environment or restart remains UNTESTED.
+- Each DOT reported three overlapping workers. Nine-way concurrency and provider CPU and memory quotas remain unconfirmed.
+- TECH-01 should test a pinned JDK and wrapper, full artifact resolution, offline replay, multi-file and binary publication, concurrency, persistence and server execution. Evaluate CI for builds and graphical checks. Reserve gameplay acceptance for the director.
+
+### D108 evidence rules
+
+Define one observable criterion per check before execution. PASS requires direct evidence of the complete criterion. FAIL records an observed unmet criterion. BLOCKED records an attempted check prevented by a missing prerequisite or permission. UNTESTED means the check has not run. Record narrower successes and fallback paths separately. Retain timestamps, sanitized evidence, impact and next action.
+
+TECH-01 execution requires a separate assignment.
