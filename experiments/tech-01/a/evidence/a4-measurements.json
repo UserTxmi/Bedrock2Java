@@ -1,0 +1,282 @@
+{
+  "artifact_verification_all_six_builds": {
+    "artifacts": {
+      "descriptor-0.1.0.jar": {
+        "bytes": 1970,
+        "sha256": "445e6a0839c9d45995723b1e33fd604b4dc83e2b435c6585de7b14891f2923e1"
+      },
+      "smoke-app-0.1.0.jar": {
+        "bytes": 1269,
+        "sha256": "46e44dac82e72caf75b5e12c705afb74fe9a042545708a01b7605a22fbafb1de"
+      },
+      "smoke-app-0.1.0.zip": {
+        "bytes": 2215776,
+        "sha256": "63574f42ddfa51a7dab88695270a32f75f7ca1a6ff63f05a12125e87bbcc19e9"
+      }
+    },
+    "bundled_dependencies": [
+      "jackson-annotations-2.23.jar",
+      "jackson-core-2.23.1.jar",
+      "jackson-databind-2.23.1.jar"
+    ],
+    "class_major": 69,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    }
+  },
+  "empty_dependency_cache_control": {
+    "criterion": "An offline build cannot retrieve an absent dependency.",
+    "diagnostic": "No cached version of com.fasterxml.jackson.core:jackson-databind:2.23.1 available for offline mode.",
+    "exit": 1,
+    "status": "PASS",
+    "utc_end": "2026-12-18T21:57:57Z",
+    "utc_start": "2026-12-18T21:57:28Z"
+  },
+  "initial_series": [
+    {
+      "cache_after": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 177970660,
+          "regular_files": 922
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "cache_before": {
+        "dependencies": {
+          "logical_bytes": 0,
+          "regular_files": 0
+        },
+        "whole_home": {
+          "logical_bytes": 0,
+          "regular_files": 0
+        },
+        "wrapper": {
+          "logical_bytes": 0,
+          "regular_files": 0
+        }
+      },
+      "elapsed_s": 58.794,
+      "exit": 0,
+      "label": "cold",
+      "largest_reaped_child_maxrss_kib": 807664,
+      "max_sampled_processes": 1,
+      "nominal_sample_interval_s": 0.2,
+      "readable_rss_samples": 290,
+      "sampled_tree_peak_rss_kib": 156020,
+      "sampling_limit": "launcher only; not a build-tree peak",
+      "utc_start": "2026-12-18T21:53:50.381+00:00"
+    },
+    {
+      "cache_after": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 178003317,
+          "regular_files": 924
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "cache_before": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 177970660,
+          "regular_files": 922
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "elapsed_s": 13.129,
+      "exit": 0,
+      "label": "warm",
+      "largest_reaped_child_maxrss_kib": 510288,
+      "max_sampled_processes": 1,
+      "nominal_sample_interval_s": 0.2,
+      "readable_rss_samples": 65,
+      "sampled_tree_peak_rss_kib": 124040,
+      "sampling_limit": "launcher only; not a build-tree peak",
+      "utc_start": "2026-12-18T21:54:49.442+00:00"
+    },
+    {
+      "cache_after": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 178033888,
+          "regular_files": 926
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "cache_before": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 178003317,
+          "regular_files": 924
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "elapsed_s": 12.826,
+      "exit": 0,
+      "label": "offline",
+      "largest_reaped_child_maxrss_kib": 520848,
+      "max_sampled_processes": 1,
+      "nominal_sample_interval_s": 0.2,
+      "readable_rss_samples": 63,
+      "sampled_tree_peak_rss_kib": 125892,
+      "sampling_limit": "launcher only; not a build-tree peak",
+      "utc_start": "2026-12-18T21:55:02.734+00:00"
+    }
+  ],
+  "repeat_with_process_stat": [
+    {
+      "cache_after": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 177970658,
+          "regular_files": 922
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "cache_before": {
+        "dependencies": {
+          "logical_bytes": 0,
+          "regular_files": 0
+        },
+        "whole_home": {
+          "logical_bytes": 0,
+          "regular_files": 0
+        },
+        "wrapper": {
+          "logical_bytes": 0,
+          "regular_files": 0
+        }
+      },
+      "elapsed_s": 58.822,
+      "exit": 0,
+      "label": "cold",
+      "largest_reaped_child_maxrss_kib": 879096,
+      "max_sampled_processes": 3,
+      "nominal_sample_interval_s": 0.2,
+      "readable_rss_samples": 291,
+      "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+      "sampled_tree_peak_rss_kib": 1166744,
+      "utc_start": "2026-12-18T21:56:32.572+00:00"
+    },
+    {
+      "cache_after": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 178003170,
+          "regular_files": 924
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "cache_before": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 177970658,
+          "regular_files": 922
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "elapsed_s": 15.904,
+      "exit": 0,
+      "label": "warm",
+      "largest_reaped_child_maxrss_kib": 515200,
+      "max_sampled_processes": 3,
+      "nominal_sample_interval_s": 0.2,
+      "readable_rss_samples": 78,
+      "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+      "sampled_tree_peak_rss_kib": 770968,
+      "utc_start": "2026-12-18T21:57:31.772+00:00"
+    },
+    {
+      "cache_after": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 178033741,
+          "regular_files": 926
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "cache_before": {
+        "dependencies": {
+          "logical_bytes": 4493943,
+          "regular_files": 71
+        },
+        "whole_home": {
+          "logical_bytes": 178003170,
+          "regular_files": 924
+        },
+        "wrapper": {
+          "logical_bytes": 170459209,
+          "regular_files": 719
+        }
+      },
+      "elapsed_s": 13.975,
+      "exit": 0,
+      "label": "offline",
+      "largest_reaped_child_maxrss_kib": 525056,
+      "max_sampled_processes": 3,
+      "nominal_sample_interval_s": 0.2,
+      "readable_rss_samples": 69,
+      "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+      "sampled_tree_peak_rss_kib": 781008,
+      "utc_start": "2026-12-18T21:57:47.869+00:00"
+    }
+  ]
+}
