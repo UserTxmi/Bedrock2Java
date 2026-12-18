@@ -14,7 +14,7 @@ JAR SHA-256 before a run. Do not publish game libraries, client assets, worlds o
 3. **REGISTRY UNIT:** in an isolated JVM, load the actual production mod via the Fabric Loader
    JUnit launcher, bootstrap the genuine Minecraft registry, assert the ID was absent, invoke its
    discovered common entrypoint, demand a lookup of exactly that ID and observe the maximum stack
-   on a real item stack. Do not start the game or a listening server. This is not a GameTest,
+   on a real item stack, then split a stack of maximum + 1 and check both resulting counts. Do not start the game or a listening server. This is not a GameTest,
    save/load, rendered model, connection or multiplayer result.
 4. **GAMETEST (server/client separate):** on an approved runner, apply Fabric's separate
    `gametest` source set and dedicated test-mod metadata to a disposable copy, **not** the

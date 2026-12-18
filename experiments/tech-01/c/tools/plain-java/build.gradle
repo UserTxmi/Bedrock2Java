@@ -1,0 +1,38 @@
+import java.security.MessageDigest
+
+// Independent diagnostic only. This is NOT the generated project's Fabric Loom build.
+plugins { id 'java' }
+version = '0.0.1'
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+
+def cacheDir = file(providers.gradleProperty('verifiedCache').get())
+def modDir = file(providers.gradleProperty('generatedProject').get())
+// Reject cache substitution: use only the 56 reviewed artifact bytes from this trial.
+def artifacts = file('classpath.sha256').readLines('UTF-8').collect { line ->
+    def (expected, name) = line.split('  ', 2)
+    if (!(name ==~ /[A-Za-z0-9_.+-]+\.jar/) || !(expected ==~ /[0-9a-f]{64}/)) {
+        throw new GradleException('Malformed pinned classpath entry')
+    }
+    def artifact = new File(cacheDir, name)
+    def digest = MessageDigest.getInstance('SHA-256')
+    artifact.withInputStream { input ->
+        def buf = new byte[65536]
+        for (int n; (n = input.read(buf)) != -1;) { digest.update(buf, 0, n) }
+    }
+    if (digest.digest().encodeHex().toString() != expected) {
+        throw new GradleException("Wrong SHA-256 for ${name}")
+    }
+    artifact
+}
+dependencies { compileOnly files(artifacts) }
+sourceSets.main.java.setSrcDirs([new File(modDir, 'src/main/java')])
+sourceSets.main.resources.setSrcDirs([new File(modDir, 'src/main/resources')])
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
