@@ -1,5 +1,7 @@
 # TECH-01 B · Section verification
 
+**R1 correction:** [Results and individual D108 evidence](research/R1.md) · [How to reproduce](README.md). The original B1–B6 results below are retained as historical observations on the earlier B commit.
+
 **Result:** Under the frozen v1 contract, a Linux JDK 25 CLI transformed two independent synthetic unpacked BP/RP pairs into exactly the required editable JSON and unmodified PNG, rejected the missing input without clobbering output, and transformed fresh unseen content without oracle access. This is evidence about **Bedrock input → payload**, not Bedrock execution, downstream Fabric emission, game compilation, gameplay or stage acceptance.
 
 - Repository: [Bedrock2Java](https://github.com/UserTxmi/Bedrock2Java); starting section and target both verified at [341a36ad1bb246c83429bcca4e02ef14f1eb56ef](https://github.com/UserTxmi/Bedrock2Java/commit/341a36ad1bb246c83429bcca4e02ef14f1eb56ef); `sha256sum -c SHA256SUMS` from the frozen TECH-01 directory matched **27/27** before implementation and again after assembly. Checksum-list SHA-256: `87c62275256cc298555b201bcface3a5ef96ab2c3ef1571da22e73cbaa3a1eea`.

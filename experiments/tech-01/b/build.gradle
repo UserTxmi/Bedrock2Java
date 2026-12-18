@@ -29,19 +29,25 @@ tasks.named('jar', Jar) {
     }
 }
 
-sourceSets {
-    // B2/B5 test programs can use their own isolated javac/classpath invocations.
-    parserProbe {
-        java.srcDirs = ['src/test/java']
-        java.include('dev/bedrock2java/tech01b/JsonPolicyTest.java')
-        compileClasspath += sourceSets.main.output + configurations.compileClasspath
-        runtimeClasspath += sourceSets.main.output + configurations.runtimeClasspath
+// Both verification programs are standalone Java mains. Compile them once in
+// the normal test source set, with Gson available only to tests.
+def gsonJar = new File(depDir, locks.comparison.path.tokenize('/').last())
+dependencies { testImplementation files(gsonJar) }
+
+def probes = [
+    jsonProbe: 'dev.bedrock2java.tech01b.JsonPolicyTest',
+    domainProbe: 'org.bedrock2java.tech01.b.domain.ItemPipelineTest'
+].collect { name, entry ->
+    tasks.register(name, JavaExec) {
+        group = 'verification'
+        dependsOn tasks.named('testClasses')
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = entry
     }
 }
-def gsonJar = new File(depDir, locks.comparison.path.tokenize('/').last())
-dependencies { parserProbeImplementation files(gsonJar) }
-tasks.register('jsonProbe', JavaExec) {
-    dependsOn tasks.named('parserProbeClasses')
-    classpath = sourceSets.parserProbe.runtimeClasspath
-    mainClass = 'dev.bedrock2java.tech01b.JsonPolicyTest'
+// No JUnit engine is declared: do not report framework discovery as a test run.
+tasks.named('test') {
+    enabled = false
+    dependsOn probes
 }
+tasks.named('check') { dependsOn probes }

@@ -75,7 +75,9 @@ def read_payload(output):
     check(output.is_dir(), "no payload directory")
     check({p.name for p in output.iterdir()} == {"item.json", "icon.png"}, "unexpected payload inventory")
     check(all(p.is_file() and not p.is_symlink() for p in output.iterdir()), "payload not regular files")
-    data = parse_json((output / "item.json").read_bytes())
+    encoded = (output / "item.json").read_bytes()
+    check(len(encoded) <= 8192, "oversized serialized item.json")
+    data = parse_json(encoded.decode("utf-8", errors="strict"))
     image = (output / "icon.png").read_bytes()
     check(set(data) == {"schema", "id", "name", "maxStackSize", "icon", "sha256"}, "wrong keys")
     check(type(data["schema"]) is int and data["schema"] == 1, "bad schema")
@@ -107,7 +109,7 @@ def missing(ctx, existing):
         (dst / "payload" / "keep.txt").write_bytes(b"do-not-clobber")
     before = snapshot(dst)
     result, _ = invoke(ctx, src, dst)
-    check(result.returncode == 2 and bool(result.stderr.strip()), "missing exit/diagnostic: " + text(result))
+    refusal(result, "TEXTURE-001", 2)
     actual = parse_json(result.stdout)
     expected = parse_json((ctx.cases / "missing/expected/failure.json").read_bytes())
     check(same_json(actual, expected), "wrong structured missing result")
@@ -133,17 +135,35 @@ def atlas(value):
     return lambda p: change_json(p / ATLAS, lambda x: x["texture_data"]["icon_ruby"].update(textures=value))
 
 
-def negative(ctx, mutator):
-    src, dst = fresh(ctx, "ruby")
-    mutator(src)
-    result, _ = invoke(ctx, src, dst)
-    check(result.returncode != 0 and bool(result.stderr.strip()), "expected diagnostic refusal: " + text(result))
-    check(b"TEXTURE-001" not in result.stderr + result.stdout, "misclassified as missing")
-    check(not snapshot(dst), "rejected case left usable output")
+def refusal(result, code, exit_code=3):
+    """Contract failures must have the expected class, status and stream, not just some error."""
+    check(result.returncode == exit_code, f"expected exit {exit_code}, got {result.returncode}: {text(result)}")
+    if exit_code != 2:
+        check(result.stdout == b"", "non-missing refusal unexpectedly wrote stdout")
     detail = parse_json(result.stderr)
-    check(isinstance(detail, dict) and re.fullmatch(r"[A-Z]+-[0-9]{3}", detail.get("code", "")),
-          "expected a structured converter diagnostic with a distinct stable code")
-    return {"exit": result.returncode, "diagnostic": detail}
+    check(isinstance(detail, dict) and detail.get("code") == code,
+          f"expected stderr code {code}, got {detail}")
+    return detail
+
+
+def negative(ctx, code, mutator):
+    src, prior = fresh(ctx, "ruby")
+    seed, existing = invoke(ctx, src, prior)
+    check(seed.returncode == 0, "could not create prior valid payload: " + text(seed))
+    read_payload(existing)
+    before = snapshot(prior)
+    mutator(src)
+    empty = prior.parent / "new-out"
+    empty.mkdir()
+    for dst in (empty, prior):
+        result, _ = invoke(ctx, src, dst)
+        detail = refusal(result, code)
+        if dst == empty:
+            check(not list(dst.iterdir()), "rejection created an output or left staging debris")
+        else:
+            check(snapshot(prior) == before and {p.name for p in prior.iterdir()} == {"payload"},
+                  "rejection changed a previously valid payload or left staging debris")
+    return {"exit": result.returncode, "diagnostic": detail, "absent_and_prior_valid_preserved": True}
 
 
 def change_manifest(field, value):
@@ -173,7 +193,8 @@ def occupied(ctx):
     (out / "icon.png").write_bytes(b"existing data")
     before = snapshot(dst)
     result, _ = invoke(ctx, src, dst)
-    check(result.returncode and snapshot(dst) == before, "overwrote existing output")
+    refusal(result, "OUTPUT-001")
+    check(snapshot(dst) == before, "overwrote existing output")
     return {"exit": result.returncode, "files_preserved": len(before)}
 
 
@@ -217,7 +238,8 @@ def missing_edit(ctx):
     change_json(src / ATLAS, lambda d: d["texture_data"]["icon_missing"].update(textures=ref))
     result, _ = invoke(ctx, src, dst)
     wanted = {"schema": 1, "status": "REJECTED", "code": "TEXTURE-001", "id": ident, "source": "RP/" + ref + ".png"}
-    check(result.returncode == 2 and same_json(parse_json(result.stdout), wanted) and result.stderr.strip(),
+    refusal(result, "TEXTURE-001", 2)
+    check(same_json(parse_json(result.stdout), wanted),
           "missing result did not reflect independently edited source")
     check(not snapshot(dst), "generated files for missing texture")
     return {"exit": result.returncode, "result": wanted}
@@ -228,8 +250,10 @@ def concurrent_valid_publish(ctx):
     right, _ = fresh(ctx, "azure")
     with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(invoke, ctx, source, dest) for source in (left, right)]
-        statuses = [f.result()[0].returncode for f in futures]
-    check(statuses.count(0) == 1, "expected exactly one winning publication: " + str(statuses))
+        results = [f.result()[0] for f in futures]
+    statuses = [res.returncode for res in results]
+    check(sorted(statuses) == [0, 3], "expected one winner and one occupied refusal: " + str(statuses))
+    refusal(results[statuses.index(3)], "OUTPUT-001")
     expected = ctx.cases / ("ruby" if statuses[0] == 0 else "azure") / "expected/payload"
     actual, image = read_payload(dest / "payload")
     check(same_json(actual, parse_json((expected / "item.json").read_bytes()))
@@ -247,8 +271,9 @@ def stable(ctx):
 
 def run(ctx):
     src, dst = fresh(ctx, "ruby")
-    oracles = [ctx.cases, ctx.cases / "ruby/expected/payload/item.json",
-               ctx.cases / "azure/expected/payload/icon.png", ctx.cases / "missing/expected/failure.json"]
+    oracles = [ctx.cases / name / "expected/payload" / file
+               for name in ("ruby", "azure") for file in ("item.json", "icon.png")]
+    oracles.append(ctx.cases / "missing/expected/failure.json")
     check(all(path.exists() for path in oracles), "host oracle does not exist; denial cannot be tested")
     details = preflight(ctx.jar, ctx.jdk, src, dst, oracles)
     checks = [
@@ -256,22 +281,22 @@ def run(ctx):
         ("ruby-golden", lambda: success(ctx, "ruby")), ("azure-golden", lambda: success(ctx, "azure")),
         ("existing-empty-dir", lambda: success(ctx, "azure", True)),
         ("missing-clean", lambda: missing(ctx, False)), ("missing-preserves", lambda: missing(ctx, True)),
-        ("wrong-rp-uuid", lambda: negative(ctx, change_manifest("uuid", "0a8bcbe4-d83e-4d84-96de-719284a547e5"))),
-        ("wrong-rp-version", lambda: negative(ctx, change_manifest("version", [2, 0, 0]))),
-        ("traversal", lambda: negative(ctx, atlas("../not-an-asset"))),
-        ("absolute-path", lambda: negative(ctx, atlas("/not-an-asset"))),
-        ("escaping-link", lambda: negative(ctx, link_texture)),
-        ("stack-zero", lambda: negative(ctx, stack(0))), ("stack-65", lambda: negative(ctx, stack(65))),
-        ("stack-text", lambda: negative(ctx, stack("16"))), ("stack-float", lambda: negative(ctx, stack(16.0))),
-        ("stack-bool", lambda: negative(ctx, stack(True))), ("duplicate-key", lambda: negative(ctx, duplicate)),
-        ("invalid-png", lambda: negative(ctx, lambda p: (p / "RP/textures/items/ruby.png").write_bytes(b"not a PNG"))),
-        ("oversized-png-dimensions", lambda: negative(ctx, lambda p:
+        ("wrong-rp-uuid", lambda: negative(ctx, "MANIFEST-001", change_manifest("uuid", "0a8bcbe4-d83e-4d84-96de-719284a547e5"))),
+        ("wrong-rp-version", lambda: negative(ctx, "MANIFEST-001", change_manifest("version", [2, 0, 0]))),
+        ("traversal", lambda: negative(ctx, "PATH-001", atlas("../not-an-asset"))),
+        ("absolute-path", lambda: negative(ctx, "PATH-001", atlas("/not-an-asset"))),
+        ("escaping-link", lambda: negative(ctx, "PATH-001", link_texture)),
+        ("stack-zero", lambda: negative(ctx, "ITEM-003", stack(0))), ("stack-65", lambda: negative(ctx, "ITEM-003", stack(65))),
+        ("stack-text", lambda: negative(ctx, "ITEM-003", stack("16"))), ("stack-float", lambda: negative(ctx, "ITEM-003", stack(16.0))),
+        ("stack-bool", lambda: negative(ctx, "ITEM-003", stack(True))), ("duplicate-key", lambda: negative(ctx, "JSON-001", duplicate)),
+        ("invalid-png", lambda: negative(ctx, "TEXTURE-002", lambda p: (p / "RP/textures/items/ruby.png").write_bytes(b"not a PNG"))),
+        ("oversized-png-dimensions", lambda: negative(ctx, "TEXTURE-002", lambda p:
             (p / "RP/textures/items/ruby.png").write_bytes(png(bytes((0, 0, 0)), width=513)))),
-        ("oversized-json-input", lambda: negative(ctx, lambda p:
+        ("oversized-json-input", lambda: negative(ctx, "LIMIT-001", lambda p:
             (p / ITEM).write_bytes((p / ITEM).read_bytes() + b" " * 262_145))),
-        ("unknown-atlas-key", lambda: negative(ctx, lambda p: change_json(p / ITEM, lambda v:
+        ("unknown-atlas-key", lambda: negative(ctx, "ATLAS-001", lambda p: change_json(p / ITEM, lambda v:
             v["minecraft:item"]["components"]["minecraft:icon"]["textures"].update(default="absent_key")))),
-        ("ambiguous-item-files", lambda: negative(ctx, lambda p:
+        ("ambiguous-item-files", lambda: negative(ctx, "INPUT-002", lambda p:
             shutil.copyfile(p / ITEM, p / "BP/items/other.json"))),
         ("edited-missing-diagnostic", lambda: missing_edit(ctx)),
         ("two-writers-no-clobber", lambda: concurrent_valid_publish(ctx)),

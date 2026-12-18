@@ -16,9 +16,8 @@ import java.util.zip.Inflater;
 /** Verify structure, CRCs and bounds before using the JDK PNG reader; the original bytes are always emitted. */
 final class PngCheck {
     static final int MAX_BYTES = 1024 * 1024;
-    private static final int MAX_EDGE = 512;
+    private static final int MAX_EDGE = 256;
     private static final byte[] SIGNATURE = {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10};
-    private static final Set<String> SIMPLE = Set.of("PLTE", "tRNS", "sRGB", "gAMA", "cHRM", "pHYs", "bKGD");
 
     private PngCheck() {}
 
@@ -71,6 +70,7 @@ final class PngCheck {
         valid(width > 0 && width <= MAX_EDGE && height > 0 && height <= MAX_EDGE, file);
         int pos = 8, chunks = 0;
         boolean sawData = false, sawEnd = false;
+        var metadata = new PngMetadata(raw);
         var compressed = new ByteArrayOutputStream();
         while (pos + 12 <= raw.length) {
             valid(++chunks <= 256, file);
@@ -83,6 +83,7 @@ final class PngCheck {
             if (pos == 8) {
                 valid(type.equals("IHDR") && n == 13, file);
             } else if (type.equals("IDAT")) {
+                valid(metadata.canStartPixels(), file);
                 sawData = true;
                 compressed.write(raw, pos + 8, n);
             } else if (type.equals("IEND")) {
@@ -90,7 +91,7 @@ final class PngCheck {
                 sawEnd = true;
             } else {
                 // Do not hand compressed text/profiles or animations to a decoder in this experiment.
-                valid(!sawData && SIMPLE.contains(type), file);
+                valid(!sawData && metadata.accept(type, buf, pos + 8, n), file);
             }
             pos += n + 12;
         }

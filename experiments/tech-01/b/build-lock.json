@@ -10,5 +10,6 @@
     {"path":"com/fasterxml/jackson/core/jackson-core/2.23.1/jackson-core-2.23.1.jar","sha256":"1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2"},
     {"path":"com/fasterxml/jackson/core/jackson-databind/2.23.1/jackson-databind-2.23.1.jar","sha256":"cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14"}
   ],
-  "comparison":{"path":"com/google/code/gson/gson/2.15.0/gson-2.15.0.jar","sha256":"96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d"}
+  "comparison":{"path":"com/google/code/gson/gson/2.15.0/gson-2.15.0.jar","sha256":"96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d"},
+  "descriptor":{"path":"com/palantir/javapoet/javapoet/0.24.0/javapoet-0.24.0.jar","sha256":"5c3e67c253150147ddd553f5ec36c5bd2febbf6d49141f7dd5871df97c73eb21"}
 }

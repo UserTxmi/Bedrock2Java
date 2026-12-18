@@ -1,0 +1,1092 @@
+{
+  "assignment": "TECH-01 B-R1.1",
+  "harness_commit": "0dda489db845481601ac4108c08ad4ca19a3d3ee",
+  "harness_tree": "22e75585a9d66a6d773ca47e3b40b0f6662d4117",
+  "platform": "Linux x86_64; private directories; bubblewrap/libseccomp; Temurin 25.0.5.1+2; Gradle 9.8.2 offline",
+  "source": "Synthetic private copies of the frozen shared cases; no sibling implementation or binary used",
+  "before": {
+    "jar_sha256": "a04992d1040a2590f0c7bead2fe0e7509b63ad3b5b8ae21e7671a36d23540266",
+    "source_commit": "9606e736feda9b982b6061234df90fc6bae0743e",
+    "source_tree": "95399b3b7aa2c73da9a31757c88f65e02407f06c",
+    "check_started_utc": "2026-12-18T23:15:09+00:00",
+    "finished_utc": "2026-12-18T23:15:39+00:00",
+    "exit": 1,
+    "checks": [
+      {
+        "check": "ruby-16",
+        "utc": "2026-12-18T23:15:09+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "azure-8",
+        "utc": "2026-12-18T23:15:10+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 165,
+          "icon_bytes": 130,
+          "input_icon_sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c"
+        }
+      },
+      {
+        "check": "stack-5",
+        "utc": "2026-12-18T23:15:11+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 163,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "stack-1",
+        "utc": "2026-12-18T23:15:11+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 163,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "stack-64",
+        "utc": "2026-12-18T23:15:12+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "stack-0",
+        "utc": "2026-12-18T23:15:12+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-003",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-003",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "stack-65",
+        "utc": "2026-12-18T23:15:13+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-003",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-003",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "name-256",
+        "utc": "2026-12-18T23:15:14+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 411,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "name-256-supplementary",
+        "utc": "2026-12-18T23:15:14+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 422,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "name-257",
+        "utc": "2026-12-18T23:15:15+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-002/empty stdout; got 0/None"
+      },
+      {
+        "check": "name-format-zwj",
+        "utc": "2026-12-18T23:15:16+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-002/empty stdout; got 0/None"
+      },
+      {
+        "check": "name-blank",
+        "utc": "2026-12-18T23:15:16+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "name-iso-control",
+        "utc": "2026-12-18T23:15:17+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "name-lone-surrogate",
+        "utc": "2026-12-18T23:15:17+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "id-160",
+        "utc": "2026-12-18T23:15:18+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 311,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "id-161",
+        "utc": "2026-12-18T23:15:19+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-001/empty stdout; got 0/None"
+      },
+      {
+        "check": "segment-101",
+        "utc": "2026-12-18T23:15:19+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-001/empty stdout; got 0/None"
+      },
+      {
+        "check": "namespace-100",
+        "utc": "2026-12-18T23:15:20+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 253,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "namespace-101",
+        "utc": "2026-12-18T23:15:20+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-001/empty stdout; got 0/None"
+      },
+      {
+        "check": "reserved-namespace-and-path",
+        "utc": "2026-12-18T23:15:21+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-001/empty stdout; got 0/None"
+      },
+      {
+        "check": "reserved-namespace-only",
+        "utc": "2026-12-18T23:15:21+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-001/empty stdout; got 0/None"
+      },
+      {
+        "check": "reserved-with-extension",
+        "utc": "2026-12-18T23:15:21+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-001/empty stdout; got 0/None"
+      },
+      {
+        "check": "reserved-nested",
+        "utc": "2026-12-18T23:15:22+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-001/empty stdout; got 0/None"
+      },
+      {
+        "check": "not-reserved",
+        "utc": "2026-12-18T23:15:22+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 177,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "trailing-dot",
+        "utc": "2026-12-18T23:15:23+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/ITEM-001/empty stdout; got 0/None"
+      },
+      {
+        "check": "empty-segment",
+        "utc": "2026-12-18T23:15:23+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-256x256",
+        "utc": "2026-12-18T23:15:24+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 762,
+          "input_icon_sha256": "4c6c6adda04deba7bc383749e068e6b964b5922cf01923568b4f8a9c4b29a4b2"
+        }
+      },
+      {
+        "check": "png-257x256",
+        "utc": "2026-12-18T23:15:24+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/TEXTURE-002/empty stdout; got 0/None"
+      },
+      {
+        "check": "png-256x257",
+        "utc": "2026-12-18T23:15:25+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/TEXTURE-002/empty stdout; got 0/None"
+      },
+      {
+        "check": "png-read-1048576-invalid-signature",
+        "utc": "2026-12-18T23:15:25+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-read-1048577",
+        "utc": "2026-12-18T23:15:27+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "LIMIT-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "LIMIT-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-256-chunks",
+        "utc": "2026-12-18T23:15:28+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 3109,
+          "input_icon_sha256": "20d483a44892ccf5ce8a520c877ef5643b60c42f03448e0f0eed08b14a440707"
+        }
+      },
+      {
+        "check": "png-257-chunks",
+        "utc": "2026-12-18T23:15:29+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-phys-valid",
+        "utc": "2026-12-18T23:15:30+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 94,
+          "input_icon_sha256": "ddfdbef62b42fe8c7ffd4f5800504eef8d6cff2923dae9672bdc30e71986e03d"
+        }
+      },
+      {
+        "check": "png-phys-duplicate",
+        "utc": "2026-12-18T23:15:31+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/TEXTURE-002/empty stdout; got 0/None"
+      },
+      {
+        "check": "png-phys-bad-unit",
+        "utc": "2026-12-18T23:15:32+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/TEXTURE-002/empty stdout; got 0/None"
+      },
+      {
+        "check": "png-zero-gamma",
+        "utc": "2026-12-18T23:15:33+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/TEXTURE-002/empty stdout; got 0/None"
+      },
+      {
+        "check": "png-invalid-srgb-intent",
+        "utc": "2026-12-18T23:15:33+00:00",
+        "status": "FAIL",
+        "observation": "absent: expected exit 3/TEXTURE-002/empty stdout; got 0/None"
+      },
+      {
+        "check": "png-valid-indexed",
+        "utc": "2026-12-18T23:15:34+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 85,
+          "input_icon_sha256": "a09691e976af201caf78b55377df2be19d64741291434a4a3e052b2cd35d53cd"
+        }
+      },
+      {
+        "check": "png-indexed-no-palette",
+        "utc": "2026-12-18T23:15:35+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "missing-clean-and-prior-valid",
+        "utc": "2026-12-18T23:15:36+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 2,
+            "stdout": {
+              "code": "TEXTURE-001",
+              "id": "b2j_test:missing",
+              "schema": 1,
+              "source": "RP/textures/items/missing.png",
+              "status": "REJECTED"
+            },
+            "stderr_code": "TEXTURE-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 2,
+            "stdout": {
+              "code": "TEXTURE-001",
+              "id": "b2j_test:missing",
+              "schema": 1,
+              "source": "RP/textures/items/missing.png",
+              "status": "REJECTED"
+            },
+            "stderr_code": "TEXTURE-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "adapter-serialized-8192-vs-8193",
+        "utc": "2026-12-18T23:15:37+00:00",
+        "status": "FAIL",
+        "observation": "encoding probe failed: Exception in thread \"main\" java.lang.AssertionError: 8193-byte publication accepted\n\tat dev.bedrock2java.tech01b.R1EncodingProbe.main(R1EncodingProbe.java:40)\n"
+      }
+    ]
+  },
+  "after": {
+    "jar_sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb",
+    "source_commit": "0dda489db845481601ac4108c08ad4ca19a3d3ee",
+    "source_tree": "22e75585a9d66a6d773ca47e3b40b0f6662d4117",
+    "check_started_utc": "2026-12-18T23:15:19+00:00",
+    "finished_utc": "2026-12-18T23:15:53+00:00",
+    "exit": 0,
+    "checks": [
+      {
+        "check": "ruby-16",
+        "utc": "2026-12-18T23:15:19+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "azure-8",
+        "utc": "2026-12-18T23:15:20+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 165,
+          "icon_bytes": 130,
+          "input_icon_sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c"
+        }
+      },
+      {
+        "check": "stack-5",
+        "utc": "2026-12-18T23:15:20+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 163,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "stack-1",
+        "utc": "2026-12-18T23:15:21+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 163,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "stack-64",
+        "utc": "2026-12-18T23:15:21+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "stack-0",
+        "utc": "2026-12-18T23:15:21+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-003",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-003",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "stack-65",
+        "utc": "2026-12-18T23:15:22+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-003",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-003",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "name-256",
+        "utc": "2026-12-18T23:15:23+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 411,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "name-256-supplementary",
+        "utc": "2026-12-18T23:15:23+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 422,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "name-257",
+        "utc": "2026-12-18T23:15:24+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "name-format-zwj",
+        "utc": "2026-12-18T23:15:24+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "name-blank",
+        "utc": "2026-12-18T23:15:25+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "name-iso-control",
+        "utc": "2026-12-18T23:15:26+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "name-lone-surrogate",
+        "utc": "2026-12-18T23:15:28+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "id-160",
+        "utc": "2026-12-18T23:15:29+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 311,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "id-161",
+        "utc": "2026-12-18T23:15:30+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "segment-101",
+        "utc": "2026-12-18T23:15:31+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "namespace-100",
+        "utc": "2026-12-18T23:15:32+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 253,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "namespace-101",
+        "utc": "2026-12-18T23:15:33+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "reserved-namespace-and-path",
+        "utc": "2026-12-18T23:15:35+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "reserved-namespace-only",
+        "utc": "2026-12-18T23:15:36+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "reserved-with-extension",
+        "utc": "2026-12-18T23:15:37+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "reserved-nested",
+        "utc": "2026-12-18T23:15:38+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "not-reserved",
+        "utc": "2026-12-18T23:15:39+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 177,
+          "icon_bytes": 130,
+          "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+        }
+      },
+      {
+        "check": "trailing-dot",
+        "utc": "2026-12-18T23:15:39+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "empty-segment",
+        "utc": "2026-12-18T23:15:40+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "ITEM-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-256x256",
+        "utc": "2026-12-18T23:15:41+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 762,
+          "input_icon_sha256": "4c6c6adda04deba7bc383749e068e6b964b5922cf01923568b4f8a9c4b29a4b2"
+        }
+      },
+      {
+        "check": "png-257x256",
+        "utc": "2026-12-18T23:15:42+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-256x257",
+        "utc": "2026-12-18T23:15:42+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-read-1048576-invalid-signature",
+        "utc": "2026-12-18T23:15:43+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-read-1048577",
+        "utc": "2026-12-18T23:15:44+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "LIMIT-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "LIMIT-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-256-chunks",
+        "utc": "2026-12-18T23:15:45+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 3109,
+          "input_icon_sha256": "20d483a44892ccf5ce8a520c877ef5643b60c42f03448e0f0eed08b14a440707"
+        }
+      },
+      {
+        "check": "png-257-chunks",
+        "utc": "2026-12-18T23:15:45+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-phys-valid",
+        "utc": "2026-12-18T23:15:46+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 94,
+          "input_icon_sha256": "ddfdbef62b42fe8c7ffd4f5800504eef8d6cff2923dae9672bdc30e71986e03d"
+        }
+      },
+      {
+        "check": "png-phys-duplicate",
+        "utc": "2026-12-18T23:15:46+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-phys-bad-unit",
+        "utc": "2026-12-18T23:15:47+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-zero-gamma",
+        "utc": "2026-12-18T23:15:48+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-invalid-srgb-intent",
+        "utc": "2026-12-18T23:15:48+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "png-valid-indexed",
+        "utc": "2026-12-18T23:15:49+00:00",
+        "status": "PASS",
+        "observation": {
+          "item_bytes": 164,
+          "icon_bytes": 85,
+          "input_icon_sha256": "a09691e976af201caf78b55377df2be19d64741291434a4a3e052b2cd35d53cd"
+        }
+      },
+      {
+        "check": "png-indexed-no-palette",
+        "utc": "2026-12-18T23:15:50+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 3,
+            "code": "TEXTURE-002",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "missing-clean-and-prior-valid",
+        "utc": "2026-12-18T23:15:50+00:00",
+        "status": "PASS",
+        "observation": {
+          "absent": {
+            "exit": 2,
+            "stdout": {
+              "code": "TEXTURE-001",
+              "id": "b2j_test:missing",
+              "schema": 1,
+              "source": "RP/textures/items/missing.png",
+              "status": "REJECTED"
+            },
+            "stderr_code": "TEXTURE-001",
+            "output_unchanged": true
+          },
+          "valid": {
+            "exit": 2,
+            "stdout": {
+              "code": "TEXTURE-001",
+              "id": "b2j_test:missing",
+              "schema": 1,
+              "source": "RP/textures/items/missing.png",
+              "status": "REJECTED"
+            },
+            "stderr_code": "TEXTURE-001",
+            "output_unchanged": true
+          }
+        }
+      },
+      {
+        "check": "adapter-serialized-8192-vs-8193",
+        "utc": "2026-12-18T23:15:52+00:00",
+        "status": "PASS",
+        "observation": {
+          "scope": "direct publication adapter with synthetic Plans",
+          "observation": "8192 bytes accepted; 8193 bytes refused with LIMIT-001; valid output unchanged"
+        }
+      }
+    ]
+  }
+}

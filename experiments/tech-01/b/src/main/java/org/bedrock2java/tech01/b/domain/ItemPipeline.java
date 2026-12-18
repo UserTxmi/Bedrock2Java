@@ -18,6 +18,11 @@ public final class ItemPipeline {
     private static final String ROOT = "/minecraft:item";
     private static final String COMPONENTS = ROOT + "/components/";
     private static final Pattern ID = Pattern.compile("[a-z0-9._-]+:[a-z0-9/._-]+");
+    // R1 bounds apply to the emitted identifier, not the input file's spelling.
+    private static final int MAX_ID_CHARS = 160;
+    private static final int MAX_ID_PART = 100;
+    private static final int MAX_NAME_POINTS = 256;
+    private static final Pattern DEVICE_STEM = Pattern.compile("con|prn|aux|nul|com[1-9]|lpt[1-9]");
     private static final Pattern PATH_PART = Pattern.compile("[a-zA-Z0-9._-]+");
 
     private ItemPipeline() {}
@@ -98,9 +103,20 @@ public final class ItemPipeline {
     }
 
     private static boolean validId(String id) {
-        if (id == null || id.length() > 255 || !ID.matcher(id).matches()) return false;
-        int split = id.indexOf(':');
-        return safePath(id.substring(0, split)) && safePath(id.substring(split + 1));
+        if (id == null || id.length() > MAX_ID_CHARS || !ID.matcher(id).matches()) return false;
+        // The pattern above admits only ASCII and exactly one colon; retain empty path segments for rejection.
+        for (String component : id.split("[:/]", -1)) {
+            if (component.isEmpty() || component.length() > MAX_ID_PART || component.endsWith(".")) return false;
+            int dot = component.indexOf('.');
+            String stem = dot < 0 ? component : component.substring(0, dot);
+            if (DEVICE_STEM.matcher(stem).matches()) return false;
+        }
+        return true;
+    }
+
+    private static boolean validDisplayName(String name) {
+        return plainText(name) && name.codePointCount(0, name.length()) <= MAX_NAME_POINTS
+                && name.codePoints().noneMatch(cp -> Character.getType(cp) == Character.FORMAT);
     }
 
     private static void require(boolean ok, String code, Source source, Origin origin, String message)
@@ -131,8 +147,8 @@ public final class ItemPipeline {
         var name = new Origin(source.itemFile(), COMPONENTS + "minecraft:display_name/value");
         var stack = new Origin(source.itemFile(), COMPONENTS + "minecraft:max_stack_size");
         var icon = new Origin(source.itemFile(), COMPONENTS + "minecraft:icon/textures/default");
-        require(validId(source.identifier()), "ITEM-001", source, id, "Invalid namespaced lowercase item ID");
-        require(plainText(source.name()), "ITEM-002", source, name, "Expected a nonblank plain display name");
+        require(validId(source.identifier()), "ITEM-001", source, id, "Item ID is outside the experimental portable ID profile");
+        require(validDisplayName(source.name()), "ITEM-002", source, name, "Expected a plain nonblank name of at most 256 Unicode code points");
         require(source.maxStackSize() >= 1 && source.maxStackSize() <= 64, "ITEM-003", source, stack,
                 "Maximum stack size must be an integer from 1 through 64");
         require(plainText(source.iconKey()), "ATLAS-001", source, icon, "Expected an item icon key");

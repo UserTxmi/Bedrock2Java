@@ -74,7 +74,7 @@ def run_child(jar, jdk, source, destination, label, command=None):
 def preflight(jar, jdk, source, destination, oracles):
     """Verify exactly the same mounts and filter before any converter invocation."""
     script = """
-import errno, os, socket, sys
+import errno, json, os, socket, sys
 for name in sys.argv[1:]:
     try:
         fd = os.open(name, os.O_RDONLY)
@@ -83,15 +83,20 @@ for name in sys.argv[1:]:
     else:
         os.close(fd)
         raise SystemExit('unexpectedly opened: oracle or repository')
-assert os.path.isfile('/run-check/input/BP/manifest.json')
-assert os.path.isfile('/app/converter.jar')
+with open('/run-check/input/BP/manifest.json', 'rb') as manifest:
+    if not isinstance(json.load(manifest), dict):
+        raise SystemExit('allowed input manifest was not readable JSON')
+with open('/app/converter.jar', 'rb') as archive:
+    if archive.read(4) != bytes((80, 75, 3, 4)):
+        raise SystemExit('allowed JAR was not readable ZIP data')
 try:
     socket.socket()
 except OSError as ex:
-    assert ex.errno == errno.EPERM
+    if ex.errno != errno.EPERM:
+        raise
 else:
     raise SystemExit('socket unexpectedly allowed')
-print('oracle absent; intended files present; socket creation denied')
+print('oracle absent; both allowed files opened and read; socket creation denied')
 """
     result = run_child(jar, jdk, source, destination, "check",
                        ["/usr/bin/python3", "-c", script, *map(str, oracles)])

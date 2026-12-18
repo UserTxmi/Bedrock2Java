@@ -9,6 +9,7 @@ from pathlib import Path
 import platform
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 from urllib.request import urlopen
@@ -58,11 +59,36 @@ def install(cache, key, offline):
     return home
 
 
+def verify(jar, jdk, deps, env):
+    """Run remaining suites. Require actual nonempty per-check evidence, not only exit 0."""
+    poet = deps / Path(LOCK["descriptor"]["path"]).name
+    with tempfile.TemporaryDirectory(prefix="b2j-descriptor-") as tmp:
+        subprocess.run(["sh", "research/javapoet/run.sh", str(poet), str(Path(tmp) / "output")],
+                       cwd=HERE, env=env, check=True)
+    cases = HERE.parents[2] / "docs/research/TECH-01/shared/cases"
+    suites = [
+        ("artifact", [str(jar)], {"no-comparison-or-generation-libraries", "executable-manifest"}),
+        ("blackbox", ["--jdk", str(jdk), "--jar", str(jar), "--cases", str(cases)],
+         {"isolation-preflight", "ruby-golden", "azure-golden", "missing-clean", "two-writers-no-clobber"}),
+    ]
+    for suite, args, required in suites:
+        result = subprocess.run([sys.executable, "-B", f"tests/{suite}.py", *args], cwd=HERE, env=env,
+                                stdout=subprocess.PIPE, text=True, check=False)
+        print(result.stdout, end="", flush=True)
+        result.check_returncode()  # Includes fail-closed isolation preflight.
+        rows = json.loads(result.stdout)["checks"]
+        names = {r["check"] for r in rows}
+        if len(rows) != len(names) or not required <= names or not all(r["status"] == "PASS" for r in rows):
+            raise SystemExit(f"{suite}: incomplete, duplicate or unsuccessful verification")
+        print(f"PASS: {suite}: {len(rows)} individual checks", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", required=True, type=Path, help="private B-only tool/cache directory")
     parser.add_argument("--offline", action="store_true", help="deny any dependency download by this bootstrap")
     parser.add_argument("--probe", action="store_true", help="also run Jackson/Gson comparison tests")
+    parser.add_argument("--verify", action="store_true", help="execute the five B verification suites, not just compile")
     args = parser.parse_args()
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         parser.error("bootstrap pinned for Linux x86_64; no Windows toolchain claimed")
@@ -76,7 +102,12 @@ def main():
         jdk = install(cache, "java", args.offline)
         gradle = install(cache, "gradle", args.offline)
         deps = cache / "deps"
-        for spec in LOCK["json"] + ([LOCK["comparison"]] if args.probe else []):
+        specs = list(LOCK["json"])
+        if args.probe or args.verify:
+            specs.append(LOCK["comparison"])
+        if args.verify:
+            specs.append(LOCK["descriptor"])
+        for spec in specs:
             name = spec["path"].split("/")[-1]
             checked(deps / name, LOCK["maven"] + spec["path"], spec["sha256"], args.offline)
     # Never run build logic from an input pack. This Gradle project has no network repositories.
@@ -84,12 +115,17 @@ def main():
     env["PATH"] = str(jdk / "bin") + os.pathsep + env.get("PATH", "")
     project_cache = hashlib.sha256(str(HERE).encode()).hexdigest()[:16]
     command = [str(gradle / "bin/gradle"), "--offline", "--no-daemon", "--console=plain", "--max-workers=2",
-               "--project-cache-dir", str(cache / ("project-" + project_cache)), "-Pb2jDeps=" + str(deps),
-               "jar"]
-    if args.probe:
+               "--project-cache-dir", str(cache / ("project-" + project_cache)), "-Pb2jDeps=" + str(deps)]
+    if args.verify:
+        command.append("--rerun-tasks")
+    command.extend(["compileTestJava", "check", "build"] if args.verify else ["jar"])
+    if args.probe and not args.verify:
         command.append("jsonProbe")
     subprocess.run(command, cwd=HERE, env=env, check=True)
-    print(HERE / "build/libs/converter.jar")
+    jar = HERE / "build/libs/converter.jar"
+    if args.verify:
+        verify(jar, jdk, deps, env)
+    print(jar)
 
 
 if __name__ == "__main__":
