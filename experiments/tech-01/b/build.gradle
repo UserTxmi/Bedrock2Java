@@ -1,0 +1,47 @@
+plugins { id 'java' }
+
+def locks = new groovy.json.JsonSlurper().parse(file('build-lock.json'))
+def depDir = new File(providers.gradleProperty('b2jDeps').get())
+def artifacts = locks.json.collect { new File(depDir, it.path.tokenize('/').last()) }
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+dependencies { implementation files(artifacts) }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(25)
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = 'converter.jar'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    manifest.attributes('Main-Class': 'dev.bedrock2java.tech01b.Converter', 'Multi-Release': 'true')
+    artifacts.each { lib ->
+        from(zipTree(lib)) {
+            include 'com/**', 'META-INF/versions/*/com/**', 'META-INF/services/**'
+        }
+        from(zipTree(lib)) {
+            include 'META-INF/*LICENSE*', 'META-INF/*NOTICE*'
+            eachFile { d -> d.path = "META-INF/third-party/${lib.name}/${d.name}" }
+            includeEmptyDirs = false
+        }
+    }
+}
+
+sourceSets {
+    // B2/B5 test programs can use their own isolated javac/classpath invocations.
+    parserProbe {
+        java.srcDirs = ['src/test/java']
+        java.include('dev/bedrock2java/tech01b/JsonPolicyTest.java')
+        compileClasspath += sourceSets.main.output + configurations.compileClasspath
+        runtimeClasspath += sourceSets.main.output + configurations.runtimeClasspath
+    }
+}
+def gsonJar = new File(depDir, locks.comparison.path.tokenize('/').last())
+dependencies { parserProbeImplementation files(gsonJar) }
+tasks.register('jsonProbe', JavaExec) {
+    dependsOn tasks.named('parserProbeClasses')
+    classpath = sourceSets.parserProbe.runtimeClasspath
+    mainClass = 'dev.bedrock2java.tech01b.JsonPolicyTest'
+}
