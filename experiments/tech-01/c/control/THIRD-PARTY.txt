@@ -1,0 +1,10 @@
+Fabric Example Mod (FabricMC), revision 2ae3675a718835ca03da63c7d5da92766e26ddbb,
+https://github.com/FabricMC/fabric-example-mod, CC0-1.0. Gradle settings adapted.
+
+Gradle Wrapper and launch scripts (Gradle, Inc.), Apache License 2.0.
+https://github.com/gradle/gradle/tree/v9.8.2
+The LICENSE.txt file contains the Apache License, Version 2.0.
+The original launch-script notices are preserved. The original wrapper JAR is unmodified.
+
+Minecraft is a separately resolved, non-redistributed build input; no Minecraft
+binary, game assets or game source are bundled by the experiment.

@@ -1,0 +1,9 @@
+Bedrock2Java TECH-01 section C emitter experiment, project license Apache-2.0.
+Included in the emitter JAR only (not runtime dependencies of a generated mod):
+- FasterXML jackson-core 2.23.1, Apache-2.0. All upstream LICENSE and NOTICE resources,
+  including the embedded numeric libraries' terms, are retained under META-INF/licenses/jackson-core/.
+  https://github.com/FasterXML/jackson-core
+- Palantir JavaPoet 0.24.0 (derived from Square JavaPoet), Apache-2.0.
+  https://github.com/palantir/javapoet ; license under META-INF/licenses/javapoet/LICENSE.
+The trusted wrapper/template is distributed with separate LICENSE.txt and THIRD-PARTY.txt inside template/.
+No Minecraft binaries or assets are included. Synthetic input icons are copied at generation time.
