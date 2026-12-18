@@ -10,6 +10,7 @@ import struct
 import tempfile
 import time
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -40,11 +41,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def png(pixel):
+def png(pixel, width=1):
     def chunk(tag, data):
         return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
-    hdr = struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)
-    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", hdr) + chunk(b"IDAT", zlib.compress(b"\0" + pixel)) + chunk(b"IEND", b"")
+    hdr = struct.pack(">IIBBBBB", width, 1, 8, 2, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", hdr) + chunk(b"IDAT", zlib.compress(b"\0" + pixel * width)) + chunk(b"IEND", b"")
 
 
 def snapshot(directory):
@@ -139,7 +140,10 @@ def negative(ctx, mutator):
     check(result.returncode != 0 and bool(result.stderr.strip()), "expected diagnostic refusal: " + text(result))
     check(b"TEXTURE-001" not in result.stderr + result.stdout, "misclassified as missing")
     check(not snapshot(dst), "rejected case left usable output")
-    return {"exit": result.returncode, "diagnostic": text(result)}
+    detail = parse_json(result.stderr)
+    check(isinstance(detail, dict) and re.fullmatch(r"[A-Z]+-[0-9]{3}", detail.get("code", "")),
+          "expected a structured converter diagnostic with a distinct stable code")
+    return {"exit": result.returncode, "diagnostic": detail}
 
 
 def change_manifest(field, value):
@@ -205,6 +209,35 @@ def dynamic(ctx, compound):
     return {"id": actual["id"], "name": actual["name"], "stack": actual["maxStackSize"], "sha256": actual["sha256"]}
 
 
+def missing_edit(ctx):
+    src, dst = fresh(ctx, "missing")
+    ident = "x" + ctx.nonce + ":p"
+    ref = "textures/items/icon_" + ctx.nonce
+    change_json(src / ITEM, lambda d: d["minecraft:item"]["description"].update(identifier=ident))
+    change_json(src / ATLAS, lambda d: d["texture_data"]["icon_missing"].update(textures=ref))
+    result, _ = invoke(ctx, src, dst)
+    wanted = {"schema": 1, "status": "REJECTED", "code": "TEXTURE-001", "id": ident, "source": "RP/" + ref + ".png"}
+    check(result.returncode == 2 and same_json(parse_json(result.stdout), wanted) and result.stderr.strip(),
+          "missing result did not reflect independently edited source")
+    check(not snapshot(dst), "generated files for missing texture")
+    return {"exit": result.returncode, "result": wanted}
+
+
+def concurrent_valid_publish(ctx):
+    left, dest = fresh(ctx, "ruby")
+    right, _ = fresh(ctx, "azure")
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(invoke, ctx, source, dest) for source in (left, right)]
+        statuses = [f.result()[0].returncode for f in futures]
+    check(statuses.count(0) == 1, "expected exactly one winning publication: " + str(statuses))
+    expected = ctx.cases / ("ruby" if statuses[0] == 0 else "azure") / "expected/payload"
+    actual, image = read_payload(dest / "payload")
+    check(same_json(actual, parse_json((expected / "item.json").read_bytes()))
+          and image == (expected / "icon.png").read_bytes(), "mixed or incomplete winning payload")
+    check({p.name for p in dest.iterdir()} == {"payload"}, "unexpected staging residue")
+    return {"exits": statuses, "pair_from": actual["id"]}
+
+
 def stable(ctx):
     first = success(ctx, "azure")
     second = success(ctx, "azure")
@@ -216,6 +249,7 @@ def run(ctx):
     src, dst = fresh(ctx, "ruby")
     oracles = [ctx.cases, ctx.cases / "ruby/expected/payload/item.json",
                ctx.cases / "azure/expected/payload/icon.png", ctx.cases / "missing/expected/failure.json"]
+    check(all(path.exists() for path in oracles), "host oracle does not exist; denial cannot be tested")
     details = preflight(ctx.jar, ctx.jdk, src, dst, oracles)
     checks = [
         ("isolation-preflight", lambda: details),
@@ -231,6 +265,16 @@ def run(ctx):
         ("stack-text", lambda: negative(ctx, stack("16"))), ("stack-float", lambda: negative(ctx, stack(16.0))),
         ("stack-bool", lambda: negative(ctx, stack(True))), ("duplicate-key", lambda: negative(ctx, duplicate)),
         ("invalid-png", lambda: negative(ctx, lambda p: (p / "RP/textures/items/ruby.png").write_bytes(b"not a PNG"))),
+        ("oversized-png-dimensions", lambda: negative(ctx, lambda p:
+            (p / "RP/textures/items/ruby.png").write_bytes(png(bytes((0, 0, 0)), width=513)))),
+        ("oversized-json-input", lambda: negative(ctx, lambda p:
+            (p / ITEM).write_bytes((p / ITEM).read_bytes() + b" " * 262_145))),
+        ("unknown-atlas-key", lambda: negative(ctx, lambda p: change_json(p / ITEM, lambda v:
+            v["minecraft:item"]["components"]["minecraft:icon"]["textures"].update(default="absent_key")))),
+        ("ambiguous-item-files", lambda: negative(ctx, lambda p:
+            shutil.copyfile(p / ITEM, p / "BP/items/other.json"))),
+        ("edited-missing-diagnostic", lambda: missing_edit(ctx)),
+        ("two-writers-no-clobber", lambda: concurrent_valid_publish(ctx)),
         ("occupied-output", lambda: occupied(ctx)), ("unseen-stack", lambda: dynamic(ctx, False)),
         ("unseen-compound", lambda: dynamic(ctx, True)), ("clean-path-repeat", lambda: stable(ctx)),
     ]

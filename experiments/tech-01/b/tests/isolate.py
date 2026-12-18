@@ -76,8 +76,13 @@ def preflight(jar, jdk, source, destination, oracles):
     script = """
 import errno, os, socket, sys
 for name in sys.argv[1:]:
-    if os.path.exists(name):
-        raise SystemExit('unexpectedly mounted: oracle or repository')
+    try:
+        fd = os.open(name, os.O_RDONLY)
+    except FileNotFoundError:
+        pass
+    else:
+        os.close(fd)
+        raise SystemExit('unexpectedly opened: oracle or repository')
 assert os.path.isfile('/run-check/input/BP/manifest.json')
 assert os.path.isfile('/app/converter.jar')
 try:

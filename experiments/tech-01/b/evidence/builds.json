@@ -1,0 +1,23 @@
+[
+  {
+    "name": "clean-1",
+    "exit": 0,
+    "seconds": 11.127,
+    "maxrss_kib": 503944,
+    "jar_sha256": "a04992d1040a2590f0c7bead2fe0e7509b63ad3b5b8ae21e7671a36d23540266"
+  },
+  {
+    "name": "clean-2",
+    "exit": 0,
+    "seconds": 10.677,
+    "maxrss_kib": 496032,
+    "jar_sha256": "a04992d1040a2590f0c7bead2fe0e7509b63ad3b5b8ae21e7671a36d23540266"
+  },
+  {
+    "name": "warm",
+    "exit": 0,
+    "seconds": 7.947,
+    "maxrss_kib": 422496,
+    "jar_sha256": "a04992d1040a2590f0c7bead2fe0e7509b63ad3b5b8ae21e7671a36d23540266"
+  }
+]
