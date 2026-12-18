@@ -1,0 +1,137 @@
+name: TECH-01 Loom control R1
+
+on:
+  push:
+    branches: ['ci/tech-01-loom-control-r1']
+
+permissions: {}
+
+jobs:
+  control:
+    if: >-
+      github.repository == 'UserTxmi/Bedrock2Java' &&
+      github.actor == 'UserTxmi' && github.event.created &&
+      !github.event.deleted && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE: f4da03d517f14aa7b281793851d9c8a78de83f92
+      CONTROL_TREE: 03e6f0a4548841e71befd81596d1193fcd8f0999
+    steps:
+      - name: Verify immutable public source and extract only the control
+        run: |
+          set -euo pipefail
+          LAB="${RUNNER_TEMP:?}/loom-control"
+          umask 077
+          mkdir "$LAB"
+          cd "$LAB"
+          mkdir home gradle jdk project
+          test "$(uname -sm)" = 'Linux x86_64'
+          date -u +%FT%TZ
+          printf 'workflow=%s source=%s tree=%s cpus=%s\n' "$GITHUB_SHA" "$SOURCE" "$CONTROL_TREE" "$(nproc)"
+          free -m
+          df -Pm .
+          git init -q --bare source.git
+          export GIT_DIR="$LAB/source.git" GIT_TERMINAL_PROMPT=0
+          git fetch -q --no-tags --depth=1 https://github.com/UserTxmi/Bedrock2Java.git "$SOURCE"
+          test "$(git rev-parse FETCH_HEAD)" = "$SOURCE"
+          test "$(git rev-parse "$SOURCE:experiments/tech-01/c/control")" = "$CONTROL_TREE"
+          git archive --format=tar "$CONTROL_TREE" | tar -xf - -C project
+          cd project
+          test -x gradlew
+          echo '3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+          grep -Fxq 'distributionUrl=https\://services.gradle.org/distributions/gradle-9.8.2-bin.zip' gradle/wrapper/gradle-wrapper.properties
+          grep -Fxq 'distributionSha256Sum=21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607' gradle/wrapper/gradle-wrapper.properties
+
+      - name: Verify full Temurin and probe the local UNIX channel used by Loom
+        run: |
+          set -euo pipefail
+          LAB="${RUNNER_TEMP:?}/loom-control"
+          umask 077
+          cd "$LAB"
+          curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 300 -o jdk.tar.gz \
+            'https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz'
+          echo '760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0  jdk.tar.gz' | sha256sum -c -
+          tar -xzf jdk.tar.gz --strip-components=1 --no-same-owner -C jdk
+          jdk/bin/java -version
+          jdk/bin/javac -version
+          cat > LocalChannel.java <<'JAVA'
+          import java.net.StandardProtocolFamily;
+          import java.nio.channels.ServerSocketChannel;
+          class LocalChannel {
+              public static void main(String[] args) throws Exception {
+                  try (var channel = ServerSocketChannel.open(StandardProtocolFamily.UNIX)) {
+                      if (!channel.isOpen()) throw new IllegalStateException();
+                      System.out.println("AF_UNIX open OK; no bind or listener");
+                  }
+              }
+          }
+          JAVA
+          jdk/bin/java LocalChannel.java
+
+      - name: Build unchanged control and inspect each JAR without starting Minecraft
+        run: |
+          set -euo pipefail
+          LAB="${RUNNER_TEMP:?}/loom-control"
+          umask 077
+          cd "$LAB/project"
+          for phase in cold warm offline; do
+            flags=()
+            if [[ "$phase" == offline ]]; then flags+=(--offline); fi
+            printf 'phase=%s start=%s\n' "$phase" "$(date -u +%FT%TZ)"
+            log="$LAB/$phase.log"
+            status=0
+            /usr/bin/time -o "$LAB/$phase.time" -f 'wall_s=%e maxrss_kib=%M exit=%x' \
+              env -i HOME="$LAB/home" PATH="$LAB/jdk/bin:/usr/bin:/bin" LANG=C.UTF-8 \
+              JAVA_HOME="$LAB/jdk" GRADLE_USER_HOME="$LAB/gradle" \
+              ./gradlew "${flags[@]}" --no-daemon --console=plain clean build >"$log" 2>&1 || status=$?
+            cat "$LAB/$phase.time"
+            printf 'log_sha256=%s\n' "$(sha256sum "$log" | cut -d' ' -f1)"
+            df -Pm .
+            if (( status != 0 )); then
+              reason=unclassified
+              if grep -Eqi 'UnixDomainSocketsSupported|AF_UNIX|Operation not permitted' "$log"; then reason=platform_or_permission
+              elif grep -Eqi 'No space left|OutOfMemoryError|Java heap space' "$log"; then reason=resources
+              elif grep -Eqi 'checksum|verification failed' "$log"; then reason=integrity
+              elif grep -Eqi 'Could not resolve|Could not download|offline mode|timed out|UnknownHostException' "$log"; then reason=dependency_or_network
+              elif grep -Eqi 'compilation failed|compileJava FAILED' "$log"; then reason=compilation
+              fi
+              printf 'phase=%s exit=%s diagnostic_hint=%s; stopping\n' "$phase" "$status" "$reason"
+              exit "$status"
+            fi
+            python3 -I - "$phase" "$LAB" <<'PY'
+          import hashlib, json, sys, zipfile
+          from pathlib import Path
+          phase, lab = sys.argv[1], Path(sys.argv[2])
+          expected = json.loads(Path('src/main/resources/fabric.mod.json').read_bytes())
+          target = 'org/bedrock2java/control/ControlMod.class'
+          jars = list(Path('build/libs').glob('*.jar'))
+          if len(jars) != 1 or jars[0].is_symlink() or not jars[0].is_file():
+              raise SystemExit('Expected one regular control JAR; inspect packaging separately')
+          with zipfile.ZipFile(jars[0]) as jar:
+              names = jar.namelist()
+              if len(names) != len(set(names)) or jar.testzip() is not None:
+                  raise SystemExit('Duplicate entry or invalid JAR CRC')
+              if {n for n in names if n.endswith('.class')} != {target} or any(
+                  n.startswith(('net/minecraft/', 'assets/minecraft/', 'data/minecraft/')) or n.endswith('.jar') for n in names):
+                  raise SystemExit('Unexpected classes, game resources or nested archive; review required')
+              data = json.loads(jar.read('fabric.mod.json'))
+              if any(data.get(k) != expected[k] for k in ('id', 'version', 'environment', 'entrypoints', 'depends')):
+                  raise SystemExit('Control metadata mismatch')
+              code = jar.read(target)
+              if code[:4] != bytes.fromhex('cafebabe') or code[6:8] != bytes.fromhex('0045'):
+                  raise SystemExit('Expected a Java 25 control class')
+          digest = hashlib.sha256(jars[0].read_bytes()).hexdigest()
+          print(f'{phase} control_jar_sha256={digest} bytes={jars[0].stat().st_size}')
+          baseline = lab / 'cold.sha256'
+          if phase == 'cold':
+              baseline.write_text(digest)
+          elif digest != baseline.read_text():
+              print('::warning::Control JAR differs from cold build; reproducibility needs review')
+          PY
+            printf 'phase=%s end=%s\n' "$phase" "$(date -u +%FT%TZ)"
+          done
