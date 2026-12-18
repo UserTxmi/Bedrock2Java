@@ -1,0 +1,53 @@
+plugins { id 'java' }
+
+def locks = new groovy.json.JsonSlurper().parse(file('build-lock.json'))
+def depDir = new File(providers.gradleProperty('b2jDeps').get())
+def artifacts = locks.json.collect { new File(depDir, it.path.tokenize('/').last()) }
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+dependencies { implementation files(artifacts) }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(25)
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = 'converter.jar'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    manifest.attributes('Main-Class': 'dev.bedrock2java.tech01b.Converter', 'Multi-Release': 'true')
+    artifacts.each { lib ->
+        from(zipTree(lib)) {
+            include 'com/**', 'META-INF/versions/*/com/**', 'META-INF/services/**'
+        }
+        from(zipTree(lib)) {
+            include 'META-INF/*LICENSE*', 'META-INF/*NOTICE*'
+            eachFile { d -> d.path = "META-INF/third-party/${lib.name}/${d.name}" }
+            includeEmptyDirs = false
+        }
+    }
+}
+
+// Both verification programs are standalone Java mains. Compile them once in
+// the normal test source set, with Gson available only to tests.
+def gsonJar = new File(depDir, locks.comparison.path.tokenize('/').last())
+dependencies { testImplementation files(gsonJar) }
+
+def probes = [
+    jsonProbe: 'dev.bedrock2java.tech01b.JsonPolicyTest',
+    domainProbe: 'org.bedrock2java.tech01.b.domain.ItemPipelineTest'
+].collect { name, entry ->
+    tasks.register(name, JavaExec) {
+        group = 'verification'
+        dependsOn tasks.named('testClasses')
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = entry
+    }
+}
+// No JUnit engine is declared: do not report framework discovery as a test run.
+tasks.named('test') {
+    enabled = false
+    dependsOn probes
+}
+tasks.named('check') { dependsOn probes }

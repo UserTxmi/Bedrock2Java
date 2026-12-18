@@ -1,0 +1,55 @@
+{
+  "artifact": "converter.jar",
+  "bytes": 2414009,
+  "sha256": "a04992d1040a2590f0c7bead2fe0e7509b63ad3b5b8ae21e7671a36d23540266",
+  "checks": [
+    {
+      "check": "container-crcs",
+      "status": "PASS"
+    },
+    {
+      "check": "no-duplicate-members",
+      "status": "PASS"
+    },
+    {
+      "check": "executable-manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "java25-entrypoint",
+      "status": "PASS"
+    },
+    {
+      "check": "typed-domain-included",
+      "status": "PASS"
+    },
+    {
+      "check": "runtime-parser-included",
+      "status": "PASS"
+    },
+    {
+      "check": "no-comparison-or-generation-libraries",
+      "status": "PASS"
+    },
+    {
+      "check": "no-embedded-oracles-or-png",
+      "status": "PASS"
+    },
+    {
+      "check": "no-fixture-literals-in-section-classes",
+      "status": "PASS"
+    },
+    {
+      "check": "no-section-test-classes",
+      "status": "PASS"
+    },
+    {
+      "check": "dependency-notices",
+      "status": "PASS"
+    },
+    {
+      "check": "project-license",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,2790 @@
+{
+  "schema": 1,
+  "scope": "B-R1.3 independent assembly, cloud Linux. No CI/other sections. Test oracles excluded.",
+  "root": "frozen commit 341a36ad1bb246c83429bcca4e02ef14f1eb56ef; starting B head 9606e736feda9b982b6061234df90fc6bae0743e",
+  "commands": {
+    "frozen-before": "(cd docs/research/TECH-01 && sha256sum -c SHA256SUMS)",
+    "frozen-after": "(cd docs/research/TECH-01 && sha256sum -c SHA256SUMS)",
+    "verify": "From experiments/tech-01/b: python3 -B build.py --cache \"$B_CACHE\" --verify (offline run adds --offline)",
+    "r1-profile": "python3 -B tests/r1_profile.py --jdk \"$B_CACHE/jdk-25.0.5.1+2\" --jar build/libs/converter.jar --cases ../../../docs/research/TECH-01/shared/cases"
+  },
+  "environment": {
+    "system": "Debian GNU/Linux 13 (trixie), x86_64",
+    "python": "3.12.16",
+    "git": "2.56.1",
+    "jdk": "Eclipse Temurin 25.0.5.1+2",
+    "gradle": "9.8.2",
+    "bwrap": "0.12.0",
+    "seccomp": "libseccomp.so.2"
+  },
+  "series": [
+    {
+      "series": "clean",
+      "start": "2026-12-18T23:15:49+00:00",
+      "commit": "b02f7ecf91e98cabd3f401ac42ce3fcebd1edd5a",
+      "tree": "63e04f4f8e5e810e433b4c853a7b8547c92c3990",
+      "scope": "f42be2eb1d4bed369e0ce293d54c29c5eb1a89be",
+      "before_status": "",
+      "commands": [
+        {
+          "check": "frozen-before",
+          "start": "2026-12-18T23:15:49+00:00",
+          "end": "2026-12-18T23:15:49+00:00",
+          "rc": 0,
+          "log_sha256": "37e35e774cd89210bdd08855e89f9c6b0a5be0b760277e92f00cc78fda2a2538"
+        },
+        {
+          "check": "verify",
+          "start": "2026-12-18T23:15:49+00:00",
+          "end": "2026-12-18T23:16:23+00:00",
+          "rc": 0,
+          "log_sha256": "989b49aa781cf17c25f39cc3cf1f34a7c8c25ff9b3f9eaf5a38cfb12a8bf22c6"
+        },
+        {
+          "check": "r1-profile",
+          "start": "2026-12-18T23:16:23+00:00",
+          "end": "2026-12-18T23:16:53+00:00",
+          "rc": 0,
+          "log_sha256": "a31e1335d8637c6f58831a86b7088d24e0e1542b5bb14f706ed30ce989f5b1a0"
+        },
+        {
+          "check": "frozen-after",
+          "start": "2026-12-18T23:16:53+00:00",
+          "end": "2026-12-18T23:16:53+00:00",
+          "rc": 0,
+          "log_sha256": "37e35e774cd89210bdd08855e89f9c6b0a5be0b760277e92f00cc78fda2a2538"
+        }
+      ],
+      "jar_sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb",
+      "end": "2026-12-18T23:16:53+00:00",
+      "after_status": "",
+      "rc": 0,
+      "commands_meaning": "See report runbook; UTC intervals per command include the associated suites.",
+      "jar_bytes": 2417011,
+      "original_cli_nonce": "9714319b7b90",
+      "checks": {
+        "domain": [
+          {
+            "check": "immutable decoded source snapshot",
+            "status": "PASS"
+          },
+          {
+            "check": "typed IR values pass through",
+            "status": "PASS"
+          },
+          {
+            "check": "key resolves to dynamic relative PNG",
+            "status": "PASS"
+          },
+          {
+            "check": "provenance points to selected dependency",
+            "status": "PASS"
+          },
+          {
+            "check": "provenance escapes JSON Pointer key",
+            "status": "PASS"
+          },
+          {
+            "check": "name and bytes have separate origins",
+            "status": "PASS"
+          },
+          {
+            "check": "planned bytes are independently owned",
+            "status": "PASS"
+          },
+          {
+            "check": "plan has interchange values",
+            "status": "PASS"
+          },
+          {
+            "check": "hash is independently known",
+            "status": "PASS"
+          },
+          {
+            "check": "independent property edit changes IR",
+            "status": "PASS"
+          },
+          {
+            "check": "explicit PNG suffix not doubled",
+            "status": "PASS"
+          },
+          {
+            "check": "missing texture maps to its actual relative source",
+            "status": "PASS"
+          },
+          {
+            "check": "missing RP dependency",
+            "status": "PASS"
+          },
+          {
+            "check": "same UUID not enough: require version",
+            "status": "PASS"
+          },
+          {
+            "check": "ambiguous duplicate RP reference",
+            "status": "PASS"
+          },
+          {
+            "check": "missing atlas key",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: textures/../x",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: /textures/p",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: textures/./p",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: textures//p",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: textures\\p",
+            "status": "PASS"
+          },
+          {
+            "check": "stack outside range: 0",
+            "status": "PASS"
+          },
+          {
+            "check": "stack outside range: 65",
+            "status": "PASS"
+          },
+          {
+            "check": "valid stack boundary: 1",
+            "status": "PASS"
+          },
+          {
+            "check": "valid stack boundary: 64",
+            "status": "PASS"
+          },
+          {
+            "check": "invalid identifier",
+            "status": "PASS"
+          },
+          {
+            "check": "control character in display name",
+            "status": "PASS"
+          }
+        ],
+        "json": [
+          {
+            "check": "Jackson nested duplicate rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "Jackson trailing root rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "Jackson comment rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "Jackson non-JSON numeric token rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "object-root policy",
+            "status": "PASS"
+          },
+          {
+            "check": "malformed UTF-8 rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "depth limit",
+            "status": "PASS"
+          },
+          {
+            "check": "byte cap",
+            "status": "PASS"
+          },
+          {
+            "check": "node types do not coerce",
+            "status": "PASS"
+          },
+          {
+            "check": "sanitized line/column",
+            "status": "PASS"
+          },
+          {
+            "check": "Gson STRICT tree kept last duplicate (comparison, not selected)",
+            "status": "PASS"
+          }
+        ],
+        "javapoet": [
+          {
+            "order": 1,
+            "check": "keyword and punctuation become valid unique Java identifiers",
+            "status": "PASS"
+          },
+          {
+            "order": 2,
+            "check": "generated Java source reproducible across paths",
+            "status": "PASS"
+          },
+          {
+            "order": 3,
+            "check": "generated descriptor compiles with a clean classpath",
+            "status": "PASS"
+          },
+          {
+            "order": 4,
+            "check": "descriptor is public/final",
+            "status": "PASS"
+          },
+          {
+            "order": 5,
+            "check": "namespace identifier round-trips",
+            "status": "PASS"
+          },
+          {
+            "order": 6,
+            "check": "display name round-trips unchanged",
+            "status": "PASS"
+          },
+          {
+            "order": 7,
+            "check": "validated integer round-trips",
+            "status": "PASS"
+          },
+          {
+            "order": 8,
+            "check": "new IR produces different source",
+            "status": "PASS"
+          },
+          {
+            "order": 9,
+            "check": "generated descriptor compiles with a clean classpath",
+            "status": "PASS"
+          },
+          {
+            "order": 10,
+            "check": "descriptor is public/final",
+            "status": "PASS"
+          },
+          {
+            "order": 11,
+            "check": "namespace identifier round-trips",
+            "status": "PASS"
+          },
+          {
+            "order": 12,
+            "check": "display name round-trips unchanged",
+            "status": "PASS"
+          },
+          {
+            "order": 13,
+            "check": "validated integer round-trips",
+            "status": "PASS"
+          }
+        ],
+        "artifact": [
+          {
+            "check": "container-crcs",
+            "status": "PASS"
+          },
+          {
+            "check": "no-duplicate-members",
+            "status": "PASS"
+          },
+          {
+            "check": "executable-manifest",
+            "status": "PASS"
+          },
+          {
+            "check": "java25-entrypoint",
+            "status": "PASS"
+          },
+          {
+            "check": "typed-domain-included",
+            "status": "PASS"
+          },
+          {
+            "check": "runtime-parser-included",
+            "status": "PASS"
+          },
+          {
+            "check": "no-comparison-or-generation-libraries",
+            "status": "PASS"
+          },
+          {
+            "check": "no-embedded-oracles-or-png",
+            "status": "PASS"
+          },
+          {
+            "check": "no-fixture-literals-in-section-classes",
+            "status": "PASS"
+          },
+          {
+            "check": "no-section-test-classes",
+            "status": "PASS"
+          },
+          {
+            "check": "dependency-notices",
+            "status": "PASS"
+          },
+          {
+            "check": "project-license",
+            "status": "PASS"
+          }
+        ],
+        "original_cli": [
+          {
+            "check": "isolation-preflight",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:02+00:00",
+            "ms": 0,
+            "observation": "oracle absent; both allowed files opened and read; socket creation denied"
+          },
+          {
+            "check": "ruby-golden",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:02+00:00",
+            "ms": 367,
+            "observation": {
+              "payload": {
+                "icon.png": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+                "item.json": "74226c0b0f5d0a447e407141f337adf347a503f30804ec0c9ce01ddc78f964fd"
+              },
+              "exit": 0
+            }
+          },
+          {
+            "check": "azure-golden",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:03+00:00",
+            "ms": 351,
+            "observation": {
+              "payload": {
+                "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+                "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+              },
+              "exit": 0
+            }
+          },
+          {
+            "check": "existing-empty-dir",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:03+00:00",
+            "ms": 357,
+            "observation": {
+              "payload": {
+                "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+                "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+              },
+              "exit": 0
+            }
+          },
+          {
+            "check": "missing-clean",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:03+00:00",
+            "ms": 283,
+            "observation": {
+              "exit": 2,
+              "code": "TEXTURE-001",
+              "existing_preserved": false
+            }
+          },
+          {
+            "check": "missing-preserves",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:04+00:00",
+            "ms": 421,
+            "observation": {
+              "exit": 2,
+              "code": "TEXTURE-001",
+              "existing_preserved": true
+            }
+          },
+          {
+            "check": "wrong-rp-uuid",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:04+00:00",
+            "ms": 926,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "MANIFEST-001",
+                "message": "Require one unambiguous RP UUID and exact version in BP dependencies",
+                "pointer": "/dependencies",
+                "source": "BP/manifest.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "wrong-rp-version",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:05+00:00",
+            "ms": 1072,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "MANIFEST-001",
+                "message": "Require one unambiguous RP UUID and exact version in BP dependencies",
+                "pointer": "/dependencies",
+                "source": "BP/manifest.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "traversal",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:06+00:00",
+            "ms": 982,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "PATH-001",
+                "message": "Atlas path must name a texture below RP/textures",
+                "pointer": "/texture_data/icon_ruby/textures",
+                "source": "RP/textures/item_texture.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "absolute-path",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:07+00:00",
+            "ms": 942,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "PATH-001",
+                "message": "Atlas path must name a texture below RP/textures",
+                "pointer": "/texture_data/icon_ruby/textures",
+                "source": "RP/textures/item_texture.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "escaping-link",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:08+00:00",
+            "ms": 1055,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "PATH-001",
+                "message": "Pack member is not a regular file",
+                "source": "RP/textures/items/ruby.png"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-zero",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:09+00:00",
+            "ms": 969,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Maximum stack size must be an integer from 1 through 64",
+                "pointer": "/minecraft:item/components/minecraft:max_stack_size",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-65",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:10+00:00",
+            "ms": 1085,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Maximum stack size must be an integer from 1 through 64",
+                "pointer": "/minecraft:item/components/minecraft:max_stack_size",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-text",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:11+00:00",
+            "ms": 964,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Expected a JSON integer in range",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-float",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:12+00:00",
+            "ms": 1012,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Expected a JSON integer in range",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-bool",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:13+00:00",
+            "ms": 968,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Expected a JSON integer in range",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "duplicate-key",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:14+00:00",
+            "ms": 1064,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "JSON-001",
+                "message": "invalid JSON at 11:64",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "invalid-png",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:15+00:00",
+            "ms": 1150,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "TEXTURE-002",
+                "message": "Unsupported or invalid bounded static PNG",
+                "source": "RP/textures/items/ruby.png"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "oversized-png-dimensions",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:16+00:00",
+            "ms": 1135,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "TEXTURE-002",
+                "message": "Unsupported or invalid bounded static PNG",
+                "source": "RP/textures/items/ruby.png"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "oversized-json-input",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:17+00:00",
+            "ms": 1104,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "LIMIT-001",
+                "message": "Pack member exceeds byte limit",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "unknown-atlas-key",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:18+00:00",
+            "ms": 1063,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ATLAS-001",
+                "message": "Missing atlas entry for the selected icon key",
+                "pointer": "/texture_data/absent_key/textures",
+                "source": "RP/textures/item_texture.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "ambiguous-item-files",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:20+00:00",
+            "ms": 907,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "INPUT-002",
+                "message": "More than one item JSON",
+                "source": "BP/items"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "edited-missing-diagnostic",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:20+00:00",
+            "ms": 463,
+            "observation": {
+              "exit": 2,
+              "result": {
+                "schema": 1,
+                "status": "REJECTED",
+                "code": "TEXTURE-001",
+                "id": "x9714319b7b90:p",
+                "source": "RP/textures/items/icon_9714319b7b90.png"
+              }
+            }
+          },
+          {
+            "check": "two-writers-no-clobber",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:21+00:00",
+            "ms": 405,
+            "observation": {
+              "exits": [
+                0,
+                3
+              ],
+              "pair_from": "b2j_test:ruby"
+            }
+          },
+          {
+            "check": "occupied-output",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:21+00:00",
+            "ms": 351,
+            "observation": {
+              "exit": 3,
+              "files_preserved": 2
+            }
+          },
+          {
+            "check": "unseen-stack",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:22+00:00",
+            "ms": 382,
+            "observation": {
+              "id": "b2j_test:ruby",
+              "name": "Test Ruby",
+              "stack": 5,
+              "sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "unseen-compound",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:22+00:00",
+            "ms": 405,
+            "observation": {
+              "id": "p9714319b7b90:item_9714319b7b90",
+              "name": "Probe \"9714319b7b90\" \\ café",
+              "stack": 5,
+              "sha256": "4683b70b295e02ea08aad40afdf6e36b6da6df27aed9368a2c4a09ec4eec173a"
+            }
+          },
+          {
+            "check": "clean-path-repeat",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:22+00:00",
+            "ms": 909,
+            "observation": {
+              "payload": {
+                "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+                "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+              },
+              "exit": 0
+            }
+          }
+        ],
+        "r1_profile": [
+          {
+            "check": "ruby-16",
+            "utc": "2026-12-18T23:16:24+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "azure-8",
+            "utc": "2026-12-18T23:16:24+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 165,
+              "icon_bytes": 130,
+              "input_icon_sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c"
+            }
+          },
+          {
+            "check": "stack-5",
+            "utc": "2026-12-18T23:16:25+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 163,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "stack-1",
+            "utc": "2026-12-18T23:16:25+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 163,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "stack-64",
+            "utc": "2026-12-18T23:16:26+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "stack-0",
+            "utc": "2026-12-18T23:16:26+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-003",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-003",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "stack-65",
+            "utc": "2026-12-18T23:16:27+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-003",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-003",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-256",
+            "utc": "2026-12-18T23:16:28+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 411,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "name-256-supplementary",
+            "utc": "2026-12-18T23:16:28+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 422,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "name-257",
+            "utc": "2026-12-18T23:16:29+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-format-zwj",
+            "utc": "2026-12-18T23:16:30+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-blank",
+            "utc": "2026-12-18T23:16:30+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-iso-control",
+            "utc": "2026-12-18T23:16:31+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-lone-surrogate",
+            "utc": "2026-12-18T23:16:32+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "id-160",
+            "utc": "2026-12-18T23:16:33+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 311,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "id-161",
+            "utc": "2026-12-18T23:16:34+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "segment-101",
+            "utc": "2026-12-18T23:16:35+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "namespace-100",
+            "utc": "2026-12-18T23:16:36+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 253,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "namespace-101",
+            "utc": "2026-12-18T23:16:37+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "reserved-namespace-and-path",
+            "utc": "2026-12-18T23:16:37+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "reserved-namespace-only",
+            "utc": "2026-12-18T23:16:38+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "reserved-with-extension",
+            "utc": "2026-12-18T23:16:39+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "reserved-nested",
+            "utc": "2026-12-18T23:16:39+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "not-reserved",
+            "utc": "2026-12-18T23:16:40+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 177,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "trailing-dot",
+            "utc": "2026-12-18T23:16:41+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "empty-segment",
+            "utc": "2026-12-18T23:16:41+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-256x256",
+            "utc": "2026-12-18T23:16:42+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 762,
+              "input_icon_sha256": "4c6c6adda04deba7bc383749e068e6b964b5922cf01923568b4f8a9c4b29a4b2"
+            }
+          },
+          {
+            "check": "png-257x256",
+            "utc": "2026-12-18T23:16:43+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-256x257",
+            "utc": "2026-12-18T23:16:43+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-read-1048576-invalid-signature",
+            "utc": "2026-12-18T23:16:44+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-read-1048577",
+            "utc": "2026-12-18T23:16:45+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "LIMIT-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "LIMIT-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-256-chunks",
+            "utc": "2026-12-18T23:16:46+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 3109,
+              "input_icon_sha256": "20d483a44892ccf5ce8a520c877ef5643b60c42f03448e0f0eed08b14a440707"
+            }
+          },
+          {
+            "check": "png-257-chunks",
+            "utc": "2026-12-18T23:16:46+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-phys-valid",
+            "utc": "2026-12-18T23:16:47+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 94,
+              "input_icon_sha256": "ddfdbef62b42fe8c7ffd4f5800504eef8d6cff2923dae9672bdc30e71986e03d"
+            }
+          },
+          {
+            "check": "png-phys-duplicate",
+            "utc": "2026-12-18T23:16:47+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-phys-bad-unit",
+            "utc": "2026-12-18T23:16:48+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-zero-gamma",
+            "utc": "2026-12-18T23:16:48+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-invalid-srgb-intent",
+            "utc": "2026-12-18T23:16:49+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-valid-indexed",
+            "utc": "2026-12-18T23:16:50+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 85,
+              "input_icon_sha256": "a09691e976af201caf78b55377df2be19d64741291434a4a3e052b2cd35d53cd"
+            }
+          },
+          {
+            "check": "png-indexed-no-palette",
+            "utc": "2026-12-18T23:16:50+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "missing-clean-and-prior-valid",
+            "utc": "2026-12-18T23:16:51+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 2,
+                "stdout": {
+                  "code": "TEXTURE-001",
+                  "id": "b2j_test:missing",
+                  "schema": 1,
+                  "source": "RP/textures/items/missing.png",
+                  "status": "REJECTED"
+                },
+                "stderr_code": "TEXTURE-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 2,
+                "stdout": {
+                  "code": "TEXTURE-001",
+                  "id": "b2j_test:missing",
+                  "schema": 1,
+                  "source": "RP/textures/items/missing.png",
+                  "status": "REJECTED"
+                },
+                "stderr_code": "TEXTURE-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "adapter-serialized-8192-vs-8193",
+            "utc": "2026-12-18T23:16:52+00:00",
+            "status": "PASS",
+            "observation": {
+              "scope": "direct publication adapter with synthetic Plans",
+              "observation": "8192 bytes accepted; 8193 bytes refused with LIMIT-001; valid output unchanged"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "series": "offline",
+      "start": "2026-12-18T23:16:26+00:00",
+      "commit": "b02f7ecf91e98cabd3f401ac42ce3fcebd1edd5a",
+      "tree": "63e04f4f8e5e810e433b4c853a7b8547c92c3990",
+      "scope": "f42be2eb1d4bed369e0ce293d54c29c5eb1a89be",
+      "before_status": "",
+      "commands": [
+        {
+          "check": "frozen-before",
+          "start": "2026-12-18T23:16:26+00:00",
+          "end": "2026-12-18T23:16:26+00:00",
+          "rc": 0,
+          "log_sha256": "37e35e774cd89210bdd08855e89f9c6b0a5be0b760277e92f00cc78fda2a2538"
+        },
+        {
+          "check": "verify",
+          "start": "2026-12-18T23:16:26+00:00",
+          "end": "2026-12-18T23:17:04+00:00",
+          "rc": 0,
+          "log_sha256": "f87ff61d80c99286dfaf5e3bdbb3bbef56f1d384f70c67d0472ec22f4fb9597e"
+        },
+        {
+          "check": "r1-profile",
+          "start": "2026-12-18T23:17:04+00:00",
+          "end": "2026-12-18T23:17:30+00:00",
+          "rc": 0,
+          "log_sha256": "9bf482460171af47e1b8507872a3d995a4e1e51800cd06fb06186055da3aac30"
+        },
+        {
+          "check": "frozen-after",
+          "start": "2026-12-18T23:17:30+00:00",
+          "end": "2026-12-18T23:17:30+00:00",
+          "rc": 0,
+          "log_sha256": "37e35e774cd89210bdd08855e89f9c6b0a5be0b760277e92f00cc78fda2a2538"
+        }
+      ],
+      "jar_sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb",
+      "end": "2026-12-18T23:17:30+00:00",
+      "after_status": "",
+      "rc": 0,
+      "commands_meaning": "See report runbook; UTC intervals per command include the associated suites.",
+      "jar_bytes": 2417011,
+      "original_cli_nonce": "ba3fcf5970ef",
+      "checks": {
+        "domain": [
+          {
+            "check": "immutable decoded source snapshot",
+            "status": "PASS"
+          },
+          {
+            "check": "typed IR values pass through",
+            "status": "PASS"
+          },
+          {
+            "check": "key resolves to dynamic relative PNG",
+            "status": "PASS"
+          },
+          {
+            "check": "provenance points to selected dependency",
+            "status": "PASS"
+          },
+          {
+            "check": "provenance escapes JSON Pointer key",
+            "status": "PASS"
+          },
+          {
+            "check": "name and bytes have separate origins",
+            "status": "PASS"
+          },
+          {
+            "check": "planned bytes are independently owned",
+            "status": "PASS"
+          },
+          {
+            "check": "plan has interchange values",
+            "status": "PASS"
+          },
+          {
+            "check": "hash is independently known",
+            "status": "PASS"
+          },
+          {
+            "check": "independent property edit changes IR",
+            "status": "PASS"
+          },
+          {
+            "check": "explicit PNG suffix not doubled",
+            "status": "PASS"
+          },
+          {
+            "check": "missing texture maps to its actual relative source",
+            "status": "PASS"
+          },
+          {
+            "check": "missing RP dependency",
+            "status": "PASS"
+          },
+          {
+            "check": "same UUID not enough: require version",
+            "status": "PASS"
+          },
+          {
+            "check": "ambiguous duplicate RP reference",
+            "status": "PASS"
+          },
+          {
+            "check": "missing atlas key",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: textures/../x",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: /textures/p",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: textures/./p",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: textures//p",
+            "status": "PASS"
+          },
+          {
+            "check": "unsafe atlas path: textures\\p",
+            "status": "PASS"
+          },
+          {
+            "check": "stack outside range: 0",
+            "status": "PASS"
+          },
+          {
+            "check": "stack outside range: 65",
+            "status": "PASS"
+          },
+          {
+            "check": "valid stack boundary: 1",
+            "status": "PASS"
+          },
+          {
+            "check": "valid stack boundary: 64",
+            "status": "PASS"
+          },
+          {
+            "check": "invalid identifier",
+            "status": "PASS"
+          },
+          {
+            "check": "control character in display name",
+            "status": "PASS"
+          }
+        ],
+        "json": [
+          {
+            "check": "Jackson nested duplicate rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "Jackson trailing root rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "Jackson comment rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "Jackson non-JSON numeric token rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "object-root policy",
+            "status": "PASS"
+          },
+          {
+            "check": "malformed UTF-8 rejected",
+            "status": "PASS"
+          },
+          {
+            "check": "depth limit",
+            "status": "PASS"
+          },
+          {
+            "check": "byte cap",
+            "status": "PASS"
+          },
+          {
+            "check": "node types do not coerce",
+            "status": "PASS"
+          },
+          {
+            "check": "sanitized line/column",
+            "status": "PASS"
+          },
+          {
+            "check": "Gson STRICT tree kept last duplicate (comparison, not selected)",
+            "status": "PASS"
+          }
+        ],
+        "javapoet": [
+          {
+            "order": 1,
+            "check": "keyword and punctuation become valid unique Java identifiers",
+            "status": "PASS"
+          },
+          {
+            "order": 2,
+            "check": "generated Java source reproducible across paths",
+            "status": "PASS"
+          },
+          {
+            "order": 3,
+            "check": "generated descriptor compiles with a clean classpath",
+            "status": "PASS"
+          },
+          {
+            "order": 4,
+            "check": "descriptor is public/final",
+            "status": "PASS"
+          },
+          {
+            "order": 5,
+            "check": "namespace identifier round-trips",
+            "status": "PASS"
+          },
+          {
+            "order": 6,
+            "check": "display name round-trips unchanged",
+            "status": "PASS"
+          },
+          {
+            "order": 7,
+            "check": "validated integer round-trips",
+            "status": "PASS"
+          },
+          {
+            "order": 8,
+            "check": "new IR produces different source",
+            "status": "PASS"
+          },
+          {
+            "order": 9,
+            "check": "generated descriptor compiles with a clean classpath",
+            "status": "PASS"
+          },
+          {
+            "order": 10,
+            "check": "descriptor is public/final",
+            "status": "PASS"
+          },
+          {
+            "order": 11,
+            "check": "namespace identifier round-trips",
+            "status": "PASS"
+          },
+          {
+            "order": 12,
+            "check": "display name round-trips unchanged",
+            "status": "PASS"
+          },
+          {
+            "order": 13,
+            "check": "validated integer round-trips",
+            "status": "PASS"
+          }
+        ],
+        "artifact": [
+          {
+            "check": "container-crcs",
+            "status": "PASS"
+          },
+          {
+            "check": "no-duplicate-members",
+            "status": "PASS"
+          },
+          {
+            "check": "executable-manifest",
+            "status": "PASS"
+          },
+          {
+            "check": "java25-entrypoint",
+            "status": "PASS"
+          },
+          {
+            "check": "typed-domain-included",
+            "status": "PASS"
+          },
+          {
+            "check": "runtime-parser-included",
+            "status": "PASS"
+          },
+          {
+            "check": "no-comparison-or-generation-libraries",
+            "status": "PASS"
+          },
+          {
+            "check": "no-embedded-oracles-or-png",
+            "status": "PASS"
+          },
+          {
+            "check": "no-fixture-literals-in-section-classes",
+            "status": "PASS"
+          },
+          {
+            "check": "no-section-test-classes",
+            "status": "PASS"
+          },
+          {
+            "check": "dependency-notices",
+            "status": "PASS"
+          },
+          {
+            "check": "project-license",
+            "status": "PASS"
+          }
+        ],
+        "original_cli": [
+          {
+            "check": "isolation-preflight",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:41+00:00",
+            "ms": 0,
+            "observation": "oracle absent; both allowed files opened and read; socket creation denied"
+          },
+          {
+            "check": "ruby-golden",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:41+00:00",
+            "ms": 357,
+            "observation": {
+              "payload": {
+                "icon.png": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+                "item.json": "74226c0b0f5d0a447e407141f337adf347a503f30804ec0c9ce01ddc78f964fd"
+              },
+              "exit": 0
+            }
+          },
+          {
+            "check": "azure-golden",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:42+00:00",
+            "ms": 488,
+            "observation": {
+              "payload": {
+                "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+                "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+              },
+              "exit": 0
+            }
+          },
+          {
+            "check": "existing-empty-dir",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:42+00:00",
+            "ms": 424,
+            "observation": {
+              "payload": {
+                "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+                "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+              },
+              "exit": 0
+            }
+          },
+          {
+            "check": "missing-clean",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:42+00:00",
+            "ms": 329,
+            "observation": {
+              "exit": 2,
+              "code": "TEXTURE-001",
+              "existing_preserved": false
+            }
+          },
+          {
+            "check": "missing-preserves",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:43+00:00",
+            "ms": 339,
+            "observation": {
+              "exit": 2,
+              "code": "TEXTURE-001",
+              "existing_preserved": true
+            }
+          },
+          {
+            "check": "wrong-rp-uuid",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:43+00:00",
+            "ms": 1193,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "MANIFEST-001",
+                "message": "Require one unambiguous RP UUID and exact version in BP dependencies",
+                "pointer": "/dependencies",
+                "source": "BP/manifest.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "wrong-rp-version",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:44+00:00",
+            "ms": 1111,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "MANIFEST-001",
+                "message": "Require one unambiguous RP UUID and exact version in BP dependencies",
+                "pointer": "/dependencies",
+                "source": "BP/manifest.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "traversal",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:45+00:00",
+            "ms": 1005,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "PATH-001",
+                "message": "Atlas path must name a texture below RP/textures",
+                "pointer": "/texture_data/icon_ruby/textures",
+                "source": "RP/textures/item_texture.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "absolute-path",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:46+00:00",
+            "ms": 1062,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "PATH-001",
+                "message": "Atlas path must name a texture below RP/textures",
+                "pointer": "/texture_data/icon_ruby/textures",
+                "source": "RP/textures/item_texture.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "escaping-link",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:48+00:00",
+            "ms": 1040,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "PATH-001",
+                "message": "Pack member is not a regular file",
+                "source": "RP/textures/items/ruby.png"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-zero",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:49+00:00",
+            "ms": 1084,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Maximum stack size must be an integer from 1 through 64",
+                "pointer": "/minecraft:item/components/minecraft:max_stack_size",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-65",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:50+00:00",
+            "ms": 1017,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Maximum stack size must be an integer from 1 through 64",
+                "pointer": "/minecraft:item/components/minecraft:max_stack_size",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-text",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:51+00:00",
+            "ms": 1130,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Expected a JSON integer in range",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-float",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:52+00:00",
+            "ms": 1154,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Expected a JSON integer in range",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "stack-bool",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:53+00:00",
+            "ms": 961,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ITEM-003",
+                "message": "Expected a JSON integer in range",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "duplicate-key",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:54+00:00",
+            "ms": 892,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "JSON-001",
+                "message": "invalid JSON at 11:64",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "invalid-png",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:55+00:00",
+            "ms": 1074,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "TEXTURE-002",
+                "message": "Unsupported or invalid bounded static PNG",
+                "source": "RP/textures/items/ruby.png"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "oversized-png-dimensions",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:56+00:00",
+            "ms": 970,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "TEXTURE-002",
+                "message": "Unsupported or invalid bounded static PNG",
+                "source": "RP/textures/items/ruby.png"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "oversized-json-input",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:57+00:00",
+            "ms": 1051,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "LIMIT-001",
+                "message": "Pack member exceeds byte limit",
+                "source": "BP/items/probe.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "unknown-atlas-key",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:58+00:00",
+            "ms": 1009,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "ATLAS-001",
+                "message": "Missing atlas entry for the selected icon key",
+                "pointer": "/texture_data/absent_key/textures",
+                "source": "RP/textures/item_texture.json"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "ambiguous-item-files",
+            "status": "PASS",
+            "utc": "2026-12-18T23:16:59+00:00",
+            "ms": 1295,
+            "observation": {
+              "exit": 3,
+              "diagnostic": {
+                "code": "INPUT-002",
+                "message": "More than one item JSON",
+                "source": "BP/items"
+              },
+              "absent_and_prior_valid_preserved": true
+            }
+          },
+          {
+            "check": "edited-missing-diagnostic",
+            "status": "PASS",
+            "utc": "2026-12-18T23:17:00+00:00",
+            "ms": 383,
+            "observation": {
+              "exit": 2,
+              "result": {
+                "schema": 1,
+                "status": "REJECTED",
+                "code": "TEXTURE-001",
+                "id": "xba3fcf5970ef:p",
+                "source": "RP/textures/items/icon_ba3fcf5970ef.png"
+              }
+            }
+          },
+          {
+            "check": "two-writers-no-clobber",
+            "status": "PASS",
+            "utc": "2026-12-18T23:17:01+00:00",
+            "ms": 585,
+            "observation": {
+              "exits": [
+                0,
+                3
+              ],
+              "pair_from": "b2j_test:ruby"
+            }
+          },
+          {
+            "check": "occupied-output",
+            "status": "PASS",
+            "utc": "2026-12-18T23:17:01+00:00",
+            "ms": 809,
+            "observation": {
+              "exit": 3,
+              "files_preserved": 2
+            }
+          },
+          {
+            "check": "unseen-stack",
+            "status": "PASS",
+            "utc": "2026-12-18T23:17:02+00:00",
+            "ms": 464,
+            "observation": {
+              "id": "b2j_test:ruby",
+              "name": "Test Ruby",
+              "stack": 5,
+              "sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "unseen-compound",
+            "status": "PASS",
+            "utc": "2026-12-18T23:17:02+00:00",
+            "ms": 431,
+            "observation": {
+              "id": "pba3fcf5970ef:item_ba3fcf5970ef",
+              "name": "Probe \"ba3fcf5970ef\" \\ café",
+              "stack": 5,
+              "sha256": "ee2ad6b21630939546bda04c28386656094e488fa4baa8a9c312109a62892bc3"
+            }
+          },
+          {
+            "check": "clean-path-repeat",
+            "status": "PASS",
+            "utc": "2026-12-18T23:17:03+00:00",
+            "ms": 848,
+            "observation": {
+              "payload": {
+                "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+                "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+              },
+              "exit": 0
+            }
+          }
+        ],
+        "r1_profile": [
+          {
+            "check": "ruby-16",
+            "utc": "2026-12-18T23:17:04+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "azure-8",
+            "utc": "2026-12-18T23:17:05+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 165,
+              "icon_bytes": 130,
+              "input_icon_sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c"
+            }
+          },
+          {
+            "check": "stack-5",
+            "utc": "2026-12-18T23:17:05+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 163,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "stack-1",
+            "utc": "2026-12-18T23:17:06+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 163,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "stack-64",
+            "utc": "2026-12-18T23:17:06+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "stack-0",
+            "utc": "2026-12-18T23:17:07+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-003",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-003",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "stack-65",
+            "utc": "2026-12-18T23:17:07+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-003",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-003",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-256",
+            "utc": "2026-12-18T23:17:08+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 411,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "name-256-supplementary",
+            "utc": "2026-12-18T23:17:08+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 422,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "name-257",
+            "utc": "2026-12-18T23:17:09+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-format-zwj",
+            "utc": "2026-12-18T23:17:09+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-blank",
+            "utc": "2026-12-18T23:17:10+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-iso-control",
+            "utc": "2026-12-18T23:17:11+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "name-lone-surrogate",
+            "utc": "2026-12-18T23:17:11+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "id-160",
+            "utc": "2026-12-18T23:17:12+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 311,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "id-161",
+            "utc": "2026-12-18T23:17:13+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "segment-101",
+            "utc": "2026-12-18T23:17:13+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "namespace-100",
+            "utc": "2026-12-18T23:17:14+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 253,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "namespace-101",
+            "utc": "2026-12-18T23:17:14+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "reserved-namespace-and-path",
+            "utc": "2026-12-18T23:17:15+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "reserved-namespace-only",
+            "utc": "2026-12-18T23:17:15+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "reserved-with-extension",
+            "utc": "2026-12-18T23:17:16+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "reserved-nested",
+            "utc": "2026-12-18T23:17:17+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "not-reserved",
+            "utc": "2026-12-18T23:17:17+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 177,
+              "icon_bytes": 130,
+              "input_icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+            }
+          },
+          {
+            "check": "trailing-dot",
+            "utc": "2026-12-18T23:17:18+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "empty-segment",
+            "utc": "2026-12-18T23:17:18+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "ITEM-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-256x256",
+            "utc": "2026-12-18T23:17:19+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 762,
+              "input_icon_sha256": "4c6c6adda04deba7bc383749e068e6b964b5922cf01923568b4f8a9c4b29a4b2"
+            }
+          },
+          {
+            "check": "png-257x256",
+            "utc": "2026-12-18T23:17:19+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-256x257",
+            "utc": "2026-12-18T23:17:20+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-read-1048576-invalid-signature",
+            "utc": "2026-12-18T23:17:21+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-read-1048577",
+            "utc": "2026-12-18T23:17:21+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "LIMIT-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "LIMIT-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-256-chunks",
+            "utc": "2026-12-18T23:17:22+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 3109,
+              "input_icon_sha256": "20d483a44892ccf5ce8a520c877ef5643b60c42f03448e0f0eed08b14a440707"
+            }
+          },
+          {
+            "check": "png-257-chunks",
+            "utc": "2026-12-18T23:17:23+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-phys-valid",
+            "utc": "2026-12-18T23:17:23+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 94,
+              "input_icon_sha256": "ddfdbef62b42fe8c7ffd4f5800504eef8d6cff2923dae9672bdc30e71986e03d"
+            }
+          },
+          {
+            "check": "png-phys-duplicate",
+            "utc": "2026-12-18T23:17:24+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-phys-bad-unit",
+            "utc": "2026-12-18T23:17:25+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-zero-gamma",
+            "utc": "2026-12-18T23:17:25+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-invalid-srgb-intent",
+            "utc": "2026-12-18T23:17:26+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "png-valid-indexed",
+            "utc": "2026-12-18T23:17:27+00:00",
+            "status": "PASS",
+            "observation": {
+              "item_bytes": 164,
+              "icon_bytes": 85,
+              "input_icon_sha256": "a09691e976af201caf78b55377df2be19d64741291434a4a3e052b2cd35d53cd"
+            }
+          },
+          {
+            "check": "png-indexed-no-palette",
+            "utc": "2026-12-18T23:17:27+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 3,
+                "code": "TEXTURE-002",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "missing-clean-and-prior-valid",
+            "utc": "2026-12-18T23:17:28+00:00",
+            "status": "PASS",
+            "observation": {
+              "absent": {
+                "exit": 2,
+                "stdout": {
+                  "code": "TEXTURE-001",
+                  "id": "b2j_test:missing",
+                  "schema": 1,
+                  "source": "RP/textures/items/missing.png",
+                  "status": "REJECTED"
+                },
+                "stderr_code": "TEXTURE-001",
+                "output_unchanged": true
+              },
+              "valid": {
+                "exit": 2,
+                "stdout": {
+                  "code": "TEXTURE-001",
+                  "id": "b2j_test:missing",
+                  "schema": 1,
+                  "source": "RP/textures/items/missing.png",
+                  "status": "REJECTED"
+                },
+                "stderr_code": "TEXTURE-001",
+                "output_unchanged": true
+              }
+            }
+          },
+          {
+            "check": "adapter-serialized-8192-vs-8193",
+            "utc": "2026-12-18T23:17:29+00:00",
+            "status": "PASS",
+            "observation": {
+              "scope": "direct publication adapter with synthetic Plans",
+              "observation": "8192 bytes accepted; 8193 bytes refused with LIMIT-001; valid output unchanged"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "additional_independent_races": {
+    "checks": [
+      {
+        "check": "two-valid-publishers-1",
+        "status": "PASS",
+        "start": "2026-12-18T23:16:30+00:00",
+        "end": "2026-12-18T23:16:31+00:00",
+        "exits": [
+          3,
+          0
+        ],
+        "complete_pair": "b2j_test:azure"
+      },
+      {
+        "check": "two-valid-publishers-2",
+        "status": "PASS",
+        "start": "2026-12-18T23:16:31+00:00",
+        "end": "2026-12-18T23:16:32+00:00",
+        "exits": [
+          3,
+          0
+        ],
+        "complete_pair": "b2j_test:azure"
+      },
+      {
+        "check": "two-valid-publishers-3",
+        "status": "PASS",
+        "start": "2026-12-18T23:16:32+00:00",
+        "end": "2026-12-18T23:16:32+00:00",
+        "exits": [
+          0,
+          3
+        ],
+        "complete_pair": "b2j_test:ruby"
+      },
+      {
+        "check": "two-valid-publishers-4",
+        "status": "PASS",
+        "start": "2026-12-18T23:16:32+00:00",
+        "end": "2026-12-18T23:16:33+00:00",
+        "exits": [
+          0,
+          3
+        ],
+        "complete_pair": "b2j_test:ruby"
+      },
+      {
+        "check": "two-valid-publishers-5",
+        "status": "PASS",
+        "start": "2026-12-18T23:16:33+00:00",
+        "end": "2026-12-18T23:16:34+00:00",
+        "exits": [
+          3,
+          0
+        ],
+        "complete_pair": "b2j_test:azure"
+      },
+      {
+        "check": "two-valid-publishers-6",
+        "status": "PASS",
+        "start": "2026-12-18T23:16:34+00:00",
+        "end": "2026-12-18T23:16:34+00:00",
+        "exits": [
+          0,
+          3
+        ],
+        "complete_pair": "b2j_test:ruby"
+      },
+      {
+        "check": "two-valid-publishers-7",
+        "status": "PASS",
+        "start": "2026-12-18T23:16:34+00:00",
+        "end": "2026-12-18T23:16:35+00:00",
+        "exits": [
+          3,
+          0
+        ],
+        "complete_pair": "b2j_test:azure"
+      },
+      {
+        "check": "two-valid-publishers-8",
+        "status": "PASS",
+        "start": "2026-12-18T23:16:35+00:00",
+        "end": "2026-12-18T23:16:36+00:00",
+        "exits": [
+          0,
+          3
+        ],
+        "complete_pair": "b2j_test:ruby"
+      }
+    ],
+    "isolation": "oracle absent; both allowed files opened and read; socket creation denied",
+    "jar_sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb"
+  }
+}

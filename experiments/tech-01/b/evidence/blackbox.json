@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "nonce": "cfbc662af717",
+  "checks": [
+    {
+      "check": "isolation-preflight",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:36+00:00",
+      "ms": 0,
+      "observation": "oracle absent; intended files present; socket creation denied"
+    },
+    {
+      "check": "ruby-golden",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:36+00:00",
+      "ms": 632,
+      "observation": {
+        "payload": {
+          "icon.png": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+          "item.json": "74226c0b0f5d0a447e407141f337adf347a503f30804ec0c9ce01ddc78f964fd"
+        },
+        "exit": 0
+      }
+    },
+    {
+      "check": "azure-golden",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:36+00:00",
+      "ms": 544,
+      "observation": {
+        "payload": {
+          "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+          "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+        },
+        "exit": 0
+      }
+    },
+    {
+      "check": "existing-empty-dir",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:37+00:00",
+      "ms": 370,
+      "observation": {
+        "payload": {
+          "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+          "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+        },
+        "exit": 0
+      }
+    },
+    {
+      "check": "missing-clean",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:37+00:00",
+      "ms": 405,
+      "observation": {
+        "exit": 2,
+        "code": "TEXTURE-001",
+        "existing_preserved": false
+      }
+    },
+    {
+      "check": "missing-preserves",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:38+00:00",
+      "ms": 286,
+      "observation": {
+        "exit": 2,
+        "code": "TEXTURE-001",
+        "existing_preserved": true
+      }
+    },
+    {
+      "check": "wrong-rp-uuid",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:38+00:00",
+      "ms": 249,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "MANIFEST-001",
+          "message": "Require one unambiguous RP UUID and exact version in BP dependencies",
+          "pointer": "/dependencies",
+          "source": "BP/manifest.json"
+        }
+      }
+    },
+    {
+      "check": "wrong-rp-version",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:38+00:00",
+      "ms": 270,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "MANIFEST-001",
+          "message": "Require one unambiguous RP UUID and exact version in BP dependencies",
+          "pointer": "/dependencies",
+          "source": "BP/manifest.json"
+        }
+      }
+    },
+    {
+      "check": "traversal",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:38+00:00",
+      "ms": 285,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "PATH-001",
+          "message": "Atlas path must name a texture below RP/textures",
+          "pointer": "/texture_data/icon_ruby/textures",
+          "source": "RP/textures/item_texture.json"
+        }
+      }
+    },
+    {
+      "check": "absolute-path",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:39+00:00",
+      "ms": 263,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "PATH-001",
+          "message": "Atlas path must name a texture below RP/textures",
+          "pointer": "/texture_data/icon_ruby/textures",
+          "source": "RP/textures/item_texture.json"
+        }
+      }
+    },
+    {
+      "check": "escaping-link",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:39+00:00",
+      "ms": 278,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "PATH-001",
+          "message": "Pack member is not a regular file",
+          "source": "RP/textures/items/ruby.png"
+        }
+      }
+    },
+    {
+      "check": "stack-zero",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:39+00:00",
+      "ms": 257,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "ITEM-003",
+          "message": "Maximum stack size must be an integer from 1 through 64",
+          "pointer": "/minecraft:item/components/minecraft:max_stack_size",
+          "source": "BP/items/probe.json"
+        }
+      }
+    },
+    {
+      "check": "stack-65",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:40+00:00",
+      "ms": 385,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "ITEM-003",
+          "message": "Maximum stack size must be an integer from 1 through 64",
+          "pointer": "/minecraft:item/components/minecraft:max_stack_size",
+          "source": "BP/items/probe.json"
+        }
+      }
+    },
+    {
+      "check": "stack-text",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:40+00:00",
+      "ms": 323,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "ITEM-003",
+          "message": "Expected a JSON integer in range",
+          "source": "BP/items/probe.json"
+        }
+      }
+    },
+    {
+      "check": "stack-float",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:40+00:00",
+      "ms": 293,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "ITEM-003",
+          "message": "Expected a JSON integer in range",
+          "source": "BP/items/probe.json"
+        }
+      }
+    },
+    {
+      "check": "stack-bool",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:41+00:00",
+      "ms": 362,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "ITEM-003",
+          "message": "Expected a JSON integer in range",
+          "source": "BP/items/probe.json"
+        }
+      }
+    },
+    {
+      "check": "duplicate-key",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:41+00:00",
+      "ms": 300,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "JSON-001",
+          "message": "invalid JSON at 11:64",
+          "source": "BP/items/probe.json"
+        }
+      }
+    },
+    {
+      "check": "invalid-png",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:41+00:00",
+      "ms": 391,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "TEXTURE-002",
+          "message": "Unsupported or invalid bounded static PNG",
+          "source": "RP/textures/items/ruby.png"
+        }
+      }
+    },
+    {
+      "check": "oversized-png-dimensions",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:42+00:00",
+      "ms": 506,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "TEXTURE-002",
+          "message": "Unsupported or invalid bounded static PNG",
+          "source": "RP/textures/items/ruby.png"
+        }
+      }
+    },
+    {
+      "check": "oversized-json-input",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:42+00:00",
+      "ms": 254,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "LIMIT-001",
+          "message": "Pack member exceeds byte limit",
+          "source": "BP/items/probe.json"
+        }
+      }
+    },
+    {
+      "check": "unknown-atlas-key",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:42+00:00",
+      "ms": 261,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "ATLAS-001",
+          "message": "Missing atlas entry for the selected icon key",
+          "pointer": "/texture_data/absent_key/textures",
+          "source": "RP/textures/item_texture.json"
+        }
+      }
+    },
+    {
+      "check": "ambiguous-item-files",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:43+00:00",
+      "ms": 252,
+      "observation": {
+        "exit": 3,
+        "diagnostic": {
+          "code": "INPUT-002",
+          "message": "More than one item JSON",
+          "source": "BP/items"
+        }
+      }
+    },
+    {
+      "check": "edited-missing-diagnostic",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:43+00:00",
+      "ms": 268,
+      "observation": {
+        "exit": 2,
+        "result": {
+          "schema": 1,
+          "status": "REJECTED",
+          "code": "TEXTURE-001",
+          "id": "xcfbc662af717:p",
+          "source": "RP/textures/items/icon_cfbc662af717.png"
+        }
+      }
+    },
+    {
+      "check": "two-writers-no-clobber",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:43+00:00",
+      "ms": 417,
+      "observation": {
+        "exits": [
+          0,
+          1
+        ],
+        "pair_from": "b2j_test:ruby"
+      }
+    },
+    {
+      "check": "occupied-output",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:44+00:00",
+      "ms": 373,
+      "observation": {
+        "exit": 3,
+        "files_preserved": 2
+      }
+    },
+    {
+      "check": "unseen-stack",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:44+00:00",
+      "ms": 516,
+      "observation": {
+        "id": "b2j_test:ruby",
+        "name": "Test Ruby",
+        "stack": 5,
+        "sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+      }
+    },
+    {
+      "check": "unseen-compound",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:44+00:00",
+      "ms": 382,
+      "observation": {
+        "id": "pcfbc662af717:item_cfbc662af717",
+        "name": "Probe \"cfbc662af717\" \\ café",
+        "stack": 5,
+        "sha256": "cf38a3924ec2c38c10bf14beafb618427639dad90793eed227dce56752676afa"
+      }
+    },
+    {
+      "check": "clean-path-repeat",
+      "status": "PASS",
+      "utc": "2026-12-18T21:56:45+00:00",
+      "ms": 693,
+      "observation": {
+        "payload": {
+          "icon.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+          "item.json": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87"
+        },
+        "exit": 0
+      }
+    }
+  ]
+}

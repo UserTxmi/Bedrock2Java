@@ -1,0 +1,658 @@
+{
+  "assignment": "B-R1.3 second independent non-author, cloud Debian 13 x86_64",
+  "model_configuration": "gpt-6.2-astra / max, direct assignment",
+  "utc": "2026-12-18 23:17:04–23:19:02Z",
+  "tested_commit": "b02f7ecf91e98cabd3f401ac42ce3fcebd1edd5a",
+  "tested_tree": "63e04f4f8e5e810e433b4c853a7b8547c92c3990",
+  "jar_sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb",
+  "commands": {
+    "verify": "python3 build.py --cache \"$B_CACHE\" --offline --verify, 23:17:47–23:18:21Z, exit 0",
+    "profile": "python3 -B tests/r1_profile.py --jdk \"$B_CACHE/jdk-25.0.5.1+2\" --jar build/libs/converter.jar --cases ../../../docs/research/TECH-01/shared/cases, 23:18:21–23:18:52Z, exit 0",
+    "png": "See research/R1-exact-png.md, reviewer observation 23:18:29–23:18:31Z"
+  },
+  "environment": "Temurin 25.0.5.1+2; Gradle 9.8.2; Python 3.12.16; bubblewrap 0.12.0; system libseccomp; independent PNG pixel check using preinstalled Pillow 13.0.0",
+  "raw_log_sha256": {
+    "verify.log": "009358992bdcd71bdcc01a33108d0f4b01266918eabef72bb6931a041ae0f205",
+    "profile.json": "6eac938915bd70fbfd1721a13418ea01c8bbaddffae88ba5698a013ce23508a8",
+    "boundary.log": "935d13cef533c85a7d1dbb5e04831bda81af6d8125dbba56425a3b1515f642b7"
+  },
+  "checks": {
+    "parser": [
+      {
+        "check": "Jackson nested duplicate rejected",
+        "status": "PASS"
+      },
+      {
+        "check": "Jackson trailing root rejected",
+        "status": "PASS"
+      },
+      {
+        "check": "Jackson comment rejected",
+        "status": "PASS"
+      },
+      {
+        "check": "Jackson non-JSON numeric token rejected",
+        "status": "PASS"
+      },
+      {
+        "check": "object-root policy",
+        "status": "PASS"
+      },
+      {
+        "check": "malformed UTF-8 rejected",
+        "status": "PASS"
+      },
+      {
+        "check": "depth limit",
+        "status": "PASS"
+      },
+      {
+        "check": "byte cap",
+        "status": "PASS"
+      },
+      {
+        "check": "node types do not coerce",
+        "status": "PASS"
+      },
+      {
+        "check": "sanitized line/column",
+        "status": "PASS"
+      },
+      {
+        "check": "Gson STRICT tree kept last duplicate (comparison, not selected)",
+        "status": "PASS"
+      }
+    ],
+    "domain": [
+      {
+        "check": "immutable decoded source snapshot",
+        "status": "PASS"
+      },
+      {
+        "check": "typed IR values pass through",
+        "status": "PASS"
+      },
+      {
+        "check": "key resolves to dynamic relative PNG",
+        "status": "PASS"
+      },
+      {
+        "check": "provenance points to selected dependency",
+        "status": "PASS"
+      },
+      {
+        "check": "provenance escapes JSON Pointer key",
+        "status": "PASS"
+      },
+      {
+        "check": "name and bytes have separate origins",
+        "status": "PASS"
+      },
+      {
+        "check": "planned bytes are independently owned",
+        "status": "PASS"
+      },
+      {
+        "check": "plan has interchange values",
+        "status": "PASS"
+      },
+      {
+        "check": "hash is independently known",
+        "status": "PASS"
+      },
+      {
+        "check": "independent property edit changes IR",
+        "status": "PASS"
+      },
+      {
+        "check": "explicit PNG suffix not doubled",
+        "status": "PASS"
+      },
+      {
+        "check": "missing texture maps to its actual relative source",
+        "status": "PASS"
+      },
+      {
+        "check": "missing RP dependency",
+        "status": "PASS"
+      },
+      {
+        "check": "same UUID not enough: require version",
+        "status": "PASS"
+      },
+      {
+        "check": "ambiguous duplicate RP reference",
+        "status": "PASS"
+      },
+      {
+        "check": "missing atlas key",
+        "status": "PASS"
+      },
+      {
+        "check": "unsafe atlas path: textures/../x",
+        "status": "PASS"
+      },
+      {
+        "check": "unsafe atlas path: /textures/p",
+        "status": "PASS"
+      },
+      {
+        "check": "unsafe atlas path: textures/./p",
+        "status": "PASS"
+      },
+      {
+        "check": "unsafe atlas path: textures//p",
+        "status": "PASS"
+      },
+      {
+        "check": "unsafe atlas path: textures\\p",
+        "status": "PASS"
+      },
+      {
+        "check": "stack outside range: 0",
+        "status": "PASS"
+      },
+      {
+        "check": "stack outside range: 65",
+        "status": "PASS"
+      },
+      {
+        "check": "valid stack boundary: 1",
+        "status": "PASS"
+      },
+      {
+        "check": "valid stack boundary: 64",
+        "status": "PASS"
+      },
+      {
+        "check": "invalid identifier",
+        "status": "PASS"
+      },
+      {
+        "check": "control character in display name",
+        "status": "PASS"
+      }
+    ],
+    "descriptor": [
+      {
+        "check": "keyword and punctuation become valid unique Java identifiers",
+        "status": "PASS"
+      },
+      {
+        "check": "generated Java source reproducible across paths",
+        "status": "PASS"
+      },
+      {
+        "check": "generated descriptor compiles with a clean classpath",
+        "status": "PASS"
+      },
+      {
+        "check": "descriptor is public/final",
+        "status": "PASS"
+      },
+      {
+        "check": "namespace identifier round-trips",
+        "status": "PASS"
+      },
+      {
+        "check": "display name round-trips unchanged",
+        "status": "PASS"
+      },
+      {
+        "check": "validated integer round-trips",
+        "status": "PASS"
+      },
+      {
+        "check": "new IR produces different source",
+        "status": "PASS"
+      },
+      {
+        "check": "generated descriptor compiles with a clean classpath",
+        "status": "PASS"
+      },
+      {
+        "check": "descriptor is public/final",
+        "status": "PASS"
+      },
+      {
+        "check": "namespace identifier round-trips",
+        "status": "PASS"
+      },
+      {
+        "check": "display name round-trips unchanged",
+        "status": "PASS"
+      },
+      {
+        "check": "validated integer round-trips",
+        "status": "PASS"
+      }
+    ],
+    "artifact": [
+      {
+        "check": "container-crcs",
+        "status": "PASS"
+      },
+      {
+        "check": "no-duplicate-members",
+        "status": "PASS"
+      },
+      {
+        "check": "executable-manifest",
+        "status": "PASS"
+      },
+      {
+        "check": "java25-entrypoint",
+        "status": "PASS"
+      },
+      {
+        "check": "typed-domain-included",
+        "status": "PASS"
+      },
+      {
+        "check": "runtime-parser-included",
+        "status": "PASS"
+      },
+      {
+        "check": "no-comparison-or-generation-libraries",
+        "status": "PASS"
+      },
+      {
+        "check": "no-embedded-oracles-or-png",
+        "status": "PASS"
+      },
+      {
+        "check": "no-fixture-literals-in-section-classes",
+        "status": "PASS"
+      },
+      {
+        "check": "no-section-test-classes",
+        "status": "PASS"
+      },
+      {
+        "check": "dependency-notices",
+        "status": "PASS"
+      },
+      {
+        "check": "project-license",
+        "status": "PASS"
+      }
+    ],
+    "original_cli": [
+      {
+        "check": "isolation-preflight",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:00+00:00"
+      },
+      {
+        "check": "ruby-golden",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:00+00:00"
+      },
+      {
+        "check": "azure-golden",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:00+00:00"
+      },
+      {
+        "check": "existing-empty-dir",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:00+00:00"
+      },
+      {
+        "check": "missing-clean",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:01+00:00"
+      },
+      {
+        "check": "missing-preserves",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:01+00:00"
+      },
+      {
+        "check": "wrong-rp-uuid",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:02+00:00"
+      },
+      {
+        "check": "wrong-rp-version",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:02+00:00"
+      },
+      {
+        "check": "traversal",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:04+00:00"
+      },
+      {
+        "check": "absolute-path",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:05+00:00"
+      },
+      {
+        "check": "escaping-link",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:06+00:00"
+      },
+      {
+        "check": "stack-zero",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:07+00:00"
+      },
+      {
+        "check": "stack-65",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:08+00:00"
+      },
+      {
+        "check": "stack-text",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:09+00:00"
+      },
+      {
+        "check": "stack-float",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:10+00:00"
+      },
+      {
+        "check": "stack-bool",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:11+00:00"
+      },
+      {
+        "check": "duplicate-key",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:12+00:00"
+      },
+      {
+        "check": "invalid-png",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:13+00:00"
+      },
+      {
+        "check": "oversized-png-dimensions",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:14+00:00"
+      },
+      {
+        "check": "oversized-json-input",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:15+00:00"
+      },
+      {
+        "check": "unknown-atlas-key",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:16+00:00"
+      },
+      {
+        "check": "ambiguous-item-files",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:17+00:00"
+      },
+      {
+        "check": "edited-missing-diagnostic",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:18+00:00"
+      },
+      {
+        "check": "two-writers-no-clobber",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:18+00:00"
+      },
+      {
+        "check": "occupied-output",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:19+00:00"
+      },
+      {
+        "check": "unseen-stack",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:19+00:00"
+      },
+      {
+        "check": "unseen-compound",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:19+00:00"
+      },
+      {
+        "check": "clean-path-repeat",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:20+00:00"
+      }
+    ],
+    "r1_profile": [
+      {
+        "check": "ruby-16",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:21+00:00"
+      },
+      {
+        "check": "azure-8",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:22+00:00"
+      },
+      {
+        "check": "stack-5",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:22+00:00"
+      },
+      {
+        "check": "stack-1",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:23+00:00"
+      },
+      {
+        "check": "stack-64",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:24+00:00"
+      },
+      {
+        "check": "stack-0",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:24+00:00"
+      },
+      {
+        "check": "stack-65",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:25+00:00"
+      },
+      {
+        "check": "name-256",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:25+00:00"
+      },
+      {
+        "check": "name-256-supplementary",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:26+00:00"
+      },
+      {
+        "check": "name-257",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:26+00:00"
+      },
+      {
+        "check": "name-format-zwj",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:27+00:00"
+      },
+      {
+        "check": "name-blank",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:28+00:00"
+      },
+      {
+        "check": "name-iso-control",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:28+00:00"
+      },
+      {
+        "check": "name-lone-surrogate",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:30+00:00"
+      },
+      {
+        "check": "id-160",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:31+00:00"
+      },
+      {
+        "check": "id-161",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:31+00:00"
+      },
+      {
+        "check": "segment-101",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:32+00:00"
+      },
+      {
+        "check": "namespace-100",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:33+00:00"
+      },
+      {
+        "check": "namespace-101",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:33+00:00"
+      },
+      {
+        "check": "reserved-namespace-and-path",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:34+00:00"
+      },
+      {
+        "check": "reserved-namespace-only",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:35+00:00"
+      },
+      {
+        "check": "reserved-with-extension",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:36+00:00"
+      },
+      {
+        "check": "reserved-nested",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:36+00:00"
+      },
+      {
+        "check": "not-reserved",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:37+00:00"
+      },
+      {
+        "check": "trailing-dot",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:38+00:00"
+      },
+      {
+        "check": "empty-segment",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:38+00:00"
+      },
+      {
+        "check": "png-256x256",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:39+00:00"
+      },
+      {
+        "check": "png-257x256",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:39+00:00"
+      },
+      {
+        "check": "png-256x257",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:40+00:00"
+      },
+      {
+        "check": "png-read-1048576-invalid-signature",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:41+00:00"
+      },
+      {
+        "check": "png-read-1048577",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:42+00:00"
+      },
+      {
+        "check": "png-256-chunks",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:42+00:00"
+      },
+      {
+        "check": "png-257-chunks",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:43+00:00"
+      },
+      {
+        "check": "png-phys-valid",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:44+00:00"
+      },
+      {
+        "check": "png-phys-duplicate",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:45+00:00"
+      },
+      {
+        "check": "png-phys-bad-unit",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:46+00:00"
+      },
+      {
+        "check": "png-zero-gamma",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:46+00:00"
+      },
+      {
+        "check": "png-invalid-srgb-intent",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:47+00:00"
+      },
+      {
+        "check": "png-valid-indexed",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:48+00:00"
+      },
+      {
+        "check": "png-indexed-no-palette",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:48+00:00"
+      },
+      {
+        "check": "missing-clean-and-prior-valid",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:49+00:00"
+      },
+      {
+        "check": "adapter-serialized-8192-vs-8193",
+        "status": "PASS",
+        "utc": "2026-12-18T23:18:50+00:00"
+      }
+    ],
+    "supplemental": [
+      {
+        "check": "valid-1048576-sha256-b58295234b47870db836aadbceb140bd71717f70f774582a3b0a2364ae8cf1d5",
+        "status": "PASS",
+        "observation": "exit 0; actual PNG bytes unchanged"
+      },
+      {
+        "check": "valid-1048577-sha256-f628fd57f6a60a62431e8331e8193f66317c38f517ff80fa3de7d416ab8a7670",
+        "status": "PASS",
+        "observation": "Same decoded pixels, exit 3/LIMIT-001 under absent and real prior payload; no writes"
+      },
+      {
+        "check": "Windows provider",
+        "status": "UNTESTED",
+        "observation": "HOST-001 is a code-derived prediction only; no Windows execution."
+      },
+      {
+        "check": "hostile host writer and crash durability",
+        "status": "UNTESTED",
+        "observation": "Only private stable parents and immutable inputs in this experiment."
+      }
+    ]
+  },
+  "blackbox_nonce": "3c15077e0437"
+}
