@@ -113,6 +113,17 @@ All entries approved. A dash identifies direct instructions. Preserve the origin
 | D107 | - | Investigate outstanding ENV-01 capabilities during TECH-01. |
 | D108 | - | Apply consistent evidence criteria to future investigations. |
 | D109 | - | Integrate the three reports into research/env-01 and prepare a PR to main. |
+| D110 | - | Use Minecraft Java 26.3 as the experimental target. |
+| D111 | - | Validate JDK 25, Gradle 9.8.2, Loom 1.19.6, Fabric Loader 0.20.1 and Fabric API 0.169.0+26.3 together. |
+| D112 | - | Approve TECH-01 sections A, B and C with six tasks each. |
+| D113 | - | Freeze the shared TECH-01 v1 contracts for this experiment. |
+| D114 | - | Use the synthetic Ruby, Azure and Missing cases. |
+| D115 | - | Authorize isolated tool installations in cloud workspaces. |
+| D116 | - | Test multi-file and binary GitHub API publication on a dedicated A task branch. |
+| D117 | - | Designate DOT 01 to coordinate research integration after separate authorization. |
+| D118 | - | Allow later reuse of individually reviewed experimental components. |
+| D119 | - | Approve the [experiment plan](research/TECH-01/README.md) and its acceptance criteria. |
+| D120 | - | Prepare the common GitHub base and authorize execution of the three experimental sections under their respective assignments. |
 
 ## ENV-01 acceptance · 2026-12-18
 
@@ -128,4 +139,4 @@ The director accepted the assessment. Original observations remain in [A](env/A.
 
 Define one observable criterion per check before execution. PASS requires direct evidence of the complete criterion. FAIL records an observed unmet criterion. BLOCKED records an attempted check prevented by a missing prerequisite or permission. UNTESTED means the check has not run. Record narrower successes and fallback paths separately. Retain timestamps, sanitized evidence, impact and next action.
 
-TECH-01 execution requires a separate assignment.
+D120 authorizes section work upon assignment. Joint integration, acceptance, E01 and release remain separate decisions.

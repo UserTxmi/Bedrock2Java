@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "b2j_test:azure",
+  "name": "Test Azure",
+  "maxStackSize": 8,
+  "icon": "icon.png",
+  "sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c"
+}

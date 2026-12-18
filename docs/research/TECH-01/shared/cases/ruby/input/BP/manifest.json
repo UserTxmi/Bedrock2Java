@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Test Ruby BP",
+    "description": "Bedrock2Java TECH-01 synthetic fixture",
+    "uuid": "0533aae8-2d38-5f47-ba02-b0dd9d1dc070",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2d465f9d-3189-5927-b93a-739e0aa69df6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "273173ac-d844-5e44-b939-40cc782d00a5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

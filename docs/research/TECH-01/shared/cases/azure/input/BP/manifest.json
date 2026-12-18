@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Test Azure BP",
+    "description": "Bedrock2Java TECH-01 synthetic fixture",
+    "uuid": "cf13b2b6-13e2-5cf6-8a75-4a799c1c4826",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a3a7e2da-a77c-5897-b8da-224fb0558a53",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9aa8598c-9131-572d-a05b-92eff7fba693",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

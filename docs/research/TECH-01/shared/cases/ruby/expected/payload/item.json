@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "b2j_test:ruby",
+  "name": "Test Ruby",
+  "maxStackSize": 16,
+  "icon": "icon.png",
+  "sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "minecraft": "26.3",
+  "java": 25,
+  "gradle": "9.8.2",
+  "loom": "1.19.6",
+  "loader": "0.20.1",
+  "fabricApi": "0.169.0+26.3",
+  "modId": "b2j_probe",
+  "modVersion": "0.0.1"
+}
