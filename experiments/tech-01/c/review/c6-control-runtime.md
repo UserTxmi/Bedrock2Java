@@ -17,7 +17,7 @@ Reviewer: C2-FABRIC (not the author of the control, Java fallback harness, inspe
 | Mutated size 5 propagates into the registry/stack | PASS | Separate JVM, 21:57:09–15 UTC: identically named Ruby item with mutated payload and matching alternate JAR `33cbd6a7490f9eefcbd11819e97f8a7bde33e6e3a22dd6f6a97b6cee0e57128e`, actual maximum 5; 1/1. |
 | Registry test detects inconsistent expected stack | PASS | Supplied a private expectation of 8 against the original Ruby JAR. The test exited nonzero as intended; one failure, expected 8, observed 16 (21:57:39 UTC). This is a passing negative control, not a failure of normal registration. |
 | Ruby ItemStack split behavior | PASS | Repeated enhanced harness on independently rebuilt original Ruby JAR at 21:58:27 UTC: 17 items split to 16+1, one successful test. This is an in-memory stack operation, not inventory gameplay. |
-| Dedicated server | BLOCKED | No owner-cleared licensed environment supplied; not started. |
+| Dedicated server | UNTESTED (R1 erratum; originally BLOCKED) | No server command was invoked; an owner-cleared licensed environment is a prerequisite, not an attempted start. All historical measurements above are unchanged. |
 | Authenticated client rendering and multiplayer connection | UNTESTED | This reviewer examined a headless loader bootstrap in client-side classpath mode, not a client process, authenticated session, world or network connection. |
 | Official GameTest runs and manual gameplay | UNTESTED by this reviewer | Neither the ordinary JUnit assertions nor bytecode inspection is a Minecraft GameTest or manual acceptance. |
 | Windows, OS-enforced network isolation | UNTESTED by this reviewer | Offline Gradle mode covered the fallback only; it is not a network sandbox. |

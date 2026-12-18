@@ -5,6 +5,18 @@
 `b2j_probe`; never put both JARs in one profile. Record UTC time, OS, commit and production
 JAR SHA-256 before a run. Do not publish game libraries, client assets, worlds or account data.
 
+## Which checks actually ran?
+
+The historical run and its results are recorded in [C5](evidence/C5.md). The registry unit
+probe ran against JARs built by the **alternative** Gradle Java harness, not Loom. It did not
+start a game. Under D108, server GameTest, client GameTest, singleplayer and dedicated server
+startup are each **UNTESTED**: no corresponding command was invoked. Server runs require a
+suitable private environment with licensing resolved by the responsible owner. Client GameTest
+requires a working graphics surface; singleplayer additionally needs an entitled profile.
+The attempted display preflight below has its own FAIL/BLOCKED results. The game commands in
+this runbook are **future** controls; R1 neither authorizes nor runs them. The generated
+project's `report.json` records only `GENERATED`; never upgrade it from external harness results.
+
 ## Evidence ladder (one D108 decision per observation)
 
 1. **GENERATED:** inspect editable Java, mod metadata, item definition, model, translation and

@@ -58,7 +58,13 @@ not arbitrary Bedrock add-ons, operating systems or versions.
 
 ## Section acceptance matrix · D108
 
-**50 section criteria: 32 PASS / 1 FAIL / 10 BLOCKED / 7 UNTESTED.**
+**50 section criteria (R1 classification): 32 PASS / 1 FAIL / 6 BLOCKED / 11 UNTESTED.**
+See the [R1 independent review and tested revisions](evidence/R1-review.md).
+The [original matrix at `47cc5bb`](https://github.com/UserTxmi/Bedrock2Java/blob/47cc5bb7eb7f7be30f9786b14bab35ccc2ad3883/experiments/tech-01/c/README.md#section-acceptance-matrix--d108)
+recorded **32 / 1 / 10 / 7** in the same order. R1 changes four status labels, not any
+observed result: neither GameTest, singleplayer nor dedicated startup was invoked. A missing
+prerequisite is not a blocked launch unless the launch was actually attempted. The display
+and Loom attempts retain their original results. See the [runtime disposition](evidence/C5.md).
 This is the count of the uniquely identified criteria below, **not** a sum of overlapping unit
 test assertions, archive checks and independent replays. The linked component reports show those
 finer results (including per-case assertions) and initial failures separately.
@@ -100,10 +106,10 @@ finer results (including per-case assertions) and initial failures separately.
 | `C5/azure-stack` | Observe Azure max and split on real ItemStack | PASS | 8 and 8+1 at 21:57:35Z. |
 | `C5/mutation-reg` | Register the mutated Ruby artifact | PASS | Third JVM, same ID, independently mutated project/JAR. |
 | `C5/mutation-stack` | Observe mutated stack limit and division | PASS | 5 and 5+1 at 21:57:42Z, no hardcoded fixture return. |
-| `C5/server-gametest` | Run server GameTest in a suitable authorized setup | BLOCKED | Owner-cleared license/environment not supplied; no server started. |
-| `C5/client-gametest` | Run a graphical client GameTest | BLOCKED | No working local graphics surface. No CI or other runner was authorized for this run. |
-| `C5/singleplayer` | Play and inspect translated item/icon and inventory in singleplayer | BLOCKED | Local display could not start; no entitled graphical profile provided. No visual or /give result. |
-| `C5/dedicated` | Start and load the mod on a private dedicated server | BLOCKED | Owner's pre-resolved license and suitable server environment not supplied. No EULA accepted. |
+| `C5/server-gametest` | Run server GameTest in a suitable authorized setup | UNTESTED | Not invoked. Prerequisite: a suitable server test environment with licensing resolved by its owner. |
+| `C5/client-gametest` | Run a graphical client GameTest | UNTESTED | Not invoked. Prerequisite: a working graphical surface for the authorized client test. |
+| `C5/singleplayer` | Play and inspect translated item/icon and inventory in singleplayer | UNTESTED | No client/world or /give command was launched. Prerequisites: usable display and an entitled profile. |
+| `C5/dedicated` | Start and load the mod on a private dedicated server | UNTESTED | No dedicated process was started. Prerequisite: private server environment with license resolved by its owner. |
 | `C5/connection` | Perform an authenticated client join | UNTESTED | No licensed server/client session was started. |
 | `C5/reconnect` | Disconnect and reconnect with quantities intact | UNTESTED | No game session; see [runtime protocol](RUNTIME.md). |
 | `C5/restart` | Verify same-world inventory after dedicated-server restart | UNTESTED | No game world or server process. |
@@ -138,11 +144,14 @@ C5 after protocol and independent case artifacts were inspected; C6 closed with 
 reviews and validation of the assembled section. The server licensing and
 display blockers remain open; no substitute build or static inspectors override them.
 
-**Next action for an authorized runner:** replay the original unmodified projects on a host
-supporting local Unix sockets; repeat with a warmed, then network-disabled cache, retaining
-the outputs and hashes. On a graphics-capable runner with already-resolved entitlements,
-execute the private GameTest and director acceptance protocol. This handoff does not itself
-authorize a server, CI mutation, integration or release.
+**Pending control; separate authorization required.** On a compatible host supporting local Unix
+sockets, test the unchanged control and each original emitted project with Loom **1.19.6**:
+`./gradlew --no-daemon --console=plain clean build` and then the same command with `--offline`
+and the warmed cache. Record toolchain, command, UTC, exit, hashes (if produced) and limitations.
+Do not patch Loom or use a Gradle Java harness JAR in place of a Loom result. An OS-isolated,
+network-denied replay is a separate check from the Gradle flag. The authorized R1 run starts
+no new runner, client, server or GameTest and enables no CI. The graphics/entitlement and
+private license-cleared server prerequisites are independent of the compiler control.
 
 Initial section ref and target were both `341a36ad1bb246c83429bcca4e02ef14f1eb56ef`.
 Publication uses only the existing `research/tech-01-c` ref, one parent per GitHub API commit,
