@@ -19,7 +19,9 @@ class ReportRendererTest {
 
     @ParameterizedTest @ValueSource(booleans = {false, true})
     void commonReportIsRepresentedExactly(boolean solo) throws Exception {
-        var source = ReportOracle.golden(solo).report();
+        var example = ReportOracle.golden(solo);
+        var source = example.report();
+        assertProjection(source, example);
         Bundle b = ReportRenderer.render(source, new Budget());
         assertSame(source, b.report());
         assertProjection(source, b);
@@ -36,15 +38,11 @@ class ReportRendererTest {
         assertTrue(b.log().contains("GEOMETRY (geometrías): " + (solo ? "0 / 0" : "1 / 2")));
     }
 
-    private static void assertProjection(Report r, Bundle b) throws Exception {
+    static void assertProjection(Report r, Bundle b) throws Exception {
         assertEquals(JSON.valueToTree(r), JSON.readTree(b.json()));
         assertEquals(ReportOracle.html(b.log()), b.html());
         assertTrue(b.log().contains(r.status().name()));
-        for (Edge edge : r.edges()) {
-            assertTrue(b.log().contains(edge.manifest() + "/dependencies/" + edge.index()));
-            assertTrue(b.log().contains(edge.resolution().name()));
-            for (String candidate : edge.candidates()) assertTrue(b.log().contains(candidate));
-        }
+        DeclarationWitness.check(r, b.log());
         for (Entry e : r.inventory().files()) {
             assertTrue(b.log().contains(e.path()));
             assertTrue(b.log().contains(e.sha256()));
