@@ -2,12 +2,12 @@
 
 An open-source project to convert one Minecraft Bedrock add-on into a playable Java Edition mod, editable sources and a compatibility report.
 
-**Planning baseline · Phase 00.10.** No converter, Gradle wrapper, CI deployment or playable artifact exists yet. The next activity is ENV-01. The director must separately commission TECH-01 and each implementation stage.
+**E01 preparation · D130.** H00 research is complete. This branch contains shared contracts, development infrastructure and synthetic tests, not a working converter or a product release. See the [stage brief](docs/stages/01/STAGE.md) before building.
 
 ## Start here
 
-- Director — [Spanish start guide](INICIO_ES.md)
-- DOT coordinators — [operating rules](AGENTS.md) and [ENV-01](docs/env/ENV-01.md)
+- Director — [Spanish verification plan](docs/stages/01/ACCEPTANCE_ES.md)
+- DOT coordinators — [operating rules](AGENTS.md) and [contracts](docs/stages/01/CONTRACTS.md)
 - Contributors — [workflow](CONTRIBUTING.md), [architecture](ARCHITECTURE.md), [engineering standards](ENGINEERING_STANDARDS.md), [testing](TESTING.md) and [security](SECURITY.md)
 - Planning — [roadmap](ROADMAP.md), [decisions](docs/DECISIONS.md), [architecture record](docs/adr/0001-pipeline.md), [research](docs/RESEARCH.md), [dependencies](docs/DEPENDENCIES.md) and [debt](docs/TECHNICAL_DEBT.md)
 - Stage preparation — [template instructions](docs/templates/README.md) and [glossary](docs/GLOSSARY.md)

@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "b2j_demo",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "icon_lima": {
+      "textures": "textures/items/lima"
+    }
+  }
+}

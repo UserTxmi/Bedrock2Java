@@ -1,0 +1,53 @@
+case	observation	D108	end_utc	elapsed_s	exit	status	analyzer_calls	backend_calls	findings	input_sha256	three_reports_sha256	vs_D137_reports	project_14_manifest_sha256	original_icon_sha256	changed_files	expected_rejection_or_check
+lima-12	launch	PASS	2026-12-19T18:39:08.057Z	0.73	1	FAILED	-	-	5	6c41ced07bd0d196a9a6bc044e28d3a85dfea67829131e2585db2f54a8c20dfa	365fa69a939b8b27177cd433566072d59237be91a5553a5d159e99ede8b7c7eb	changed	-	-	-	-
+missing-strict original intact	report-copy	PASS	2026-12-19T18:39:08.620Z	-	-	-	-	-	-	-	-	-	-	-	-	ten fields and applicable loss label match the independent oracle
+same English remedy in three surfaces	report-copy	PASS	2026-12-19T18:39:08.620Z	-	-	-	-	-	-	-	-	-	-	-	-	json: TEXTURE-001.remedy mismatch; html: TEXTURE-001.remedy mismatch; log: TEXTURE-001.remedy mismatch
+different remedy only in log	report-copy	PASS	2026-12-19T18:39:08.620Z	-	-	-	-	-	-	-	-	-	-	-	-	log: TEXTURE-001.remedy mismatch
+duplicate finding in JSON	report-copy	PASS	2026-12-19T18:39:08.620Z	-	-	-	-	-	-	-	-	-	-	-	-	json: duplicate finding TEXTURE-001
+duplicate JSON member	report-copy	PASS	2026-12-19T18:39:08.620Z	-	-	-	-	-	-	-	-	-	-	-	-	json: duplicate member
+duplicate individual HTML field	report-copy	PASS	2026-12-19T18:39:08.620Z	-	-	-	-	-	-	-	-	-	-	-	-	html: duplicate field remedy
+duplicate individual log field	report-copy	PASS	2026-12-19T18:39:08.620Z	-	-	-	-	-	-	-	-	-	-	-	-	log: duplicate field remedy
+inline markup in HTML text	report-copy	PASS	2026-12-19T18:39:08.620Z	-	-	-	-	-	-	-	-	-	-	-	-	html: markup in text
+missing-strict	launch	PASS	2026-12-19T18:39:08.620Z	0.562	2	REJECTED	-	-	1	b0ef813b587a7d7dbbb4f1c4b35dcfb1fc6addd64a9befaf8eb00ac6e5e70de2	0ca73d5f7dc98ece3c7f19d67e543c34ce15f6db61bce52aea176dfc3f8394d2	changed	-	-	-	-
+missing-permissive	launch	PASS	2026-12-19T18:39:09.095Z	0.474	2	REJECTED	-	-	1	b0ef813b587a7d7dbbb4f1c4b35dcfb1fc6addd64a9befaf8eb00ac6e5e70de2	a25e5a89f5e53b3a206b4a42ffefbb709439b491a7cc7f9006acbc44b1c48e82	changed	-	-	-	-
+glint-strict original intact	report-copy	PASS	2026-12-19T18:39:09.669Z	-	-	-	-	-	-	-	-	-	-	-	-	ten fields and applicable loss label match the independent oracle
+strict consumed loss added	report-copy	PASS	2026-12-19T18:39:09.669Z	-	-	-	-	-	-	-	-	-	-	-	-	html: loss label vs fidelity; log: loss label vs fidelity
+glint-strict	launch	PASS	2026-12-19T18:39:09.669Z	0.572	2	REJECTED	-	-	1	dc9f27fb035e1be42ccb9504231c037bc1ff6f8a9f34b6be00c142726508272a	c751551eaf9efd2be5c5251cff5cf633a4c35263bb66a5f9173d8e2932d84bdb	changed	-	-	-	-
+glint-permissive original intact	report-copy	PASS	2026-12-19T18:39:10.512Z	-	-	-	-	-	-	-	-	-	-	-	-	ten fields and applicable loss label match the independent oracle
+permissive loss omitted	report-copy	PASS	2026-12-19T18:39:10.512Z	-	-	-	-	-	-	-	-	-	-	-	-	html: loss label vs fidelity; log: loss label vs fidelity
+glint-permissive	launch	PASS	2026-12-19T18:39:10.512Z	0.842	1	FAILED	-	-	6	dc9f27fb035e1be42ccb9504231c037bc1ff6f8a9f34b6be00c142726508272a	72e74b2dc7c01271ec927277ef4989d8add1266924603e35ee715d028924e912	changed	-	-	-	-
+formatted-strict	launch	PASS	2026-12-19T18:39:11.048Z	0.534	2	REJECTED	-	-	1	65a7aff3ba3a21fd4b8c7a5f2c7c255fb7cd47c7832f1ea111fc0381e086a26f	a625c2b51e580a15e60832b8962c5ea2f90bb5157032bfd2973134a1f69b0e46	changed	-	-	-	-
+formatted-permissive	launch	PASS	2026-12-19T18:39:11.563Z	0.513	2	REJECTED	-	-	1	65a7aff3ba3a21fd4b8c7a5f2c7c255fb7cd47c7832f1ea111fc0381e086a26f	3231551162d4f378122fa860be97357f0d069e759bcfa02db08976ed0348b3e8	changed	-	-	-	-
+unicode	launch	PASS	2026-12-19T18:39:12.260Z	0.696	1	FAILED	-	-	5	e7a74f60a01f38cb9e3b87b0d220370945fe97f2eaf94ca5681de85ef49ef8f1	365fa69a939b8b27177cd433566072d59237be91a5553a5d159e99ede8b7c7eb	changed	-	-	-	-
+ordinary-other-aux	launch	PASS	2026-12-19T18:39:13.075Z	0.814	1	FAILED	-	-	5	da8bc6d940fbf4457a27cef5f31ad18f9e86489d7f2cbc59281c76d360616a9e	8dab5c5264fdf265b653f9f889f4b8b9f9a3d4b37bcdc158e6f19fec996c1402	changed	-	-	-	-
+occupied	launch	PASS	2026-12-19T18:39:13.350Z	0.274	1	OCCUPIED	-	-	-	6c41ced07bd0d196a9a6bc044e28d3a85dfea67829131e2585db2f54a8c20dfa	-	not emitted	-	-	-	-
+inert-extra-text	launch	PASS	2026-12-19T18:39:13.954Z	0.603	1	FAILED	-	-	0	76ae106b11d26f02d8e38700b1b55a8d6b43c6e1d704481d1f33f441d6e3d125	f7654e4646b8209895c6940cf01e7238d6c3486d4f914b0a13105fd01abd48c1	changed	-	-	-	-
+ruby-16	launch	PASS	2026-12-19T18:39:14.749Z	0.79	1	FAILED	-	-	5	0b77c941869c995f8bfc6139fe53a0b6002b5416e0941a4b53414d005f53cf9f	c33ca5c15f7a2071bfd90aa39efc63964a615675b7a2bc0fe72ecfd4d2ad1acb	changed	-	-	-	-
+ruby-5	launch	PASS	2026-12-19T18:39:15.578Z	0.827	1	FAILED	-	-	5	f4621b189cbf917d01e8a7d66a9535487f77fe396329afd98218ef6e26e24d4a	c33ca5c15f7a2071bfd90aa39efc63964a615675b7a2bc0fe72ecfd4d2ad1acb	changed	-	-	-	-
+azure-8	launch	PASS	2026-12-19T18:39:16.365Z	0.786	1	FAILED	-	-	5	db4b43684efff9297d66bacbed45c88c899905b93dc119b67a3b51cb168716c1	e7e62b590ec93cf28f1b715e98190e01821833f767d1672b2e2cafbead1d0d88	changed	-	-	-	-
+lima-3	launch	PASS	2026-12-19T18:39:17.053Z	0.687	1	FAILED	-	-	5	50ae0da663cd2fdf392684ae1b8bd6d6a7b1a5a7d5772efc0d421cca3dae5a51	365fa69a939b8b27177cd433566072d59237be91a5553a5d159e99ede8b7c7eb	changed	-	-	-	-
+novel-23	launch	PASS	2026-12-19T18:39:17.755Z	0.7	1	FAILED	-	-	5	7fe694a3d23fde36e7a9ddc6ac86123764677c442af20f2c003301458bb4effa	c03acf1d6226c012dc0fd28a22f7a43abaf40e6f4e62f7490f2fee52eba2cb47	changed	-	-	-	-
+lima-12	observe	PASS	2026-12-19T18:39:18.456Z	0.7	1	FAILED	1	1	5	6c41ced07bd0d196a9a6bc044e28d3a85dfea67829131e2585db2f54a8c20dfa	365fa69a939b8b27177cd433566072d59237be91a5553a5d159e99ede8b7c7eb	changed	bd79df6565bb7f5ca2ffe88af4e2009616c4901e7a8f7be0ea4e4a2ae1fa28a7	9293abc155802a0b33ff691cb34363f53f631c176faef89c9cee82b79cb5632b	-	-
+missing-strict	observe	PASS	2026-12-19T18:39:18.969Z	0.513	2	REJECTED	1	0	1	b0ef813b587a7d7dbbb4f1c4b35dcfb1fc6addd64a9befaf8eb00ac6e5e70de2	0ca73d5f7dc98ece3c7f19d67e543c34ce15f6db61bce52aea176dfc3f8394d2	changed	-	-	-	-
+missing-permissive	observe	PASS	2026-12-19T18:39:19.546Z	0.575	2	REJECTED	1	0	1	b0ef813b587a7d7dbbb4f1c4b35dcfb1fc6addd64a9befaf8eb00ac6e5e70de2	a25e5a89f5e53b3a206b4a42ffefbb709439b491a7cc7f9006acbc44b1c48e82	changed	-	-	-	-
+glint-strict	observe	PASS	2026-12-19T18:39:20.099Z	0.552	2	REJECTED	1	0	1	dc9f27fb035e1be42ccb9504231c037bc1ff6f8a9f34b6be00c142726508272a	c751551eaf9efd2be5c5251cff5cf633a4c35263bb66a5f9173d8e2932d84bdb	changed	-	-	-	-
+glint-permissive	observe	PASS	2026-12-19T18:39:20.738Z	0.636	1	FAILED	1	1	6	dc9f27fb035e1be42ccb9504231c037bc1ff6f8a9f34b6be00c142726508272a	72e74b2dc7c01271ec927277ef4989d8add1266924603e35ee715d028924e912	changed	bd79df6565bb7f5ca2ffe88af4e2009616c4901e7a8f7be0ea4e4a2ae1fa28a7	9293abc155802a0b33ff691cb34363f53f631c176faef89c9cee82b79cb5632b	-	-
+formatted-strict	observe	PASS	2026-12-19T18:39:21.279Z	0.536	2	REJECTED	1	0	1	65a7aff3ba3a21fd4b8c7a5f2c7c255fb7cd47c7832f1ea111fc0381e086a26f	a625c2b51e580a15e60832b8962c5ea2f90bb5157032bfd2973134a1f69b0e46	changed	-	-	-	-
+formatted-permissive	observe	PASS	2026-12-19T18:39:21.782Z	0.501	2	REJECTED	1	0	1	65a7aff3ba3a21fd4b8c7a5f2c7c255fb7cd47c7832f1ea111fc0381e086a26f	3231551162d4f378122fa860be97357f0d069e759bcfa02db08976ed0348b3e8	changed	-	-	-	-
+unicode	observe	PASS	2026-12-19T18:39:22.453Z	0.67	1	FAILED	1	1	5	e7a74f60a01f38cb9e3b87b0d220370945fe97f2eaf94ca5681de85ef49ef8f1	365fa69a939b8b27177cd433566072d59237be91a5553a5d159e99ede8b7c7eb	changed	b3b34c7445ab9af2f98e77c379b8d15a3f1b1e1ed468373bd1f91c0d13b22826	9293abc155802a0b33ff691cb34363f53f631c176faef89c9cee82b79cb5632b	-	-
+ordinary-other-aux	observe	PASS	2026-12-19T18:39:23.088Z	0.633	1	FAILED	1	1	5	da8bc6d940fbf4457a27cef5f31ad18f9e86489d7f2cbc59281c76d360616a9e	8dab5c5264fdf265b653f9f889f4b8b9f9a3d4b37bcdc158e6f19fec996c1402	changed	3c3d4a0a26aa6a114cee85978bf02559fe3b673d3ad3f28c7e9164f263466abb	9293abc155802a0b33ff691cb34363f53f631c176faef89c9cee82b79cb5632b	-	-
+occupied	observe	PASS	2026-12-19T18:39:23.345Z	0.256	1	OCCUPIED	0	0	-	6c41ced07bd0d196a9a6bc044e28d3a85dfea67829131e2585db2f54a8c20dfa	-	not emitted	-	-	-	-
+inert-extra-text	observe	PASS	2026-12-19T18:39:23.791Z	0.444	1	FAILED	0	0	0	76ae106b11d26f02d8e38700b1b55a8d6b43c6e1d704481d1f33f441d6e3d125	f7654e4646b8209895c6940cf01e7238d6c3486d4f914b0a13105fd01abd48c1	changed	-	-	-	-
+ruby-16	observe	PASS	2026-12-19T18:39:24.454Z	0.662	1	FAILED	1	1	5	0b77c941869c995f8bfc6139fe53a0b6002b5416e0941a4b53414d005f53cf9f	c33ca5c15f7a2071bfd90aa39efc63964a615675b7a2bc0fe72ecfd4d2ad1acb	changed	59081d690d88d0fb2b62720135de10a4f58fb8fc647533eee044f148ddee8d66	5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa	-	-
+ruby-5	observe	PASS	2026-12-19T18:39:25.126Z	0.67	1	FAILED	1	1	5	f4621b189cbf917d01e8a7d66a9535487f77fe396329afd98218ef6e26e24d4a	c33ca5c15f7a2071bfd90aa39efc63964a615675b7a2bc0fe72ecfd4d2ad1acb	changed	b86805f6fe609e5c2b228f268fac7a17755820131b57f6e849b7ea6f183be467	5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa	-	-
+azure-8	observe	PASS	2026-12-19T18:39:25.944Z	0.817	1	FAILED	1	1	5	db4b43684efff9297d66bacbed45c88c899905b93dc119b67a3b51cb168716c1	e7e62b590ec93cf28f1b715e98190e01821833f767d1672b2e2cafbead1d0d88	changed	e868ff3ec753fc2e104bbba4607a358c20484e5550b0af3f4e78cae6f4998254	93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c	-	-
+lima-3	observe	PASS	2026-12-19T18:39:26.686Z	0.741	1	FAILED	1	1	5	50ae0da663cd2fdf392684ae1b8bd6d6a7b1a5a7d5772efc0d421cca3dae5a51	365fa69a939b8b27177cd433566072d59237be91a5553a5d159e99ede8b7c7eb	changed	529cb8565def4cde4f5057d8f8374fbaf3d4905047fea1cbce8459821e0f9f97	9293abc155802a0b33ff691cb34363f53f631c176faef89c9cee82b79cb5632b	-	-
+novel-23	observe	PASS	2026-12-19T18:39:27.403Z	0.715	1	FAILED	1	1	5	7fe694a3d23fde36e7a9ddc6ac86123764677c442af20f2c003301458bb4effa	c03acf1d6226c012dc0fd28a22f7a43abaf40e6f4e62f7490f2fee52eba2cb47	changed	73e4eb21223642cba3595ea8aedc3bc87455910e18db60054fd71ab487cf8790	9293abc155802a0b33ff691cb34363f53f631c176faef89c9cee82b79cb5632b	-	-
+altered oracle rejects	control	PASS	2026-12-19T18:39:27.403Z	-	-	-	-	-	-	-	-	-	-	-	-	json: TEXTURE-001.property mismatch
+invalid Plan direct only	control	PASS	2026-12-19T18:39:27.768Z	-	0	-	-	-	-	-	-	-	-	-	-	-
+lima-12 vs glint-permissive	generated	PASS	2026-12-19T18:39:27.772Z	-	-	-	-	-	-	-	-	-	-	-	0	-
+lima-12 vs lima-3	generated	PASS	2026-12-19T18:39:27.772Z	-	-	-	-	-	-	-	-	-	-	-	1	-
+ruby-16 vs ruby-5	generated	PASS	2026-12-19T18:39:27.772Z	-	-	-	-	-	-	-	-	-	-	-	1	-
+lima-12 vs unicode	generated	PASS	2026-12-19T18:39:27.772Z	-	-	-	-	-	-	-	-	-	-	-	1	-
+lima-12 vs ordinary-other-aux	generated	PASS	2026-12-19T18:39:27.772Z	-	-	-	-	-	-	-	-	-	-	-	9	-
+lima-12 vs novel-23	generated	PASS	2026-12-19T18:39:27.772Z	-	-	-	-	-	-	-	-	-	-	-	9	-

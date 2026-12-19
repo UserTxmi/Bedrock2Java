@@ -1,0 +1,48 @@
+import java.security.MessageDigest
+
+if (JavaVersion.current().majorVersion != '25' || gradle.gradleVersion != '9.8.2') {
+    throw new GradleException('E01 requires JDK 25 and Gradle 9.8.2')
+}
+def jars = [:]
+file('gradle/e01.lock').eachLine { line ->
+    if (line && !line.startsWith('#')) {
+        def (expected, path) = line.tokenize()
+        def name = new File(path).name
+        def jar = path.startsWith('gradle/') ? file(path) : new File(gradle.gradleUserHomeDir, "b2j/$name")
+        if (!jar.isFile() || jar.length() > 8388608 ||
+                MessageDigest.getInstance('SHA-256').digest(jar.bytes).encodeHex().toString() != expected) {
+            throw new GradleException("Missing or invalid $name; check gradle/bootstrap.py")
+        }
+        jars[name.replaceFirst(/-[0-9].*$/, '')] = jar
+    }
+}
+def json = files(jars['jackson-core'], jars['jackson-annotations'], jars['jackson-databind'])
+def owners = [app: 'A', host: 'A', bedrock: 'B', analysis: 'B', fabric: 'C', 'build-adapter': 'C']
+subprojects { p ->
+    apply plugin: 'java-library'
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    dependencies {
+        testImplementation files(jars['junit-platform-console-standalone'])
+        testImplementation json
+        if (p.name != 'contracts') implementation project(':contracts')
+        if (p.name in ['app', 'bedrock', 'fabric', 'build-adapter']) implementation json
+        if (p.name == 'app') implementation files(jars.picocli)
+        if (p.name == 'fabric') implementation files(jars.javapoet)
+    }
+    test {
+        useJUnitPlatform()
+        systemProperty 'e01.root', rootDir.absolutePath
+        testLogging { events 'passed', 'skipped', 'failed' }
+    }
+    if (owners[p.name]) {
+        sourceSets.test.java.srcDir rootProject.file('conformance/java')
+        test {
+            inputs.dir(rootProject.file('examples'))
+            inputs.dir(rootProject.file('vectors'))
+            systemProperty 'e01.section', owners[p.name]
+            systemProperty 'e01.module', p.name
+            systemProperty 'e01.delivery', providers.gradleProperty('delivery').getOrElse('false')
+        }
+        tasks.named('check') { dependsOn ':contracts:check' }
+    }
+}

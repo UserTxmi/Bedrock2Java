@@ -12,4 +12,5 @@ out/
 /local-inputs/
 /artifacts/
 /worktrees/
+/gradle/wrapper/gradle-wrapper.jar
 __pycache__/

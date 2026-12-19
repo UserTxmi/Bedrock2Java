@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Test Azure RP",
+    "description": "Bedrock2Java TECH-01 synthetic fixture",
+    "uuid": "9aa8598c-9131-572d-a05b-92eff7fba693",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ae3e783c-4470-5be9-bbc8-a3eee34f882e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

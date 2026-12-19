@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "b2j_demo:lima"
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Test Lima"
+      },
+      "minecraft:max_stack_size": 12,
+      "minecraft:icon": {
+        "textures": {
+          "default": "icon_lima"
+        }
+      }
+    }
+  }
+}

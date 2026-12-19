@@ -1,0 +1,42 @@
+criterion	D108	observed evidence / limit
+I0.01 remote and branch identities	PASS	Private connector with push permission; Git corroborated five exact refs; stage and task originally identical.
+I0.02 ancestry and complete trees	PASS	Fresh Git object verification and common ancestor for all three; disjoint scoped path changes 51/36/86.
+I0.03 existing progress and event guard	PASS	No integration PR/commits at baseline; 35 visible events inspected, no conflicting signal. Not an exhaustive historical audit.
+I0.04 non-author gate	PASS	Independent contract/containment and target review before composition. No external instructions adopted.
+I1.01 compose before preparation	PASS	260 tracked paths, 160 additions/13 modifications; exact ff9e72ec346c9bce33a851f2b47c7d1bd9bb1879; no section copied into this PR.
+I1.02 modes, BAT, vectors	PASS	All 260 modes, executable gradlew, all 112 on-disk BAT CRLF vs canonical LF; 26/26 original hashes. One altered copy rejected by verifier.
+I1.03 development tools	PASS	Fresh official Temurin/Gradle archive hashes; 7 verified bootstrap entries rechecked offline. Full Temurin JDK tree verified independently of version text.
+I1.04 development no external network	PASS	New network namespace with only local loopback for Gradle; no external interfaces, routes or developer profile. Stock HostProbe returned secureDirectoryStream=true.
+I1.05 combined delivery check	PASS	650 executed/passed across seven modules; four conditional skips. Forced clean source rebuild repeated; independent new cache/build repeated.
+I1.06 private installation	PASS	Original A installer plus fixed runtime closure. Two scripts/11 JARs/2840208 total file bytes; private installation mode 0700. Rebuilds match all 13 file hashes.
+I1.07 unique services/resources	PASS	Exactly one instantiated Application, Analyzer, Backend; no test double/JUnit/vectors, duplicate entries or duplicate loadable class paths. Four wrapper resources and four catalog locks match source. 1262 distinct class paths.
+I1.08 missing provider	PASS	Outside checkout, omission of analysis JAR gives PROVIDER-001/1, no output. Independent removal of build-adapter likewise.
+I1.09 operating isolation	PASS	Fresh tmpfs input/output leaves of one mount; private JVM tmpfs; no checkout, profiles or test mounts in direct CLI; only lo, no external route. Not a C build qualification.
+I2.01 AB-01 Missing strict	PASS	REJECTED, exit 2, TEXTURE-001 ERROR/INVALID, exact missing texture and icon pointer. Separate pass-through replay counted 0.
+I2.02 AB-01 Missing permissive	PASS	Same field identity, 2, 0. Reports checked independently.
+I2.03 BA-02 strict	PASS	Only LOSS-001 ERROR/UNSUPPORTED, exit 2, 0 Backend calls in matched observation.
+I2.04 BA-02 permissive analysis	PASS	Four exact plus LOSS-001 WARNING/PARTIAL retained in projections, one Backend call; CACHE-001 prevents completion. Generated project same as ordinary Lima (no shine).
+I2.05 BC-01 formatted name both modes	PASS	Injected section analysis is not used: real analyzer rejects §CLima at display_name/value with ITEM-001; both exit 2, zero Backend calls.
+I2.06 BC-01 direct boundary	PASS	Separately mutated typed plan and null Workspace: PLAN-001 without generation; no workspace access can succeed. Not a CLI input.
+I2.07 Unicode literal	PASS	Valid Unicode proceeds to real generation (localized literal inspected), one call. Original game product not built.
+I2.08 AC-01 empty product cache	PASS	Lima first: FAILED/CACHE-001, exit 1, ANALYZED and GENERATED, no mod; 14 generated files observed only on separate replay.
+I2.09 occupied destination	PASS	OUTPUT-001/1 before Backend; exact old inventory preserved; no success invented.
+I2.10 report/oracle verification	PASS	JSON, static HTML and log agree within their projections; intentionally wrong expected pointer rejected. Failure diagnostics do not expose local absolute paths.
+I2.11 BA-01 / CA-01 prerequisite: catalog metadata	PASS	269 exact pins, fingerprint 94b20051f58813d27b046cc2dc566c53283a841c9c11777ee99fbbefdd1f6145, declared 369943816 bytes. This is not an inventory of available originals.
+I2.12 live C host qualification	BLOCKED	Unmodified HostEvidence probe: HOST-001; tools present and nine installed library bindings, disposable fixed probe did not qualify the capsule.
+I2.13 actual 269 original inputs	BLOCKED	No operator-supplied snapshot in designated private product cache. No original downloaded or moved from a personal profile.
+I2.14 real Lima Built, final JAR and six-version receipt	UNTESTED	Positive command was not attempted with a populated verified cache; no successful integrated mod or 15-hash receipt. The empty-cache negative is a distinct run.
+I2.15 coherent property omission	PASS	Test-only injected receipt missing org.gradle.daemon with recalculated hash; real A rejects JAR-001/1, no new result and prior result unchanged. No altered real Loom receipt claimed.
+I2.16 CA-02 other:aux generated project	PASS	Ordinary input filenames, exact generated ID, source and assets paths/icon bytes inspected on Linux. One backend call; cache-empty failure before final mod.
+I2.17 CA-02 other:aux published mod	UNTESTED	No qualified product host/cache, hence no final archive for this identifier.
+I2.18 synthetic BP variants / comparisons	PASS	Ruby16/5, Azure8, Lima12/3, novel item stack23, Unicode and glint permissive observed through real generation; six pairwise source/resource comparisons.
+I2.19 inert host input	PASS	Harmless unexpected text input fails safely with zero Backend calls; not a security exploit assessment.
+I2.20 late failure and cancellation	PASS	Scoped injected Backend; BUILD-001/1 after generation; actual SIGINT/130 without publication. Prior result byte manifests unchanged. No real Loom subprocess started.
+I2.21 contending publishers	PASS	Two real CLI processes with injected producers; one complete winner and one OUTPUT-001, earlier result unchanged. Host module process tests also passed. A real Loom success race is not claimed.
+I2.22 all positive product variants / product PARTIAL	UNTESTED	Not run against verified originals; permissive failure correctly did not report completed PARTIAL.
+I2.23 connected, cold and warm product resolution	UNTESTED	Prohibited to fetch game originals. Neither private dev downloads nor repeat unit runs are product cache benchmarks.
+I2.24 physically disconnected positive product	UNTESTED	Real CLI was physically offline for negatives; no positive verified JAR was produced offline.
+I2.25 Windows / Btrfs native qualification	UNTESTED	No native Windows/Btrfs trial; no filesystem support policy relaxed.
+I2.26 game, mod execution and acceptance	UNTESTED	Not commissioned; no simulation, product inspection or precedent is game acceptance.
+I3.01 definitive repeat and evidence	PASS	Clean second assembly, forced full delivery tests; final 40/40 case controls and independent repeat. Fingerprints and per-case UTC in linked ledgers.
+I3.02 reinforced non-author review	PASS	Independent check and clean rebuild, 12+12 installed controls and separately built simulation fixture; recipe hardened on review.

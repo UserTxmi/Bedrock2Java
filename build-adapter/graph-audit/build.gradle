@@ -1,0 +1,100 @@
+import org.gradle.api.attributes.*
+import org.gradle.api.attributes.java.*
+import org.gradle.api.attributes.plugin.GradlePluginApiVersion
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+import java.security.MessageDigest
+
+// Data only: built-in Gradle module only, never apply Loom, load these JARs or run annotation processors.
+plugins { id 'java-base' }
+
+if (!gradle.startParameter.offline) throw new GradleException('This audit requires --offline')
+def local = new File(rootDir, '../repository')
+if (!local.isDirectory()) throw new GradleException('Copy the audit beside the prepared repository first')
+
+def roots = file('nontransitive-compile.txt').readLines('UTF-8').findAll { it && !it.startsWith('#') }
+def jarOnly = file('mojang-library-gavs.txt').readLines('UTF-8').findAll { it && !it.startsWith('#') }
+repositories {
+    maven {
+        name = 'E01VerifiedMetadata'
+        url = local.toURI()
+        metadataSources { gradleMetadata(); mavenPom() }
+    }
+    maven {
+        name = 'E01ExactMojangJars'
+        url = local.toURI()
+        metadataSources { artifact() }
+        content { jarOnly.each { notation ->
+            def (group, module, version) = notation.split(':')
+            includeVersion(group, module, version)
+        } }
+    }
+}
+
+def graph = { name, usage, forPlugin ->
+    def c = configurations.create(name)
+    c.canBeConsumed = false
+    c.canBeResolved = true
+    c.attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, usage))
+        attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category, Category.LIBRARY))
+        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements, LibraryElements.JAR))
+        attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL))
+        attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
+        attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE,
+                  objects.named(TargetJvmEnvironment, TargetJvmEnvironment.STANDARD_JVM))
+        if (forPlugin) attribute(GradlePluginApiVersion.GRADLE_PLUGIN_API_VERSION_ATTRIBUTE,
+                                 objects.named(GradlePluginApiVersion, '9.8.2'))
+    }
+    c
+}
+
+def plugin = graph('publishedPlugin', Usage.JAVA_RUNTIME, true)
+def compile = graph('publishedCompile', Usage.JAVA_API, false)
+dependencies.add(plugin.name, 'net.fabricmc.fabric-loom:net.fabricmc.fabric-loom.gradle.plugin:1.19.6')
+['org.jetbrains:annotations:26.0.2', 'net.fabricmc:fabric-loader:0.20.1',
+ 'net.fabricmc.fabric-api:fabric-api:0.169.0+26.3'].each { dependencies.add(compile.name, it) }
+roots.each { dependencies.add(compile.name, it) { transitive = false } }
+
+tasks.register('audit') {
+    doLast {
+        for (c in [plugin, compile]) {
+            def result = c.incoming.resolutionResult
+            def misses = result.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
+            if (misses) throw new GradleException("Unresolved in ${c.name}: " +
+                    misses.collect { it.attempted.displayName }.unique().sort().join(', '))
+            def lines = []
+            result.allComponents.each { p ->
+                if (p.id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier) {
+                    lines << "SELECT ${c.name} ${p.id} ${p.variants*.displayName.sort().join(',')}"
+                    if (p.selectionReason.isConflictResolution()) lines << "CONFLICT ${c.name} ${p.id} " +
+                            p.selectionReason.descriptions*.description.join('; ')
+                }
+            }
+            // Strict artifact collection, not a lenient dependency report: raises on missing files.
+            def artifacts = c.incoming.artifacts.artifacts
+            def artifactIds = []
+            artifacts.each { a ->
+                def d = MessageDigest.getInstance('SHA-256')
+                long count = 0
+                a.file.withInputStream { stream ->
+                    byte[] buf = new byte[65536]
+                    int n
+                    while ((n = stream.read(buf)) != -1) { count += n; d.update(buf, 0, n) }
+                }
+                lines << "ART ${c.name} ${a.id.componentIdentifier.displayName} ${a.file.name} ${count} " +
+                        HexFormat.of().formatHex(d.digest())
+                artifactIds << a.id.componentIdentifier.displayName
+            }
+            def required = c == plugin ? 'net.fabricmc:fabric-loom:1.19.6' : 'org.jetbrains:annotations:26.0.2'
+            if (!artifactIds.contains(required)) throw new GradleException("Missing required artifact ${required}")
+            def expected = c == plugin ? '75968f72e7d4f7cd4110b35c48078bfb31c2ce1d77fd5c57b594e2ee697e01f8' :
+                    '773955fbc5171024d51c9cafeb317068139bb3938c497ad5e4531d616a580d30'
+            def canonical = lines.collect { it.toString() }.sort()
+            def actual = HexFormat.of().formatHex(MessageDigest.getInstance('SHA-256')
+                    .digest((canonical.join('\n') + '\n').getBytes('UTF-8')))
+            if (actual != expected) throw new GradleException("Unexpected graph/digests for ${c.name}: ${actual}")
+            canonical.each { println it }
+            println "PASS ${c.name}: ${artifacts.size()} verified-file artifacts selected"
+        }
+    }
+}

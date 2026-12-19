@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+: "${JAVA_HOME:?Se necesita JAVA_HOME de confianza con JDK 25}"
+case "$JAVA_HOME" in /*) ;; *) printf '%s\n' 'Se necesita JAVA_HOME absoluto.' >&2; exit 1;; esac
+unset CLASSPATH JDK_JAVA_OPTIONS JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+case "$0" in /*) executable=$0 ;; *) executable=$PWD/$0 ;; esac
+bin=${executable%/*}
+home=$(CDPATH= cd -P -- "$bin/.." && pwd -P)
+exec "$JAVA_HOME/bin/java" --disable-@files --enable-native-access=ALL-UNNAMED -cp "$home/lib/*" org.bedrock2java.e01.app.Main "$@"

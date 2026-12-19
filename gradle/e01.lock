@@ -1,0 +1,8 @@
+# sha256 relative-path (Maven Central, except wrapper from gradle/gradle v9.8.2)
+3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98 gradle/wrapper/gradle-wrapper.jar
+a09c656d60ada792cf12ed1e8dc7ead3edc98dde034332e97dfcb5b4268b9072 org/junit/platform/junit-platform-console-standalone/1.14.1/junit-platform-console-standalone-1.14.1.jar
+f86e30fffd10d2b13b8caa8d4b237a7ee61f2ffccf5b1941de718b765d235bf8 info/picocli/picocli/4.7.7/picocli-4.7.7.jar
+e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar
+1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2 com/fasterxml/jackson/core/jackson-core/2.23.1/jackson-core-2.23.1.jar
+cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14 com/fasterxml/jackson/core/jackson-databind/2.23.1/jackson-databind-2.23.1.jar
+5c3e67c253150147ddd553f5ec36c5bd2febbf6d49141f7dd5871df97c73eb21 com/palantir/javapoet/javapoet/0.24.0/javapoet-0.24.0.jar

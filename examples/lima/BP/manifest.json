@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Test Lima BP",
+    "description": "Bedrock2Java E01 synthetic fixture",
+    "uuid": "01eea15b-7e62-55b0-b0ba-3c867aaf677a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1c581662-2dc9-5d4a-90e8-c0033602153a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d7bcba89-de09-5d39-b6e5-f53151677fab",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

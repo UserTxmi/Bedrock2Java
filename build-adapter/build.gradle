@@ -1,0 +1,83 @@
+// Section-owned. Common wiring is fixed in the root build.
+
+// Explicit operator-run product plan: no entry point from normal or delivery module tests.
+tasks.register('cProductCase', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.ProductSeries'
+    args providers.gradleProperty('cCase').getOrElse(''), providers.gradleProperty('cMode').getOrElse('')
+    systemProperty 'e01.root', rootDir.absolutePath
+}
+
+dependencies { implementation project(':fabric') }
+
+tasks.register('cControl', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
+    args 'control'
+    systemProperty 'e01.root', rootDir.absolutePath
+}
+tasks.register('cPlanEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
+    args 'plans'
+    systemProperty 'e01.root', rootDir.absolutePath
+}
+tasks.register('cJdkEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
+    args 'jdk'
+}
+
+tasks.register('cResolutionEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.ResolutionEvidence'
+    systemProperty 'e01.root', rootDir.absolutePath
+}
+
+// Test classpath utilities; none is a public Backend build mode. Do not use control without host authorization.
+[cPrepareOriginals: 'prepare', cPrepareOriginalsOffline: 'prepareOffline', cControlOffline: 'controlOffline',
+ cPlanEvidenceOffline: 'plansOffline'].each { taskName, mode ->
+    tasks.register(taskName, JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
+        args mode
+        systemProperty 'e01.root', rootDir.absolutePath
+    }
+}
+
+tasks.register('cOriginalIntegrityEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.OriginalIntegrityEvidence'
+    systemProperty 'e01.root', rootDir.absolutePath
+}
+
+// Operator/test classpath only. No arbitrary external project path is accepted by the production Backend.
+[cEditablePrepareOnly:'prepare', cEditableRebuildOffline:'rebuild'].each { taskName, mode ->
+    tasks.register(taskName, JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = 'org.bedrock2java.e01.adapter.ExternalEditable'
+        args mode
+    }
+}
+tasks.register('cEditableLimaEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.EditableLimaEvidence'
+    systemProperty 'e01.root', rootDir.absolutePath
+}
+
+tasks.register('cEditableLimaDataOnly', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.EditableLimaEvidence'
+    args 'prepare-only'
+    systemProperty 'e01.root', rootDir.absolutePath
+}

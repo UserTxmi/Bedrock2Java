@@ -1,0 +1,8 @@
+case	test_copy	required	D137_observed	D137_D108	D137_reason	D139_observed	D139_D108	D139_reason	utc
+missing-strict	intact	PASS	PASS	PASS	-	PASS	PASS	-	2026-12-19T18:39:33.238+00:00
+missing-strict	same English remedy in three surfaces	REJECT	PASS	FAIL	-	REJECT	PASS	json: TEXTURE-001.remedy mismatch; html: TEXTURE-001.remedy mismatch; log: TEXTURE-001.remedy mismatch	2026-12-19T18:39:33.239+00:00
+missing-strict	different remedy only in log	REJECT	REJECT	PASS	finding detail differs	REJECT	PASS	log: TEXTURE-001.remedy mismatch	2026-12-19T18:39:33.240+00:00
+glint-strict	intact	PASS	REJECT	FAIL	loss not visible	PASS	PASS	-	2026-12-19T18:39:33.876+00:00
+glint-strict	strict consumed loss added	REJECT	PASS	FAIL	-	REJECT	PASS	html: loss label vs fidelity; log: loss label vs fidelity	2026-12-19T18:39:33.877+00:00
+glint-permissive	intact	PASS	PASS	PASS	-	PASS	PASS	-	2026-12-19T18:39:34.684+00:00
+glint-permissive	permissive loss omitted	REJECT	REJECT	PASS	loss not visible	REJECT	PASS	html: loss label vs fidelity; log: loss label vs fidelity	2026-12-19T18:39:34.685+00:00

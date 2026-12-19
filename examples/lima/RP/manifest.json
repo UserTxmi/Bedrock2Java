@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Test Lima RP",
+    "description": "Bedrock2Java E01 synthetic fixture",
+    "uuid": "d7bcba89-de09-5d39-b6e5-f53151677fab",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "41ed1b64-2896-58c3-99f8-c59ebd2c2865",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

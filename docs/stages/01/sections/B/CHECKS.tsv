@@ -1,0 +1,102 @@
+module	group	criterion (JUnit case)	D108	seconds
+contracts	org.bedrock2java.e01.PortsTest	snapshotsHaveValueSemantics()	PASS	0.019
+bedrock	org.bedrock2java.e01.BoundaryTest	goldenPairsAndNegative()	PASS	0.126
+bedrock	org.bedrock2java.e01.BoundaryTest	independentPorts()	PASS	0.004
+bedrock	org.bedrock2java.e01.BoundaryTest	delivery(Path)	UNTESTED	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	strictEncodingDepthAndByteLimits()	PASS	0.01
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	typedManifestsCarryVersionsIdentityAndSource()	PASS	0.018
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	dependencyVersionComparedAsATriple()	PASS	0.01
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	validatesCanonicalScalarsStemsAndExactLengths()	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[1] [] true	PASS	0.008
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[2] {"x":1,"x":1}	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[3] // comment {}	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[4] ﻿{}	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[5] {"nested":[{"x":1,"x":2}]}	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[6] {"x":"\uD800"}	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[7] {"\uDC00":0}	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[8] {'x':1}	PASS	0.002
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[9] [0,]	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[10] NaN	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[11] 	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[1] BP/manifest.json, 0533aae8-2d38-5f47-ba02-b0dd9d1dc070, 0533AAE8-2d38-5f47-ba02-b0dd9d1dc070, PACK-001	PASS	0.005
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[2] BP/manifest.json, 0533aae8-2d38-5f47-ba02-b0dd9d1dc070, 00000000-0000-0000-0000-000000000000, PACK-001	PASS	0.002
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[3] RP/manifest.json, 5b21648b-79fc-5ee8-ac2b-a4be7543f49b, 0533aae8-2d38-5f47-ba02-b0dd9d1dc070, PACK-001	PASS	0.005
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[4] BP/manifest.json, 273173ac-d844-5e44-b939-40cc782d00a5, 273173ac-d844-5e44-b939-40cc782d00a6, PACK-001	PASS	0.005
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[5] RP/manifest.json, 90, 91, PACK-001	PASS	0.004
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[6] RP/manifest.json, 21, 65536, PACK-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[7] RP/manifest.json, "resources", "script", UNSUPPORTED-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[8] BP/items/probe.json, 1.21.90, 1.21.91, ITEM-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[9] BP/items/probe.json, b2j_test:ruby, minecraft:ruby, ITEM-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[10] BP/items/probe.json, b2j_test:ruby, Fabric:ruby, ITEM-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[11] BP/items/probe.json, Test Ruby, Test\u200dRuby, ITEM-001	PASS	0.005
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[12] BP/items/probe.json, icon_ruby, Icon_Ruby, ITEM-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[13] BP/items/probe.json, 16, 0, ITEM-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[14] BP/items/probe.json, 16, 65, ITEM-001	PASS	0.004
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[15] BP/items/probe.json, 16, true, ITEM-001	PASS	0.004
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[16] BP/items/probe.json, 16, 16.0, ITEM-001	PASS	0.004
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[17] BP/items/probe.json, 16, "16", ITEM-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.SourceReaderTest	[18] BP/items/probe.json, "minecraft:icon", "example:unknown", UNSUPPORTED-001	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	rejectsBlankPackNameWrongAtlasAndNonStringPath()	PASS	0.004
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	extraAtlasPropertiesAreNotSilentlyDiscarded()	PASS	0.002
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	neverIgnoresExtraUnselectedIcon()	PASS	0.002
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	wrongKeyIsNotMatchedByFallback()	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	missingReportsDerivedSourcePath()	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	rejectsDuplicateAtlasPropertyOrMissingField()	PASS	0.002
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	rejectsReservedStemEvenWhenNoSuchFileExists()	PASS	0.002
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	resolvesOnlySourceSelectedKeyPathAndRetainsExactSnapshotBytes()	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.assets.AssetsTest	rejectsAliasedOrNonCanonicalTextureReferences()	PASS	0.002
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	acceptsAllFilterKindsAndContiguousRepartitionedIdats()	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	distinguishesUnsupportedProfileFromDamagedImage()	PASS	0.005
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	rejectsMalformedOrdering()	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	rejectsFileLargerThanCaptureBudgetBeforeParsing()	PASS	0.003
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	rejectsWrongSignatureAndTruncatedChunk()	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	rejectsTooFewAndTooManyRowsAndInvalidFilter()	PASS	0.005
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	rejectsBadCrc()	PASS	0.001
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	rejectsCorruptZlibWithIndependentlyCorrectChunkCrc()	PASS	0.002
+bedrock	org.bedrock2java.e01.bedrock.assets.PngProfileTest	rejectsDataAfterIendAndStreamEnd()	PASS	0.001
+analysis	org.bedrock2java.e01.BoundaryTest	goldenPairsAndNegative()	PASS	0.16
+analysis	org.bedrock2java.e01.BoundaryTest	independentPorts()	PASS	0.005
+analysis	org.bedrock2java.e01.BoundaryTest	delivery(Path)	PASS	0.045
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	exactlyOneRealAnalyzerInServiceRegistry()	PASS	0.001
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[1] 1	PASS	0.02
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[2] 64	PASS	0.006
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[3] 0	PASS	0.004
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[4] 65	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	unsafeOrUnexpectedNamesAndAmbiguityReject()	PASS	0.011
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[1] id	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[2] name	PASS	0.007
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[3] stack	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[4] itemPath	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[5] iconKey	PASS	0.004
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[6] texturePath	PASS	0.004
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[7] pngBytes	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[8] pack	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	missingAfterRenamingBothReferencesUsesActualSourceAndIdentifier()	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	malformedOrUnknownPropertiesCannotBeDowngradedInPermissiveMode()	PASS	0.007
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	glintPolicyNoSuppression()	PASS	0.011
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	missingModesNeverYieldAPlan()	PASS	0.004
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[1] ruby	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[2] azure	PASS	0.004
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	[3] lima	PASS	0.005
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	countByteAndAggregateGuards()	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.AnalyzerRegressionTest	monotonicDeadlineRejectsLateResultsAndIsNotAHostWatchdog()	PASS	0.004
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	editedSourceDrivesThePlanWithoutNormalization()	PASS	0.021
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[1] STRICT	PASS	0.003
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[2] PERMISSIVE	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	strictMakesAVisibleGlintLossARejection()	PASS	0.001
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[1] minecraft:leaf	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[2] fabric:leaf	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[3] java:leaf	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[4] Sample:leaf	PASS	0.001
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	permissiveMakesTheOnlyApprovedLossExplicit()	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	plansUsingOnlyTheTypedSourceAndAsset()	PASS	0.001
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[1] 1	PASS	0.003
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[2] 64	PASS	0.001
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	rejectsInvalidNameValuesWithoutTrimming()	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	refusesOversizedAssetAtTheTypedSeam()	PASS	0.001
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	rejectsDigestMismatchWithoutAnAbsentTextureDiagnostic()	PASS	0.001
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	rejectsNilPackBeforeSynthesizingModId()	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[1] 0	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	[2] 65	PASS	0.002
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	acceptsMaximumIdPartsAndSupplementaryNameAtTheScalarLimit()	PASS	0.001
+analysis	org.bedrock2java.e01.analysis.planner.PlannerTest	mapsEveryConvertedPropertyToItsSourceAndPointer()	PASS	0.003

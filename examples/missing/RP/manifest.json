@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Missing Icon RP",
+    "description": "Bedrock2Java TECH-01 synthetic fixture",
+    "uuid": "624b2e6f-b1a1-5924-86ca-2338201063e4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b8969eca-3cf3-56c4-9d3c-b648adb6dfee",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

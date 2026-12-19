@@ -1,0 +1,10 @@
+// The root build and bootstrap verify the wrapper JAR against gradle/e01.lock.
+// Bundle the four reviewed launcher inputs as resources of the backend, not as VCS binaries.
+// Runtime generation rechecks the embedded bytes before writing any project files.
+tasks.named('processResources') {
+    into('org/bedrock2java/fabric/launcher') {
+        from(rootProject.file('gradlew'), rootProject.file('gradlew.bat'),
+             rootProject.file('gradle/wrapper/gradle-wrapper.jar'),
+             rootProject.file('gradle/wrapper/gradle-wrapper.properties'))
+    }
+}
