@@ -1,5 +1,7 @@
 # STAGE · E01 · Minimal complete conversion
 
+**Accepted and closed · D145 · 2026-12-19 UTC.** The director accepted the synthetic profile on Linux x64 using private tmpfs, not general add-on support or Windows qualification. See [integration evidence](INTEGRATION.md) and [remaining debt](../../TECHNICAL_DEBT.md). The development constraints below record D130. Subsequent, bounded exceptions are recorded in [D131–D146](../../DECISIONS.md).
+
 ## User-visible outcome
 
 From a private installation outside the repository, one command converts one unpacked synthetic BP/RP into a playable Fabric JAR, editable project and readable fidelity report. [Spanish acceptance plan](ACCEPTANCE_ES.md). The skeleton tests the seams only.
@@ -28,4 +30,4 @@ DOT 01 coordinates only a later authorized integration. D55–D58 and [operating
 
 ## Candidate and director decision
 
-One draft section PR each to stage/01. Preserve SHA, tree, commands, sanitized UTC evidence, reviews, hashes and D108 outcomes. No claim from skipped tests. Only the director accepts the integrated candidate. Status: authorized for assignment, not accepted.
+The original assignment required one draft section PR each to stage/01. Preserve SHA, tree, commands, sanitized UTC evidence, reviews, hashes and D108 outcomes. No claim from skipped tests. D141 with D140/D144 evidence was accepted under D145. D146 permits stage consolidation, not a merge to main.
