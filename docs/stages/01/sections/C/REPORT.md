@@ -1,6 +1,8 @@
 # E01-C · DOT 03 · editable Fabric generation and production JAR boundary
 
-**Current R2 decision:** the Backend prepares a new verified local repository, wrapper and Loom originals without trusting an executable cache. Build/readiness remains closed without an independently qualified isolated control. No mod JAR or positive receipt was produced. See the [R2 evidence matrix and host runbook](R2.md).
+**Current R3:** [R3 evidence, checks and reproduction](R3.md). Technical direction observed one fixed offline control, not five product builds. C independently verified the evidence binding, unchanged effective recipe, data-only preparation and section behavior. No production JAR or `Built` receipt was produced in this cloud run.
+
+**Historical R2 decision:** the Backend prepares a new verified local repository, wrapper and Loom originals without trusting an executable cache. Build/readiness remains closed without an independently qualified isolated control. No mod JAR or positive receipt was produced. See the [R2 evidence matrix and host runbook](R2.md).
 
 ## Historical R1 record
 

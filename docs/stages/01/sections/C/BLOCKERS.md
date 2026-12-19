@@ -1,6 +1,8 @@
 # E01-C blockers and unverified capabilities
 
-**Current R2 blocker:** the first outstanding requirement is a working authorized Linux isolation boundary for the fixed offline control. Raw inputs, fresh layout and explicit local graphs are verified; no known missing byte was observed in those audited graphs. Actual Loom configuration, generation of derivatives and the product release qualification remain unverified. See the [R2 evidence matrix and host runbook](R2.md).
+**Current R3 boundary:** the exact D132 control was qualified offline by direction; its local execution permission is not reusable by the section. The prior cloud namespace prerequisite has not changed. Do not repeat the denial or relax it. Recheck both the editable rebuild and actual plan receipts using the [R3 runbook](R3.md) only on a compatible, separately authorized host. A different catalog, projection or recipe remains unqualified, even on that host.
+
+**Historical R2 blocker:** the first outstanding requirement is a working authorized Linux isolation boundary for the fixed offline control. Raw inputs, fresh layout and explicit local graphs are verified; no known missing byte was observed in those audited graphs. Actual Loom configuration, generation of derivatives and the product release qualification remain unverified. See the [R2 evidence matrix and host runbook](R2.md).
 
 ## Historical R1 record
 

@@ -1,6 +1,8 @@
 # E01-C status · 2026-12-19 UTC
 
-**Current R2 status:** BC-01/CA-01 and verified original-input preparation are tested. The offline control and product builds remain unexecuted on this host; E01-C is not accepted. See the [R2 evidence matrix and host runbook](R2.md).
+**Current R3 status:** the installed Backend recognizes only the D132 catalog/layout/recipe attestation. It still checks its own host, pins and containment. Section verification and external-project preparation are not product builds. The five real products, a byte-identical external rebuild and the edited-stack build await a separately authorized capable host. [R3 evidence](R3.md).
+
+**Historical R2 status:** BC-01/CA-01 and verified original-input preparation are tested. The offline control and product builds remain unexecuted on this host; E01-C is not accepted. See the [R2 evidence matrix and host runbook](R2.md).
 
 ## Historical R1 record
 
