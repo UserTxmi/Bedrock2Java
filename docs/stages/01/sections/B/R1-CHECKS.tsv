@@ -1,0 +1,96 @@
+criterion / JUnit display name	purpose	0595ee0 historical	a6c684f corrected
+[1] ruby	Clean plan: all four diagnostic codes, severity, fidelity, source, item and pointers	PASS	PASS
+[2] azure	Clean plan: all four diagnostic codes, severity, fidelity, source, item and pointers	PASS	PASS
+[3] lima	Clean plan: all four diagnostic codes, severity, fidelity, source, item and pointers	PASS	PASS
+[1] STRICT	Preserve valid literal Unicode; reject adjacent scalar/format/control limits at both boundaries	PASS	PASS
+[2] PERMISSIVE	Preserve valid literal Unicode; reject adjacent scalar/format/control limits at both boundaries	PASS	PASS
+"§cLima" / STRICT / glint=false	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"§cLima" / STRICT / glint=true	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"§cLima" / PERMISSIVE / glint=false	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"§cLima" / PERMISSIVE / glint=true	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"\u00A7cLima" / STRICT / glint=false	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"\u00A7cLima" / STRICT / glint=true	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"\u00A7cLima" / PERMISSIVE / glint=false	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"\u00A7cLima" / PERMISSIVE / glint=true	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"Li§lma§r!" / STRICT / glint=false	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"Li§lma§r!" / STRICT / glint=true	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"Li§lma§r!" / PERMISSIVE / glint=false	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"Li§lma§r!" / PERMISSIVE / glint=true	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"Li§om§ka" / STRICT / glint=false	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"Li§om§ka" / STRICT / glint=true	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"Li§om§ka" / PERMISSIVE / glint=false	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+"Li§om§ka" / PERMISSIVE / glint=true	Wire token + mode + glint: Snapshot and corresponding direct source reject; no loss fallback	FAIL	PASS
+table 0 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 0 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 1 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 1 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 2 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 2 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 3 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 3 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 4 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 4 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 5 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 5 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 6 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 6 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 7 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 7 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 8 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 8 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 9 / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table 9 / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table a / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table a / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table b / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table b / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table c / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table c / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table d / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table d / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table e / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table e / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table f / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table f / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table g / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table g / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table h / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table h / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table i / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table i / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table j / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table j / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table k / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table k / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table l / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table l / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table m / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table m / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table n / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table n / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table o / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table o / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table p / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table p / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table q / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table q / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table r / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table r / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table s / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table s / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table t / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table t / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table u / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table u / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table v / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table v / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table w / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table w / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table x / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table x / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table y / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table y / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table z / STRICT	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+table z / PERMISSIVE	Documented internal pair: Snapshot and typed source reject with correct name finding	FAIL	PASS
+[1] typed	Valid name + glint: four exact traces and a separate loss in permissive mode	PASS	PASS
+[2] snapshot	Valid name + glint: four exact traces and a separate loss in permissive mode	PASS	PASS
