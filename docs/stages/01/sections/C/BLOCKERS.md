@@ -1,4 +1,23 @@
-# BLOCKERS
+# E01-C blockers and unverified capabilities
 
-| ID | Impact | Attempts | Alternative | Owner | Unblock condition |
-|---|---|---|---|---|---|
+**Current R4 boundary:** the D134 C3 false rejection is fixed and demonstrated with an inert crossing. Neither the private intermediate nor any fresh production artifact was inspected in cloud R4. Only a separately authorized repeat of real Lima on the corrected head can verify a product receipt. The original class is not needed for section work; do not request it, relax verification or retry known host denials. [Evidence and next steps](R4.md).
+
+**Prior R3 boundary:** the exact D132 control was qualified offline by direction; its local execution permission is not reusable by the section. The prior cloud namespace prerequisite has not changed. Do not repeat the denial or relax it. Recheck both the editable rebuild and actual plan receipts using the [R3 runbook](R3.md) only on a compatible, separately authorized host. A different catalog, projection or recipe remains unqualified, even on that host.
+
+**Historical R2 blocker:** the first outstanding requirement is a working authorized Linux isolation boundary for the fixed offline control. Raw inputs, fresh layout and explicit local graphs are verified; no known missing byte was observed in those audited graphs. Actual Loom configuration, generation of derivatives and the product release qualification remain unverified. See the [R2 evidence matrix and host runbook](R2.md).
+
+## Historical R1 record
+
+**Correction round R1 (2026-12-19):** see [R1 status at its checkpoint, D108 matrix and reproduction](R1.md). The real Backend now prepares its bundled, verified raw-input catalog on first connected use, with no seed property. An executable offline Loom image is **not** complete. The prior manual seed instructions below are historical and are not supported on this revision.
+
+**Active blockers:** C-CATALOG (complete selected transitive dependency closure and independently pinned per-file offline image missing) and C-HOST (no evidence that the earlier namespace restriction has changed). The real provider can now prepare the catalogued raw bytes, not assemble a production mod. See [requirements and concrete next inputs](R1.md#remaining-work-without-guessing-checksums) and [OS prerequisites](../../../../../build-adapter/CAPSULE.md). No identical namespace retry, external runner, permission change or newly executed Loom control.
+
+## Archived initial E01-C record (prior head `534704a2ac10a1cc4b67d6fb08a09406767621c3`)
+
+
+| ID | Impact | Attempts and result (UTC 2026-12-19) | Alternative | Owner / unblock condition |
+|---|---|---|---|---|
+| C-HOST | Cannot let Loom configure or build any project safely | The safe Linux namespace smoke test could not set up networking: `bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted`. Independent pinned control 03:05:55 and provider series 03:07:10 returned `HOST-001` before Gradle or game dependency resolution. They are the same containment prerequisite, not 6 compiler failures. | Ordinary module tests, true generation and independent bounded structural controls; none proves compilation. No relaxation of isolation. | Section / director: authorize a compatible team Linux x86-64 host with working user/PID/mount/network namespaces, Debian-style system libraries and supported bubblewrap. Do not activate Actions or use a personal machine. |
+| C-SEED | Positive cold, warm and offline Loom evidence missing | The checked-in e01.lock pins development inputs, not a complete verified 26.3 Loom/game dependency cache. A deliberate empty offline cache returned `CACHE-001`, preserved its contents and left no mod. No operator-approved game seed was furnished or minted from this cache. | Private operator-audited, content-addressed dependency seed; cache input is copied, rehashed against an independent deployment pin and expanded under limits. This is a **replay** path, not a demonstrated first-use game resolver. | Build owner: prepare and audit an authorized private seed on the compatible host, independently approve its SHA-256 and storage scope. Record cold verified resolution, warm build and network-disconnected replay separately. |
+| C-WRAPPER | Initial direct JDK wrapper fetch could not reach the Gradle service | `Network is unreachable` during native wrapper download. Exact official 9.8.2 ZIP fetched separately with hash `21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607`, copied into private distribution slot; both normal and delivery checks subsequently passed. | See [REPORT](REPORT.md) for the exact pinned slot. | Recovered for section development; not a Loom/cold build pass. |
+| C-OS | No Windows containment, live game or actual C receipt on this assignment | No Windows/game runs. The provider stops on unsupported host rather than opening a profile or renaming a resource. | Only isolated JUnit and synthetic inspection controls. | Keep native Windows, runtime and manual verification separate. No acceptance. |

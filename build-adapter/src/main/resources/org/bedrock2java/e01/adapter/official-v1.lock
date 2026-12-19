@@ -1,0 +1,10 @@
+# Partial fixed-input catalog, not a complete executable Loom cache.
+fabric-api-jar 1830910 d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.169.0+26.3/fabric-api-0.169.0+26.3.jar
+fabric-api-pom 11194 d17e7e33950cb7b01bab4ed99d48b9ffa11b07fb519bd5b6a6ae5c971a3bda17 https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.169.0+26.3/fabric-api-0.169.0+26.3.pom
+gradle-dist 151620138 21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607 https://github.com/gradle/gradle-distributions/releases/download/v9.8.2/gradle-9.8.2-bin.zip
+loader-jar 1988880 d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar
+loader-pom 429 717c2aff283ccb9b319df980f6fa94c4682987915780a9dc6292dddbb9999a3e https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.pom
+loom-jar 1572802 3a5c2be5d76539e99d7fa645bb8388a397d82c47f8216da69298af9e667d3369 https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.19.6/fabric-loom-1.19.6.jar
+loom-marker 645 c7cfaed47de4cd3039eaf41fbdf4c9df8ceca1a96462c397e616a94284531338 https://maven.fabricmc.net/net/fabricmc/fabric-loom/net.fabricmc.fabric-loom.gradle.plugin/1.19.6/net.fabricmc.fabric-loom.gradle.plugin-1.19.6.pom
+loom-module 6110 6168ff203c4e074763ad7490877cc9339f0330efa056274e1818bce3c17eab01 https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.19.6/fabric-loom-1.19.6.module
+loom-pom 4199 2f085ec3a7084c5a2c5340d007cd71ab4cf5efa0a925f11b71863daaf83c5652 https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.19.6/fabric-loom-1.19.6.pom
