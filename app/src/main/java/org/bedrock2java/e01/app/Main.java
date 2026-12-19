@@ -25,6 +25,8 @@ public final class Main {
     }
 
     static int dispatch(List<String> args) {
+        if (args != null && !args.isEmpty() && "inspect".equals(args.getFirst()))
+            return org.bedrock2java.e02.app.InspectLauncher.dispatch(args);
         try {
             Application application = exactlyOne(Application.class);
             if (application == null) { System.err.println("Bedrock2Java: PROVIDER-001"); return 1; }

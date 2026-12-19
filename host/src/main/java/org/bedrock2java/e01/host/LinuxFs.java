@@ -45,6 +45,9 @@ final class LinuxFs {
         } catch (Throwable e) { throw HostFailure.unsupported(); }
     }
 
+    void requireNonRoot() throws HostFailure {
+        if (uid == 0) throw HostFailure.unsupported();
+    }
     private static void component(String s) throws HostFailure {
         if (s.isEmpty() || s.equals(".") || s.equals("..") || s.indexOf('/') >= 0 ||
                 s.indexOf('\0') >= 0) throw HostFailure.path();

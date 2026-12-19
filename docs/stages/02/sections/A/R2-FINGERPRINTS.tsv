@@ -1,0 +1,37 @@
+evidence	sha256	scope
+production installation manifest	dcb30dafc26d5a728d219a56f58cf76a27547be2b36b7d093ed3bcea83e705ae	Canonical sha256sum rows for all 12 production files; independently rebuilt.
+R1 production installation manifest	3d16796d53cd22a7ff8dad3f7e88a873756e01828df42a0aa4d825dc732fa57c	Prior private install, genuine inputs only.
+R2 criterion ledger	115f184451fe04204a798385443c726d2e2dbe6beab6c7f67dd2f492d2477bd0	46 individually labeled before/after criteria; basis distinguishes static from executed.
+R1 criterion ledger	2a654dc4002cd0ae9237444c2546bffcde937df16c6132c4826ddb9f2eed1815	Historical ledger at frozen R1.
+frozen contract	cc16c020ab472cad44fdc94b63ce2384dd865ce89e04217cb92abb2e00be83d8	Unchanged common fixture or contract.
+frozen Samples	1c42962ea19372d2bd82ab06db45946b0ae3797f805ca9a12650e99a33114379	Unchanged common fixture or contract.
+frozen ExchangeTest	c132baf210810ba249813b5703e4ae48439659a5ceed0d3405864c322ee924bc	Unchanged common fixture or contract.
+R2 installed ledger	b7eaeb3f59734a905b30c96558dedbeb6c23143dbb3f21e92984cae5b1c54eb1	Digest of a private measurement; no raw log, host location or binary published.
+offline toolchain and store recheck	5d4c008dc0802a534838658c10b355c992fa05da0fe1a7d20227f3d70fc69f3d	Digest of a private measurement; no raw log, host location or binary published.
+base gate run	89ccb9bb6adf556da2e8ef29513f07616c86db7b3211a7d9d969e7ce0593bdce	Digest of a private measurement; no raw log, host location or binary published.
+delivery gate run	e700c9ebb54c10e6a5d92f26d99cce1542ba46a30cac595935ac5d52abb9f321	Digest of a private measurement; no raw log, host location or binary published.
+private install task	b288c893ac84455f6f6fe9595a75e14b66a69f7a06e4ecb992a80fe67ad7a7b0	Digest of a private measurement; no raw log, host location or binary published.
+installed section regressions	babbb160b888018f2abcc7105d9745801fde5501b07c656db7d38b245e58ef6a	Digest of a private measurement; no raw log, host location or binary published.
+R1 installed intact-case ledger	5324529e9e4e99f6c4a86ee76dad0cfbd40ce4b8617b821655eb44acca746890	Three intact cases only; same R2-specific test-only SPI as final private replay.
+R1 intact variant matrix	2b43eef3a3224b554607ae93285c4ed1442be593f787d585efc4d54bbe8ba227	Ten of twelve legal inputs passed the preceding Command.
+independent legal and cancellation controls	5607c4510dc07d03378e69779e7912de922d71386297b337625819f8c82c48ec	Non-author private terminal record for the final app. Not distributed.
+independent installed regression	babc1444688fa7cd76d7e776abc0633c8f60ace502ddcedead3e17336d5e4b4c	Non-author private terminal record for the final app. Not distributed.
+independent clean build	c78911347778ffbb939c1a742bac18bc8ec1b21efb65afd5e8fe6caa2309a7fd	Non-author private terminal record for the final app. Not distributed.
+temporary R2 fixture SPI	e7aa7fb0a116d64345a03c94f859cc85f4ea7da5cd3c224e9c0f614ece83627b	Test-only local Reader and Reporter, never a production dependency.
+separate test-only inspect-a-controls.jar	b0183958a2cdfe1d5b4e2419ab1a3ecf0c4d50a2ecc4ab87717bb407966e0956	Not part of production; used only for section regression.
+separate test-only section-a-test-providers.jar	a6a377b4cbd03213e8d2c5cb698ae15153942730d444693af84be1ae67dfb6ff	Not part of production; used only for section regression.
+F9 synthetic blue manifest	25ae908aad131292a7a8b10d409f06f528b7567e8b1169c31e093a2f656011be	SHA-256 of the exact one-literal-changed BLUE_BYTES, not an operator file.
+F9 output inventory	699c14a73dda994e1cb4002517027599a64f6f5783a34ff27cc49075317e1c98	SHA-256 of sorted "<file-sha>  <name> LF" rows for the exact three outputs.
+F9 inspection.log	60b931e70a98aa5b5aab787a0614846c5a856377d8be2c7fec88bd9fd210b01b	Exact accepted synthetic output; neither artifact nor raw content published.
+F9 report.html	e5f116251e418c8cea53400c0e423d7cc6bc470ad1f68dcb5b548af79d49a900	Exact accepted synthetic output; neither artifact nor raw content published.
+F9 report.json	2753fec9f300514ca0eb6e663adb2f3a5065692c5ccbeb42b9b2d5b00579c410	Exact accepted synthetic output; neither artifact nor raw content published.
+SM synthetic blue manifest	d0d28fcbb9d695eec7d046cd3d6df2540b7fb083b1a9dd3fafde977e8862c897	SHA-256 of the exact one-literal-changed BLUE_BYTES, not an operator file.
+SM output inventory	1ad9ddf82eea57f1fc9e93f40eee48d4477be8aa5ea688db3c5ea2bd139ac1f0	SHA-256 of sorted "<file-sha>  <name> LF" rows for the exact three outputs.
+SM inspection.log	320cd602cc258e7d1e3363537a7edfe6f193e8aeabb11fbbc055329d6c1fd7e5	Exact accepted synthetic output; neither artifact nor raw content published.
+SM report.html	5ace4f987b8f2aba64437387b9dd082773c1af41e3b4d9aec7dfa149b99201f7	Exact accepted synthetic output; neither artifact nor raw content published.
+SM report.json	1e3e8372208f0dd33c6469e29e3e4192cb66fdebcb45f8d22565a87883ec59fc	Exact accepted synthetic output; neither artifact nor raw content published.
+FE synthetic blue manifest	f7cbfe4cdf7dcc4a2813fbc61e6e047d4cad6b999274af092b89db22067f6eae	SHA-256 of the exact one-literal-changed BLUE_BYTES, not an operator file.
+FE output inventory	cd74b53a447368165776e45db1f673756d74d7a7ffb1e418d000fb6ae0e4effb	SHA-256 of sorted "<file-sha>  <name> LF" rows for the exact three outputs.
+FE inspection.log	cb21f52b074eb8e459fccd36c679e444f93d2bc4fe0ccb73b8f4d5eb5d474fbe	Exact accepted synthetic output; neither artifact nor raw content published.
+FE report.html	658fe117c86f9515bdd77555ba4dba306108e1b6de546949ebd6a6496be088c6	Exact accepted synthetic output; neither artifact nor raw content published.
+FE report.json	67cec068515d2abfc5894f40edcf09002a24fb916baffffa3ec557d272add742	Exact accepted synthetic output; neither artifact nor raw content published.

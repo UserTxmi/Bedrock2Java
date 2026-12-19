@@ -1,0 +1,54 @@
+id	before_da289ea	after_R3	basis	criterion and evidence
+I0	PASS	PASS	authenticated remote + Git, 23:14:47Z	Frozen common ancestor, branch/PR, expected trees and previous work; rights, events and no automatic workflow checked before edits.
+N1-SOURCE	PASS	PASS	actual one-literal FULL modification	Exact independently supplied 452 bytes and SHA-256; rebuilt Inventory, Report, JSON and both human projections.
+N1-INTACT	FAIL	PASS	both Commands and detached launchers	0/COMPLETE, exact HTML+JSON+log and one call per port. Old 1/CONTRACT-001 was a false rejection.
+N2-SOURCE	PASS	PASS	actual one-literal FULL modification	Exact independently supplied 400 bytes and SHA-256; rebuilt Inventory, Report, JSON and both human projections.
+N2-INTACT	PASS	PASS	both Commands and detached launchers	0/COMPLETE, exact HTML+JSON+log and one call per port. Old and new approved triplets are byte-identical.
+N1-NO-MATCH	UNTESTED	PASS	old intentionally incomplete case not run; corrected real Command and detached CLI	Only blue index-0 UUID/MATCH row removed in visible exchange. Same typed Report/JSON. 1/CONTRACT-001, no destination or residue.
+N1-NO-EXTERNAL	UNTESTED	PASS	old intentionally incomplete case not run; corrected real Command and detached CLI	Only blue index-1 named/EXTERNAL row removed in visible exchange. Same typed Report/JSON. 1/CONTRACT-001, no destination or residue.
+N2-NO-RESULT	UNTESTED	PASS	old intentionally incomplete case not run; corrected real Command and detached CLI	Only the resolution suffix was removed; name and selector were retained. Same typed Report/JSON. 1/CONTRACT-001, no destination or residue.
+DISPLAY-REVERSED	FAIL	PASS	old and corrected intact Commands	Displayed declaration order reversed. Exact triplet and input/prior inventory preserved.
+HEADER-ONLY	PASS	PASS	old and corrected intact Commands	Compound name restricted to pack heading, including independent candidate description. Exact triplet and input/prior inventory preserved.
+RESULT-HEADER-ONLY	PASS	PASS	old and corrected intact Commands	Name exactly equal to resolution in header only. Exact triplet and input/prior inventory preserved.
+NAME-AFTER-FIELDS	PASS	PASS	old and corrected intact Commands	Presented name after actual fields. Exact triplet and input/prior inventory preserved.
+INDEX-ONE-FIRST	FAIL	PASS	old and corrected intact Commands	Source dependency array reversed; opaque name looks like the other coordinate. Exact triplet and input/prior inventory preserved.
+SOURCE-DISPLAY-REVERSED	PASS	PASS	old and corrected intact Commands	Both array and displayed order reversed. Exact triplet and input/prior inventory preserved.
+DISTINCT-REQ	PASS	PASS	old and corrected intact Commands	Shared substrings, unequal required values. Exact triplet and input/prior inventory preserved.
+HEADER-UNEQUAL	PASS	PASS	old and corrected intact Commands	Header-only compound name, unequal requirement. Exact triplet and input/prior inventory preserved.
+LITERAL	PASS	PASS	old and corrected intact Commands	Compound name with delimiter and non-normalized Unicode required value. Exact triplet and input/prior inventory preserved.
+OTHER-SINGLE-OMISSIONS	UNTESTED	PASS	forward-only Command	Nine additional individually changed visible projections refused. No old malformed submission.
+R2-GREEDY-STATIC	FAIL	PASS	static baseline and source review, not a runtime result	Old retained only options sharing an earliest endpoint; final single-observation matcher offers each proven slot to the bounded augmenting assignment.
+EARLY-COMPARISON-ORDER-A	FAIL	PASS	both legitimate projection runs	Overlapping observations with shared requirement, no display collision; R2 false CONTRACT-001. Longer supported assignment retained in R3.
+EARLY-COMPARISON-ORDER-B	FAIL	PASS	both legitimate projection runs	Overlapping observations with shared requirement, no display collision; R2 false CONTRACT-001. Longer supported assignment retained in R3.
+R2-F9	PASS	PASS	prior R2 section evidence; current gate	R2RoleBindingTest, name resembles address: intact accepted; corrected command refuses separate omission.
+R2-SM	PASS	PASS	prior R2 section evidence; current gate	R2RoleBindingTest, name equals issue resolution: intact accepted; corrected command refuses separate omission.
+R2-FE	PASS	PASS	prior R2 section evidence; current gate	R2RoleBindingTest, selector equals result label: intact accepted; corrected command refuses separate omission.
+FULL	PASS	PASS	R2 section record, R3 rerun	Full frozen golden: 0/COMPLETE.
+SOLO	PASS	PASS	R2 section record, R3 rerun	Single-pack frozen golden: 2/ISSUES.
+NO-POINTER	PASS	PASS	R2 section record, R3 rerun	Alternate prose without explicit dependency index.
+ATTACHED-DETACHED	PASS	PASS	R2 section record, R3 rerun	Both forms of index and separate candidate lines.
+IDENTICAL-NEEDS	PASS	PASS	R2 section record, R3 rerun	Distinct evidence for repeated identical needs.
+TYPED	PASS	PASS	R2 section record, R3 rerun	Prior cardinalities and exactly matching incidents; no graph recomputation.
+UNICODE	PASS	PASS	R2 section record, R3 rerun	Literal, not normalized, field projection.
+2048-COMPOUND	FAIL	PASS	both projection-only trials	32 x 64 complete declarations whose names contain fields; R2 false rejection. New 381408 UTF-16 units, 330647 checks.
+2048-FOUR-EQUAL	PASS	PASS	both complete projection-only trials	32 x 64 independent four-equal name/selector/request/result observations. New 227456 UTF-16 units, 387872 checks.
+2048-R2	PASS	PASS	prior plus current projection runs	Both prior 2048 corpora pass; distinct and repeated scalar values.
+CANCEL-1024	PASS	PASS	prior plus current regression	Mandatory previous cancellation at exactly checkpoint 1024 on both original repeated-value corpora.
+CANCEL-4096	UNTESTED	PASS	corrected compound/four-equal projections	Thread interrupt observed at exactly 4096; expired deadline independently returns LIMIT-001 for both corpora.
+GATES-BASE	PASS	PASS	both frozen infrastructure commands	7 pass, 1 conditional; not delivery evidence.
+GATES-DELIVERY	PASS	PASS	old recorded / current forced clean reruns	Old 197 pass/2 conditional; current 226 pass/2 conditional, 0 fail/error.
+INSTALL	PASS	PASS	two independent external rebuilds	12 production files; exact independently matching manifest. Synthetic ports remain outside distribution.
+CALLS-PRESERVE	PASS	PASS	both intact and corrected relevant cases	1/1 observed by both synthetic ports; exact input/previous inventories; corrected rejections leave no destination or stage.
+SEPARATE-FORMATS	FAIL	PASS	intact supplementary presentation corpus on both	Eight legal concrete forms: middle-name, reordered roles, inline candidate, two declarations on one physical line in both N1/N2; four N1 layouts wrongly rejected on R2.
+I0-R3-R4	PASS	PASS	non-author private rebuild, contract/security review	Independent legitimate sources, corrected-only refusal controls, separate stock launcher, cost, deadline and cancellation.
+LATE	PASS	PASS	R2 report and final detached process controls	Late Reporting IO-001. Previous completed outputs preserved.
+OS-SIGINT	PASS	PASS	R2 report and final detached process controls	Real foreground signal, exit 130. Previous completed outputs preserved.
+DEADLINE	PASS	PASS	R2 report and final detached process controls	Cooperative 30 second live deadline. Previous completed outputs preserved.
+TWO-WRITERS	PASS	PASS	R2 report and final detached process controls	Two separate processes, one winner and one OUTPUT-001. Previous completed outputs preserved.
+E01	PASS	PASS	R2 report and final detached process controls	Unchanged convert code and E01 installed controls with test-only ports. No product build. Previous completed outputs preserved.
+UNTAGGED-INTENT	BLOCKED	BLOCKED	information limit, not a runtime test	Identical untyped printed bytes, identical Report, opposite intended role; see minimal pair in BLOCKERS.md. No new protocol.
+OLD-INCOMPLETE	UNTESTED	UNTESTED	prior dynamic behavior not measured	Deliberately incomplete N1/N2 visible responses not submitted to old code. No claimed observed old bypass.
+WINDOWS	BLOCKED	BLOCKED	Linux-only test host	Native Windows host unavailable. No safety relaxation.
+BTRFS	BLOCKED	BLOCKED	Linux-only test host	No qualified Btrfs mount. No safety relaxation.
+REAL-SIBLINGS	UNTESTED	UNTESTED	out of scope	No real sibling Reader/Reporter or integration.
+PRODUCT	UNTESTED	UNTESTED	out of scope	No product campaign, game/server, or acceptance.

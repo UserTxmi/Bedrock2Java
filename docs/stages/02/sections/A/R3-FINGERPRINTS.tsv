@@ -1,0 +1,55 @@
+evidence	sha256	scope
+R3 production install manifest	af458d54405565b0e5bd5e6bcf2d6e33c53f658f145b4bcd4e691b84056e6421	Twelve canonical sorted sha256sum rows, 10 production JARs and two launchers; both rebuilds identical.
+R2 production install manifest	dcb30dafc26d5a728d219a56f58cf76a27547be2b36b7d093ed3bcea83e705ae	Historical, complete inputs only for new comparison.
+R3 app.jar (private)	6d13bd88609a610ba3c209261267a1d402203d1e85951f4af76110f98b3057c0	Production artifact identity, not published as a binary.
+R3 D108 check ledger	8a53aef238624c61c31be1107e008ee038ba2ec85dc71f04b03cd33bbd97524d	53 criteria; static, executed and untested are distinguished.
+R2 D108 check ledger	115f184451fe04204a798385443c726d2e2dbe6beab6c7f67dd2f492d2477bd0	Preserved historical R2 criteria at da289ea6.
+frozen contract	cc16c020ab472cad44fdc94b63ce2384dd865ce89e04217cb92abb2e00be83d8	Unchanged stage reference.
+frozen section standard	33b10c33cbcef54548d9752fa280693977eb549ba7bfb6734ac8ef38a3235178	Unchanged stage reference.
+frozen Samples	1c42962ea19372d2bd82ab06db45946b0ae3797f805ca9a12650e99a33114379	Unchanged conformance input.
+frozen ExchangeTest	c132baf210810ba249813b5703e4ae48439659a5ceed0d3405864c322ee924bc	Unchanged conformance input.
+offline preflight lock and storage	b2a06b988c6defeaf9645d6796d12464f64242579465fa426c6c804416807934	Private measured terminal record; no raw log published.
+base infrastructure gate	e91c3e5da67f6e3eed737e2ee836ef061135aa03cf82d6fdc183f8fb352981c9	Private measured terminal record; no raw log published.
+delivery all forced	78708edd9204f3d6b19bb2bf7ee2f954297d6bb3fe15bc6d61131cc4f9d59bf5	Private measured terminal record; no raw log published.
+external install task	b288c893ac84455f6f6fe9595a75e14b66a69f7a06e4ecb992a80fe67ad7a7b0	Private measured terminal record; no raw log published.
+installed inspect and E01 controls	9ae90bec1df6f56cf49e31da6b1bdef3051d746ca195b6b5be378b58f31bacce	Private measured terminal record; no raw log published.
+Old 11 intact real Commands	06789b699b28c639796e2edd48ad450456ee1210f5760950effbfb6b873b7094	Private synthetic observation; digest only.
+Old 2 intact stock launcher cases	a4e0a16b10f7f03cf61c006076438181a0df32f8a824b7077391ac88833dafa8	Private synthetic observation; digest only.
+Old complete additional assignment or layout controls	c0e6c19d09256ca49da456c1a0446d14605e42e6007843f1aebcd0e94d85fe7f	Private synthetic observation; digest only.
+Final 5 stock launcher cases	d40a0d1445bde23892a08a14964fcfe38f850d8140960c58100c850d5c0ad37c	Private synthetic observation; digest only.
+Final detached 29/29 plus 8/8 layouts	c0f8e371cf0c4ee36a73bd95480522f26905475b54200b5f8b4abd9886c44076	Private synthetic observation; digest only.
+Independent final gate	540d0dc973313afca831bd4ae75457285c838655e07fd49ba134536d8a0a2684	Separate non-author rebuild and measurement, not a production provider.
+Independent installed complete matrix 22	3a2cb4717b4ac23940de34f8b503632d5f28ab1e4412aac7c0a8001280617f27	Separate non-author rebuild and measurement, not a production provider.
+Independent installed supplemental positives 10	31cd0e7b8336512e13bd533debbf421567535ea8218946146a0173dba6cbfa54	Separate non-author rebuild and measurement, not a production provider.
+Independent installed omissions 6	1e051fc3338ff9390dce3045c6633da833af1c66d5df2027673c6b8df750070a	Separate non-author rebuild and measurement, not a production provider.
+Independent assignment cost and interrupt	3bdd29203242e21b3cc05fe9e08c66253bfd2cd47170f6b23f928f6c01ed445a	Separate non-author rebuild and measurement, not a production provider.
+Independent process controls	ab5a4a9d864a8e6c357de7b0e40aef3ae8984555aefb2cb4ec2ccbd977b057fe	Separate non-author rebuild and measurement, not a production provider.
+Old complete matrix 22	ce8b104fbbf63a1a39928d5e63808ee478bec165b79a13a137467d32018dea4c	Legitimate historical inputs only; not evidence of a malformed R2 outcome.
+Old header-only positives	a747c940d8e79a001d1fce99448f5721719192d9950d503ef4fddefacbd6b476	Legitimate historical inputs only; not evidence of a malformed R2 outcome.
+Old equal-role positives	9d7c75fff00718c19fa609962fe130ed7d9daaaa5f2b43bab86ec829f2bed5d1	Legitimate historical inputs only; not evidence of a malformed R2 outcome.
+Synthetic private role SPI	cdbaab83ae9fda41db878e8f0627d57b8983b60315019b93171ffc879e91dd64	Test-only, kept out of the 12-file installation.
+Separate regression fixture section-a-test-providers.jar	a6a377b4cbd03213e8d2c5cb698ae15153942730d444693af84be1ae67dfb6ff	Private fixture; not a production dependency.
+Separate regression fixture inspect-a-controls.jar	b0183958a2cdfe1d5b4e2419ab1a3ecf0c4d50a2ecc4ab87717bb407966e0956	Private fixture; not a production dependency.
+N1 FULL single-change synthetic source	c075cd30b8d3ee57c41fffc6dbe0f413c93b9a2b0e63fccbfb0882267b6fa97d	452 bytes, asserted against independently specified BLUE_BYTES.
+N2 FULL single-change synthetic source	11d99bf356e10281caa612d61efdbce0b93dc020cc18acd647a8125661655bb1	400 bytes, asserted against independently specified BLUE_BYTES.
+N1 accepted output inventory	cdf39464dcc478858813ef2020ecdd3244bc6fde11b7f2e5e60e48ebeb7af431	SHA-256 of sorted filename + TAB + sha256 + LF rows of three independently expected files matching installed output byte-for-byte.
+N2 accepted output inventory	fe352f53e94b15c40adc5644bc5c2d51b62f6a0ff4caa456c37e223157c07356	SHA-256 of sorted filename + TAB + sha256 + LF rows of three independently expected files matching installed output byte-for-byte.
+source DependencyWitnesses.java	97d966e8666cfceced1e269a49fadfbb72dc979c7a7623b9c9c029d74049a116	Tested final source in app/src/main/java/org/bedrock2java/e02/app/DependencyWitnesses.java.
+source DisplayLayouts.java	3010169e3d8499bb4274938de1fe33ca94076cdbb418d73c6ccebc7b70be0594	Tested final source in app/src/main/java/org/bedrock2java/e02/app/DisplayLayouts.java.
+source DisplayWitnesses.java	f118f13e321ef3c61229b6aad954cb5c7a3c0a053c8e7cf8cd6d08ff2bd3b0a3	Tested final source in app/src/main/java/org/bedrock2java/e02/app/DisplayWitnesses.java.
+source DistinctWitnesses.java	49ec32b67e136ad1f109a857dfd61f9f0b453d2f287570d467ea6e095282297a	Tested final source in app/src/main/java/org/bedrock2java/e02/app/DistinctWitnesses.java.
+source WitnessLine.java	c2a90afcb531387479c25d5e23160511b2585afb35733ee3485cf9f41bf03cdf	Tested final source in app/src/main/java/org/bedrock2java/e02/app/WitnessLine.java.
+source R2RoleBindingTest.java	30564396b7d6303d522ebeeb89dc1da97c7cc02c3c85f73620fa0960eda22584	Tested final source in app/src/test/java/org/bedrock2java/e02/app/R2RoleBindingTest.java.
+source R2RoleSamples.java	5010899f3062697324ae969489c461cd15a81f1f76a7a7b91baa4182b590b5e1	Tested final source in app/src/test/java/org/bedrock2java/e02/app/R2RoleSamples.java.
+source R3AssignmentBudgetTest.java	e34147388d1e36b0bc5467f81de8990fa6c18bde7b22805d886dc9692d0f9839	Tested final source in app/src/test/java/org/bedrock2java/e02/app/R3AssignmentBudgetTest.java.
+source R3NameBindingTest.java	ea50e802bfc2e979a5e337307dfee241daee76f35d08b63c31e088778f6888ab	Tested final source in app/src/test/java/org/bedrock2java/e02/app/R3NameBindingTest.java.
+source R3NamePorts.java	3641c242a792f1566577d81a7e64a7d92dff9556abcdb11784a90da1e83f2109	Tested final source in app/src/test/java/org/bedrock2java/e02/app/R3NamePorts.java.
+source R3NameSamples.java	253d2526def25f61903ed901e6d83f6b6dcaaa8b5b4c07c03c550a679f5665fb	Tested final source in app/src/test/java/org/bedrock2java/e02/app/R3NameSamples.java.
+source inspect_r3_names.py	85a132dda2232b30ace4e6632caa8431034a6d34c1891c42b68e155ca3243572	Tested final source in app/tests/inspect_r3_names.py.
+N1 installed inspection.log	d57f4e1d94a2fc66b309d8e44448d0ccc96f284fe573641d234d1ed959660be2	SHA-256 of accepted installed output; cmp with corresponding independent expected file matched.
+N1 installed report.html	91e2b344e5458d1b18897a7e70f982f2dbfb09b0397017777c8a1fef3b5ad348	SHA-256 of accepted installed output; cmp with corresponding independent expected file matched.
+N1 installed report.json	373102bb4549788eea91a74dde5f253672ab58a8d0e3c47125f9b5f25010f768	SHA-256 of accepted installed output; cmp with corresponding independent expected file matched.
+N2 installed inspection.log	9f7eb4166418801a7b1c92b9d1207a9f0e4392cc0f9797da3624297b06be6f66	SHA-256 of accepted installed output; cmp with corresponding independent expected file matched.
+N2 installed report.html	dba484d45c3e9da7581ca26e4b9016d539163b8949d665aab7f11322475db1e6	SHA-256 of accepted installed output; cmp with corresponding independent expected file matched.
+N2 installed report.json	381cbef32286425743a0863ef0890bbabb40d886af2a013cb19f78815db6b2cf	SHA-256 of accepted installed output; cmp with corresponding independent expected file matched.
+Independent detached inspect/E01 regression	d5a37e88c751c75e5c885889f80b9f7959a33a07090dbeddc908ac96b1e37620	Foreground, separate production installation, 62/62 E01 checks; unchanged production manifest.
