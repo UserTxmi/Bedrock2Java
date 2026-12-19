@@ -1,0 +1,270 @@
+check	D108	2026-12-19 UTC	criterion / observation
+gate/bootstrap	PASS	04:28:54–04:28:54	Command return code 0; see R2.md.
+gate/vectors	PASS	04:28:54–04:28:54	Command return code 0; see R2.md.
+gate/hostprobe	PASS	04:28:54–04:28:55	Command return code 0; see R2.md.
+gate/normal	PASS	04:28:55–04:29:10	Command return code 0; see R2.md.
+gate/delivery	PASS	04:29:10–04:29:27	Command return code 0; see R2.md.
+gate/offline-bootstrap	PASS	04:29:27–04:29:27	Command return code 0; see R2.md.
+gate/install	PASS	04:29:27–04:29:38	Command return code 0; see R2.md.
+gate/help	PASS	04:29:38–04:29:38	Command return code 0; see R2.md.
+gate/findings	PASS	04:29:38–04:29:46	Command return code 0; see R2.md.
+gate/installed	PASS	04:29:38–04:30:46	Command return code 0; see R2.md.
+normal/app/BoundaryTest/goldenPairsAndNegative()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/BoundaryTest/independentPorts()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/BoundaryTest/delivery(Path)	UNTESTED	04:28:55–04:29:10	Delivery disabled in normal gate or provider not applicable to host.
+normal/app/CacheGuidanceR2Test/[1] true	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/CacheGuidanceR2Test/[2] false	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/CacheGuidanceR2Test/[1] true	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/CacheGuidanceR2Test/[2] false	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ConversionTest/forwardsModeOfflineAndCoversLossAndLateFailure()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ConversionTest/strictLossAndInterruptNeverPublish()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ConversionTest/usageAndHelpNeverOpenHost()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ConversionTest/missingCallsAnalyzerOnceAndNeverBackend()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ConversionTest/incompleteProviderCannotClaimSuccessfulAnalysis()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/EditablePropertiesTest/required entry 0	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/EditablePropertiesTest/required entry 1	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/EditablePropertiesTest/required entry 2	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/EditablePropertiesTest/required entry 3	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/EditablePropertiesTest/missingProjectPropertiesIsRejected()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/EditablePropertiesTest/orderAndJavaPropertyEscapesDoNotAffectIdentity()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ExactFindingsTest/rejectsInventedCodeWrongPointerSeverityAndFidelityBeforeBuild()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ExactFindingsTest/projectionsRetainAnyValidPrecedingTracesWhenSuppliedByThePort()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ExactFindingsTest/swappedCodesDoNotSufficeEvenWhenAllFourPointersArePresent()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ExactFindingsTest/strictSuccessPreservesExactTuplesInThreeReports()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ExactFindingsTest/reportBoundaryDoesNotPromoteMalformedExactTuples()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ExactFindingsTest/renderBoundaryPreservesTheFourLiteralCodesWithoutOrchestration()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ExactFindingsTest/identifierAndDisplayNamePointersCannotBeInterchanged()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/GuidanceR1Test/unavailableLocalInspectionStorageIsNotACorruptedJar()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/GuidanceR1Test/[1] ANALYSIS, LIMIT-001, análisis	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/GuidanceR1Test/[2] BUILD, LIMIT-001, compilación	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/GuidanceR1Test/[3] VERIFICATION, LIMIT-001, verificación	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/GuidanceR1Test/[4] BUILD, BUILD-001, compilación	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/GuidanceR1Test/[5] VERIFICATION, JAR-001, recibo	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ProductionApplicationTest/noProductionDoubleIsDiscoverable()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ProductionApplicationTest/validSyntheticReceiptPublishesAndExistingDestinationSurvives()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ReportsTest/rendersStaticLossWithAllMachineFieldsAndMatchingTraces()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ReportsTest/redactLabelledPathsAndExplicitCredentialMarkersInValidStructuredFields()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ReportsTest/protectsPrivacyInEveryProjectionAndNeverPromotesRuntimeEvidence()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ReportsTest/healthySuccessIsDeterministicAndRefusesAnOccupiedReport()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/app/ReportsTest/rejectedMissingAndLateFailureNeverClaimCompilation()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/BoundaryTest/goldenPairsAndNegative()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/BoundaryTest/independentPorts()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/BoundaryTest/delivery(Path)	UNTESTED	04:28:55–04:29:10	Delivery disabled in normal gate or provider not applicable to host.
+normal/host/HostSessionTest/captureRegularsAndPublishPrivately()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/receiptRejectsUnreportedDirectoryAndFileAlias()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[1] other:aux	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[2] aux:marble	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[3] nul:com1	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/outputParentIdentityChangeDoesNotPublish()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/unsuitableCacheIsNeverFixedOrReused()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/specialFileNotRead()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/verifiedReceiptMustStayUnchanged()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/rootIdentityChangeIsNotAccepted()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/twoWritersExactlyOneCompleteWinner()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/duplicateCaseRejected()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/depthLimit()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/overlapAndExistingDestPreemptUse()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/softAndHardAliasesRejected()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[1] depth	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[2] entries	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[3] total	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/failedAttemptLeavesSeparatePrivateReport()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/fileCountAndDirCount()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/receiptRejectsGrowthInTreeAndBudget()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/deadlineAndInterruption()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[1] CON.json	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[2] nul.PNG	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[3] aux.png	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[4] bad.name.json	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[5] item.json.	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[6] item.json 	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[7] x:y.json	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[8] a\b.png	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[9] evil.js	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/[10] unicode-ñ.json	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/HostSessionTest/byteBudgetInclusiveAndBounded()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/ProcessProbeTest/virtualInputStoreIsNotAuthorized()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/ProcessProbeTest/nativeWindowsFailsBeforeOperatorPaths()	UNTESTED	04:28:55–04:29:10	Windows-only guard on Linux, not a Windows execution.
+normal/host/ProcessProbeTest/realIndependentWriters()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/ProcessProbeTest/deniedNativeAccessDoesNotDegrade()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/host/ProcessProbeTest/unsupportedPlatformPrecedesPathChecks_simulatedOnly()	PASS	04:28:55–04:29:10	JUnit executed; zero failures.
+normal/contracts/PortsTest/snapshotsHaveValueSemantics()	PASS	04:28:55–04:29:10	Shared contract dependency test executed, per Gradle log.
+delivery/app/BoundaryTest/goldenPairsAndNegative()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/BoundaryTest/independentPorts()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/BoundaryTest/delivery(Path)	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/CacheGuidanceR2Test/[1] true	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/CacheGuidanceR2Test/[2] false	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/CacheGuidanceR2Test/[1] true	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/CacheGuidanceR2Test/[2] false	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ConversionTest/forwardsModeOfflineAndCoversLossAndLateFailure()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ConversionTest/strictLossAndInterruptNeverPublish()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ConversionTest/usageAndHelpNeverOpenHost()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ConversionTest/missingCallsAnalyzerOnceAndNeverBackend()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ConversionTest/incompleteProviderCannotClaimSuccessfulAnalysis()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/EditablePropertiesTest/required entry 0	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/EditablePropertiesTest/required entry 1	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/EditablePropertiesTest/required entry 2	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/EditablePropertiesTest/required entry 3	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/EditablePropertiesTest/missingProjectPropertiesIsRejected()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/EditablePropertiesTest/orderAndJavaPropertyEscapesDoNotAffectIdentity()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ExactFindingsTest/rejectsInventedCodeWrongPointerSeverityAndFidelityBeforeBuild()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ExactFindingsTest/projectionsRetainAnyValidPrecedingTracesWhenSuppliedByThePort()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ExactFindingsTest/swappedCodesDoNotSufficeEvenWhenAllFourPointersArePresent()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ExactFindingsTest/strictSuccessPreservesExactTuplesInThreeReports()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ExactFindingsTest/reportBoundaryDoesNotPromoteMalformedExactTuples()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ExactFindingsTest/renderBoundaryPreservesTheFourLiteralCodesWithoutOrchestration()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ExactFindingsTest/identifierAndDisplayNamePointersCannotBeInterchanged()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/GuidanceR1Test/unavailableLocalInspectionStorageIsNotACorruptedJar()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/GuidanceR1Test/[1] ANALYSIS, LIMIT-001, análisis	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/GuidanceR1Test/[2] BUILD, LIMIT-001, compilación	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/GuidanceR1Test/[3] VERIFICATION, LIMIT-001, verificación	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/GuidanceR1Test/[4] BUILD, BUILD-001, compilación	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/GuidanceR1Test/[5] VERIFICATION, JAR-001, recibo	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ProductionApplicationTest/noProductionDoubleIsDiscoverable()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ProductionApplicationTest/validSyntheticReceiptPublishesAndExistingDestinationSurvives()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ReportsTest/rendersStaticLossWithAllMachineFieldsAndMatchingTraces()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ReportsTest/redactLabelledPathsAndExplicitCredentialMarkersInValidStructuredFields()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ReportsTest/protectsPrivacyInEveryProjectionAndNeverPromotesRuntimeEvidence()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ReportsTest/healthySuccessIsDeterministicAndRefusesAnOccupiedReport()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/app/ReportsTest/rejectedMissingAndLateFailureNeverClaimCompilation()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/BoundaryTest/goldenPairsAndNegative()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/BoundaryTest/independentPorts()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/BoundaryTest/delivery(Path)	UNTESTED	04:29:10–04:29:27	Delivery disabled in normal gate or provider not applicable to host.
+delivery/host/HostSessionTest/captureRegularsAndPublishPrivately()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/receiptRejectsUnreportedDirectoryAndFileAlias()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[1] other:aux	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[2] aux:marble	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[3] nul:com1	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/outputParentIdentityChangeDoesNotPublish()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/unsuitableCacheIsNeverFixedOrReused()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/specialFileNotRead()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/verifiedReceiptMustStayUnchanged()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/rootIdentityChangeIsNotAccepted()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/twoWritersExactlyOneCompleteWinner()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/duplicateCaseRejected()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/depthLimit()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/overlapAndExistingDestPreemptUse()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/softAndHardAliasesRejected()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[1] depth	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[2] entries	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[3] total	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/failedAttemptLeavesSeparatePrivateReport()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/fileCountAndDirCount()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/receiptRejectsGrowthInTreeAndBudget()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/deadlineAndInterruption()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[1] CON.json	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[2] nul.PNG	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[3] aux.png	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[4] bad.name.json	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[5] item.json.	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[6] item.json 	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[7] x:y.json	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[8] a\b.png	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[9] evil.js	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/[10] unicode-ñ.json	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/HostSessionTest/byteBudgetInclusiveAndBounded()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/ProcessProbeTest/virtualInputStoreIsNotAuthorized()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/ProcessProbeTest/nativeWindowsFailsBeforeOperatorPaths()	UNTESTED	04:29:10–04:29:27	Windows-only guard on Linux, not a Windows execution.
+delivery/host/ProcessProbeTest/realIndependentWriters()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/ProcessProbeTest/deniedNativeAccessDoesNotDegrade()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/host/ProcessProbeTest/unsupportedPlatformPrecedesPathChecks_simulatedOnly()	PASS	04:29:10–04:29:27	JUnit executed; zero failures.
+delivery/contracts/PortsTest/snapshotsHaveValueSemantics()	PASS	04:29:10–04:29:27	Shared contract dependency test executed, per Gradle log.
+installed/01	PASS	04:29:38	01 production classpath has no fixtures, sibling providers or JUnit
+installed/02	PASS	04:29:38	02 real launcher: help 0, argfile/usage 64, missing providers 1, Java injection variables cleared
+installed/02b	PASS	04:29:39	02b ambiguous trusted providers are not selected
+installed/03	PASS	04:29:40	03 Missing in both modes exits 2, no backend, no destination; private reports
+installed/04	PASS	04:29:41	04 fresh installed conversion verifies every synthetic receipt byte and three reports
+installed/04b	PASS	04:29:41	04b editable project: all four exact properties, mod ID and verified receipt hash
+installed/04d	PASS	04:29:42	04d reordered four-property editable project publishes through the installed launcher
+installed/04e-without-name	PASS	04:29:43	04e-without-name JAR-001 exit 1; no new output; previous complete manifest unchanged
+installed/04e-without-daemon	PASS	04:29:44	04e-without-daemon JAR-001 exit 1; no new output; previous complete manifest unchanged
+installed/04e-without-jvmargs	PASS	04:29:44	04e-without-jvmargs JAR-001 exit 1; no new output; previous complete manifest unchanged
+installed/04e-without-autodownload	PASS	04:29:45	04e-without-autodownload JAR-001 exit 1; no new output; previous complete manifest unchanged
+installed/04e-without-properties-file	PASS	04:29:46	04e-without-properties-file JAR-001 exit 1; no new output; previous complete manifest unchanged
+installed/04c	PASS	04:29:47	04c ordinary input names and real Linux output: other:aux unchanged in project, JAR and report
+installed/05	PASS	04:29:47	05 occupied destination preserves the complete byte manifest, zero additional backend calls
+installed/06	PASS	04:29:49	06 partial backend failure leaves no destination and clean retry succeeds
+installed/07-bad-hash	PASS	04:29:50	07-bad-hash receipt fails closed
+installed/07-short-receipt	PASS	04:29:50	07-short-receipt receipt fails closed
+installed/07-unexpected	PASS	04:29:51	07-unexpected receipt fails closed
+installed/07-version	PASS	04:29:52	07-version receipt fails closed
+installed/07-truncated-jar	PASS	04:29:53	07-truncated-jar receipt fails closed
+installed/07-no-class	PASS	04:29:54	07-no-class receipt fails closed
+installed/07-jar-icon	PASS	04:29:55	07-jar-icon receipt fails closed
+installed/07-wrapper	PASS	04:29:56	07-wrapper receipt fails closed
+installed/07-properties	PASS	04:29:57	07-properties receipt fails closed
+installed/07-invalid-model	PASS	04:29:58	07-invalid-model receipt fails closed
+installed/07-empty-jar-dir	PASS	04:29:58	07-empty-jar-dir receipt fails closed
+installed/07-near-key	PASS	04:29:59	07-near-key receipt fails closed
+installed/07-wrong-id	PASS	04:30:00	07-wrong-id receipt fails closed
+installed/07-auto-true	PASS	04:30:00	07-auto-true receipt fails closed
+installed/07-daemon-true	PASS	04:30:01	07-daemon-true receipt fails closed
+installed/07-jvmargs-extra	PASS	04:30:02	07-jvmargs-extra receipt fails closed
+installed/07-duplicate-key	PASS	04:30:02	07-duplicate-key receipt fails closed
+installed/07-decoded-duplicate	PASS	04:30:03	07-decoded-duplicate receipt fails closed
+installed/07-conflicting-key	PASS	04:30:04	07-conflicting-key receipt fails closed
+installed/07-wrapper-duplicate	PASS	04:30:05	07-wrapper-duplicate receipt fails closed
+installed/07-build-limit	PASS	04:30:06	07-build-limit uses actual phase, correct Spanish guidance, no publication
+installed/07-build-limit-early	PASS	04:30:07	07-build-limit-early uses actual phase, correct Spanish guidance, no publication
+installed/07-verification-limit	PASS	04:30:07	07-verification-limit uses actual phase, correct Spanish guidance, no publication
+installed/07-receipt-property-budget	PASS	04:30:08	07-receipt-property-budget uses actual phase, correct Spanish guidance, no publication
+installed/07-archive-count-limit	PASS	04:30:09	07-archive-count-limit uses actual phase, correct Spanish guidance, no publication
+installed/08	PASS	04:30:10	08 strict loss stops; permissive loss is visible and partial
+installed/09	PASS	04:30:11	09 interrupted backend exits 130; final destination absent
+installed/10	PASS	04:30:14	10 operating-system SIGINT of a live backend exits 130 without publication
+installed/11	PASS	04:30:16	11 two installed writer processes: one complete winner, one OUTPUT-001
+installed/11b	PASS	04:30:46	11b actual 30-second analysis deadline (30.44s), zero backend calls
+installed/12	PASS	04:30:46	12 original distribution unchanged, no incomplete private run directories
+findings/BA-01-lima	PASS	04:29:39	BA-01-lima exit 0 backend 1 findings 4
+findings/BA-01-lima-permissive	PASS	04:29:40	BA-01-lima-permissive exit 0 backend 1 findings 4
+findings/AB-01-strict	PASS	04:29:41	AB-01-strict exit 2 backend 0 findings 1
+findings/AB-01-permissive	PASS	04:29:42	AB-01-permissive exit 2 backend 0 findings 1
+findings/BA-02-strict	PASS	04:29:42	BA-02-strict exit 2 backend 0 findings 1
+findings/BA-02-permissive	PASS	04:29:43	BA-02-permissive exit 0 backend 1 findings 5
+findings/BC-01-strict	PASS	04:29:44	BC-01-strict exit 2 backend 0 findings 1
+findings/BC-01-permissive	PASS	04:29:44	BC-01-permissive exit 2 backend 0 findings 1
+findings/swapped-ID-NAME	PASS	04:29:45	swapped-ID-NAME exit 1 backend 0 findings 0
+findings/CACHE-explicit-offline	PASS	04:29:46	CACHE-explicit-offline exit 1 backend 1 findings 5
+findings/CACHE-no-offline-flag	PASS	04:29:46	CACHE-no-offline-flag exit 1 backend 1 findings 5
+before-installed/BA-01-lima	PASS	04:25:54	Original fixture already matched the requested property projection.
+before-installed/BA-01-lima-permissive	PASS	04:25:54	Original fixture already matched the requested property projection.
+before-installed/AB-01-strict	FAIL	04:25:55	Original Missing was correctly rejected but used the shorter icon pointer.
+before-installed/AB-01-permissive	FAIL	04:25:55	Original Missing was correctly rejected but used the shorter icon pointer.
+before-installed/BA-02-strict	FAIL	04:25:56	Original strict glint rejection emitted four additional success traces.
+before-installed/BA-02-permissive	PASS	04:25:57	Original fixture already matched the requested property projection.
+before-installed/BC-01-strict	FAIL	04:25:57	Original fixture lacked this injected outcome; its success does not establish the real-provider behavior.
+before-installed/BC-01-permissive	FAIL	04:25:58	Original fixture lacked this injected outcome; its success does not establish the real-provider behavior.
+before-installed/swapped-ID-NAME	FAIL	04:25:58	Original fixture lacked this injected outcome; its success does not establish the real-provider behavior.
+before-installed/CACHE-explicit-offline	FAIL	04:25:59	Original fixture lacked this injected outcome; its success does not establish the real-provider behavior.
+before-installed/CACHE-no-offline-flag	FAIL	04:26:00	Original fixture lacked this injected outcome; its success does not establish the real-provider behavior.
+before-contract-required/archives_base_name	FAIL	04:23–04:25	Static source inspection of ea7e624, Receipts.ProjectLayout: required membership not enforced. No previous binary executed for this result.
+before-runtime-incomplete/archives_base_name	UNTESTED	—	No altered receipt was presented to the earlier binary. Static policy finding is separate.
+before-contract-required/org.gradle.daemon	FAIL	04:23–04:25	Static source inspection of ea7e624, Receipts.ProjectLayout: required membership not enforced. No previous binary executed for this result.
+before-runtime-incomplete/org.gradle.daemon	UNTESTED	—	No altered receipt was presented to the earlier binary. Static policy finding is separate.
+before-contract-required/org.gradle.jvmargs	FAIL	04:23–04:25	Static source inspection of ea7e624, Receipts.ProjectLayout: required membership not enforced. No previous binary executed for this result.
+before-runtime-incomplete/org.gradle.jvmargs	UNTESTED	—	No altered receipt was presented to the earlier binary. Static policy finding is separate.
+before-contract-required/org.gradle.java.installations.auto-download	FAIL	04:23–04:25	Static source inspection of ea7e624, Receipts.ProjectLayout: required membership not enforced. No previous binary executed for this result.
+before-runtime-incomplete/org.gradle.java.installations.auto-download	UNTESTED	—	No altered receipt was presented to the earlier binary. Static policy finding is separate.
+before-contract-required/project/gradle.properties	FAIL	04:23–04:25	Static source inspection of ea7e624, Receipts.ProjectLayout: required membership not enforced. No previous binary executed for this result.
+before-runtime-incomplete/project/gradle.properties	UNTESTED	—	No altered receipt was presented to the earlier binary. Static policy finding is separate.
+remote-preflight	PASS	04:23–04:25	Matched exact repository, two refs and draft; common ancestor, +6/-0; 45/45 predecessor files under A; issue/event/permission read and Actions trigger check.
+cloud-only-direct-concurrency	PASS	04:23:05, 04:30:12	Coordinator observed three direct worker roles running; gpt-6.2-astra/max requested and accepted. No hardware attestation.
+R3-CA-CLI	PASS	04:26:06–04:26:33	Independent reviewer, intermediate 379b3c6: five refusals, 2 positives, complete prior output preserved after every refusal.
+R4-CA-postfix-oracle	PASS	04:27:19	Independent compiled-validator oracle; 24 permutations + 1 decoded spelling accepted, 24 incomplete/invalid inputs refused.
+Windows-qualification	BLOCKED	—	No qualified native Windows host/adapter available in the authorized cloud.
+Btrfs-qualification	BLOCKED	—	No qualified Btrfs fixture here. No host allowlist change.
+Windows-native	UNTESTED	—	Not executed; selector guards are not qualification.
+Btrfs-native	UNTESTED	—	Not executed.
+physical-connected-and-disconnected-builds	UNTESTED	—	CACHE flag and deterministic messages tested with doubles; no live resolver faults, game assets or network isolation experiment.
+real-B-C-game-integration-manual	UNTESTED	—	Deliberately outside the section; no game, sibling implementation, merge or acceptance.
+before-real-app/with-inert-updated-spi	PASS	04:29	9 original application boundary cases pass with the new benign analyzer projection. Both CACHE advice cases fail, tracked separately.
+before-cache-guidance/explicit-offline	FAIL	04:28:06	Same static advice regardless of connection flag; no explicit offline/guidance fields in JSON. Exit 1 and one call correct.
+before-cache-guidance/no-flag	FAIL	04:28:05	Earlier app pointed to retrying offline even when no offline flag was requested. Exit 1 and one call correct.
+third-reader/CA	PASS	04:28:32–04:28:37	Separate corrected install. Ordinary and reordered positive; each of 5 failures preserves a prior complete synthetic output.
+third-reader/CA-fixture-isolation	PASS	04:29:53–04:29:54	Compared fresh producer outputs: four keep 15 files and 14 identical unrelated hashes; absent-file control has 14/14 without the inventory entry.
+third-reader/assembled-installed-contracts	PASS	04:29:34–04:29:42	11/11 independent installed outcomes on definitive source tree.
+Final reviewer/fully-reexecuted-delivery	PASS	04:29:26–04:29:46	Independent 78 passed, 2 conditional skips; all tasks rerun.
+Final reviewer/independent CA and findings	PASS	04:29:46–04:30:00	17/17 separate reporter and 11/11 supplied findings matrix on the definitive private install.
+Final reviewer/physical SIGINT	PASS	04:30:22	Actual foreground signal; rc 130, no publication. An inherited ignored-signal disposition cannot test an interactive foreground signal.
+Final reviewer/atomic two-process contention	PASS	04:30:22	Exactly one complete winner, one OUTPUT-001; entire preserved output verified.
+Final reviewer/installed-46	PASS	04:29:46–04:30:53	46/46, normal foreground signals, 30.41 s deadline and complete prior output intact.

@@ -67,3 +67,7 @@ A1 remote milestone `038654a19860c77de8d6c761f6be5334a61467ad`; A2/A3 checkpoint
 ## R1 · issue #13 (2026-12-19 UTC)
 
 The R1 correction supersedes the initial section report for the corrected behaviors and counts; the earlier record is retained for audit. See [R1: before/after, commands and reviews](R1.md), [individual D108 checks](CHECKS.tsv) and [fingerprints](FINGERPRINTS.tsv). No stage acceptance or integration.
+
+## R2 · current evidence for issue #13
+
+[R2 report: post-fix, predecessor and limits](R2.md) · [D108 per case](R2-CHECKS.tsv) · [SHA-256 fingerprints](R2-FINGERPRINTS.tsv). This supersedes the earlier optional/subset property policy. Five current, independently generated incomplete projects return JAR-001/1 without publication or changing a previous destination; an ordinary complete and a reordered complete project pass. Exact findings, strict and permissive loss, formatted-name rejection, cache guidance and phase/connection privacy have been checked against the installed section, using a completely separate synthetic test SPI. No product integration or stage acceptance.

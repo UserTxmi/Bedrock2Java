@@ -17,3 +17,7 @@ No outstanding blocker for a **draft section PR**. The rows above preclude unqua
 R1 removes the typed-trace, editable-receipt, Linux-reserved-spelling and phase-diagnostic blockers under the tested profile. Native Btrfs and Windows are still not qualified. The issue remains open for its owner. See [R1: before/after, commands and reviews](R1.md), [individual D108 checks](CHECKS.tsv) and [fingerprints](FINGERPRINTS.tsv). No stage acceptance or integration.
 
 **Synthetic hash comparability:** cross-timezone output byte identity FAILS. The private install is unchanged; pin TZ=UTC to compare this test JAR and its digest-bearing reports. Receipt verification still covers the actual bytes. See the two-zone control in [R1](R1.md).
+
+## R2 · current limits
+
+On the predecessor, the completeness defect is confirmed statically; runtime reproduction of five modified, otherwise-valid older receipts is **UNTESTED**, not a measured before-pass. On the corrected candidate, all five incomplete **new synthetic** projects were refused and every prior output byte was preserved. Neither an offline flag nor omission of it proves physical network state. Windows and Btrfs qualification remains **BLOCKED** and native tests **UNTESTED**; integration, real sibling providers, the game and manual acceptance are **UNTESTED**. There is no open R3/R4 finding about the corrected cloud-Linux section. Issue #13 remains open. [Evidence and next action](R2.md).

@@ -14,3 +14,7 @@ See [REPORT](REPORT.md), [individual evidence](CHECKS.tsv), [fingerprints](FINGE
 ## R1 · issue #13 (2026-12-19 UTC)
 
 R1 implementation and independent review completed within section A; use the current evidence rather than the historical initial figures above. See [R1: before/after, commands and reviews](R1.md), [individual D108 checks](CHECKS.tsv) and [fingerprints](FINGERPRINTS.tsv). No stage acceptance or integration.
+
+## R2 · current section status
+
+The R1 policy on optional editable properties is superseded. R2 checked the complete required four-entry policy, corrected the installed test doubles and made the Spanish CACHE-001 guidance mode-specific. **Section checks only:** normal 77 passed / 3 conditional skips; delivery 78 / 2; private installed controls 46/46 plus 11/11. The independent reviewer replayed the candidate. No shared files, host policy or sibling implementations changed. [Current report](R2.md) · [D108 by check](R2-CHECKS.tsv) · [fingerprints](R2-FINGERPRINTS.tsv). Stage acceptance is not commissioned.
