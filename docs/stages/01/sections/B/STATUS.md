@@ -1,5 +1,7 @@
 # E01-B status · section only
 
+**E01-B R2 / issue #14:** [BC-01 correction and evidence](R2.md); BA-01/02 and AB-01 verified. Draft section handoff only. The table-only R1 policy below is historical.
+
 **R1 / issue #14:** See [correction, tests and independent review](R1.md). The draft PR remains the section handoff, not stage or director acceptance.
 
 Branch `section/01-b` targets `stage/01`. The authorized base is `047789f07fec1e801d27ca622004c34acd553138`. No shared edits; no stage integration, director acceptance, binary distribution or game run.

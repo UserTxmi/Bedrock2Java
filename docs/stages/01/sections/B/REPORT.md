@@ -1,6 +1,8 @@
 # E01-B section report · DOT 02 · 2026-12-19 UTC
 
-**Current correction:** [E01-B R1 / issue #14](R1.md) and its [individual before/after checks](R1-CHECKS.tsv) supersede the original display-formatting result. The initial research and measurements below are retained as history.
+**Current correction: [E01-B R2 / BC-01](R2.md)** with the [before/fixed/reverted ledger](R2-CHECKS.tsv). R1 and the original evidence below are retained as history.
+
+**Previous correction:** [E01-B R1 / issue #14](R1.md) and its [individual before/after checks](R1-CHECKS.tsv) supersede the original display-formatting result. The initial research and measurements below are retained as history.
 
 ## Deliverable and scope
 

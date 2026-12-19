@@ -1,5 +1,7 @@
 # E01-B blockers and limits
 
+**R2:** [The E01 literal-profile extension](R2.md) changes only classification of ASCII section-sign pairs. The pre-copy limit and cooperative deadline below remain. No inference about uppercase rendering, sibling behavior, Windows or Minecraft.
+
 **R1:** The display-name fix does not change Snapshot capture, size budgets, deadline, shared DTOs or the isolated test launcher. B-LIMIT-01 remains BLOCKED before copying an arbitrary prebuilt value; B-TIME-01 still has no hard-preemption proof. See [R1](R1.md).
 
 | ID / D108 | Impact and evidence | Owner / recovery |
