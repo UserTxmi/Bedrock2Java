@@ -26,6 +26,14 @@ final class AnchoredDir implements AutoCloseable {
         return full;
     }
     static AnchoredDir acquire(LinuxFs fs, Path p, boolean trusted) throws IOException {
+        return acquire(fs, p, trusted, false);
+    }
+    /** On initial inspection only, a missing operator-selected origin is unavailable, not an unsafe member.
+     * Later identity checks still reject vanished or substituted paths (and all links) as PATH-001. */
+    static AnchoredDir initialInputParent(LinuxFs fs, Path p) throws IOException {
+        return acquire(fs, p, false, true);
+    }
+    private static AnchoredDir acquire(LinuxFs fs, Path p, boolean trusted, boolean missingIsIo) throws IOException {
         Path absolute=selected(p);
         var h=fs.root();
         List<LinuxFs.Id> lineage=new ArrayList<>();
@@ -34,7 +42,8 @@ final class AnchoredDir implements AutoCloseable {
             if (trusted) fs.trustedParent(stat);
             lineage.add(stat.id());
             for (Path part:absolute) {
-                var next=fs.child(h,part.toString(),false);
+                var next=fs.child(h,part.toString(),missingIsIo);
+                if (next==null) throw new HostFailure("IO-001");
                 h.close(); h=next; stat=h.stat();
                 if (stat.type()!=LinuxFs.DIR) throw HostFailure.path();
                 if (trusted) fs.trustedParent(stat);

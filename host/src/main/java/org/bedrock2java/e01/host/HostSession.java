@@ -53,7 +53,7 @@ public final class HostSession implements AutoCloseable {
             parent.close(); throw e;
         }
     }
-    private static void preflight(LinuxFs fs) throws HostFailure {
+    static void preflight(LinuxFs fs) throws HostFailure {
         // This root is part of the trusted deployment, not supplied by the pack or the convert command.
         try (var temp=AnchoredDir.acquire(fs,Path.of(System.getProperty("java.io.tmpdir")),true)) {
             temp.handle.requireLocalStore();
@@ -93,7 +93,7 @@ public final class HostSession implements AutoCloseable {
         } catch(IOException | RuntimeException unavailable) { throw HostFailure.unsupported(); }
     }
     /** Exercise success and actual refusal on an existing EMPTY directory on this filesystem. */
-    private static void provePublication(LinuxFs fs,PrivateDir probe) throws IOException {
+    static void provePublication(LinuxFs fs,PrivateDir probe) throws IOException {
         if (!fs.mkdir(probe.handle,"p-source") || !fs.mkdir(probe.handle,"p-existing")) throw HostFailure.unsupported();
         try (var src=fs.child(probe.handle,"p-source",false); var existing=fs.child(probe.handle,"p-existing",false)) {
             boolean refused=false;

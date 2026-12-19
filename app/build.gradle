@@ -41,3 +41,12 @@ tasks.register('packageTestProviders', Jar) {
     from(rootProject.file('gradlew.bat')) { into 'e01-control' }
     from(rootProject.file('gradle/wrapper')) { into 'e01-control/gradle/wrapper' }
 }
+
+// Optional inspect-only controls: Samples and B/C doubles stay outside the production installation.
+tasks.register('packageInspectTestProviders', Jar) {
+    dependsOn tasks.named('testClasses')
+    archiveFileName = 'inspect-a-controls.jar'
+    destinationDirectory = layout.buildDirectory.dir('test-only')
+    from(sourceSets.test.output) { include 'org/bedrock2java/inspect/GoldenTools*.class', 'org/bedrock2java/inspect/Samples.class' }
+    from('src/inspect-test-providers')
+}

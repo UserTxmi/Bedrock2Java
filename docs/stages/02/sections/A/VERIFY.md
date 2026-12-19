@@ -1,0 +1,71 @@
+# E02-A · Reproduce the section checks
+
+Use a disposable, operator-owned, non-root Linux x64 cloud workspace. Use only the frozen synthetic fixtures. Do not run game, server, conversion-build, workflow or integration tasks. Do not attach personal profiles or add-on data. These commands apply to the section revision being reviewed, not to B or C.
+
+## Development setup
+
+Use a clean checkout with real Git file modes on a qualified ext or tmpfs store. Pick a *new* private temp directory on a qualified store. Check actual mounts: two bind mounts can refer to the same device but have different mount IDs. Do not weaken the host to make a test pass.
+
+```sh
+umask 077
+BASE=e00c435e4c8c9ac47fd0d2ef1002af607599a1b4
+git merge-base --is-ancestor "$BASE" HEAD
+git diff --exit-code "$BASE" -- contracts conformance examples vectors gradle/inspect.lock
+stat -f -c '%T' examples "${TMPDIR:-/tmp}"
+id -u
+export GRADLE_USER_HOME="$(mktemp -d)"
+# JAVA_HOME is the private Temurin 25.0.5.1+2 from ../../TOOLS.md and E01's tool register.
+export PATH="$JAVA_HOME/bin:$PATH"
+python3 gradle/bootstrap.py
+java gradle/HostProbe.java
+./gradlew --no-daemon --version
+python3 gradle/bootstrap.py --offline
+```
+
+Provision only the pinned development artifacts. Verify the Linux JDK archive (`760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0`) and Gradle ZIP (`21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607`) before use. Here the verified distribution was preseeded in the private wrapper cache. All 11 locked artifacts, including the wrapper JAR in the disposable checkout, were verified. No system installation, dependency update, signature claim or game assets.
+
+## Offline Gradle gates
+
+Run under a private, physically loopback-only network namespace. A verified JDK, checked-out source, private Gradle cache and (only for installation) an empty installation parent are the only project mounts. Use a private temp filesystem, clear the environment and do not mount the operator account. The frozen `integration/01/netbuild.py` is a development sandbox helper, not an integration run. A temporary local copy in the measured setup made the *inner* build process non-root:
+
+```sh
+# All paths are on this disposable cloud host; keep the helper OUTSIDE the source tree.
+AUX="$(mktemp -d)"
+python3 - "$AUX/devbox.py" <<'PY'
+import pathlib, sys
+s = pathlib.Path('integration/01/netbuild.py').read_text()
+a = "'--unshare-user','--unshare-pid'"
+assert s.count(a) == 1
+pathlib.Path(sys.argv[1]).write_text(s.replace(a, "'--unshare-user','--uid','1000','--gid','1000','--unshare-pid'"))
+PY
+python3 "$AUX/devbox.py" sh -ec 'test "$(id -u)" != 0; df -T /src/examples /tmp; cat /proc/net/route'
+# On the pristine base worktree, also provision the verified wrapper there:
+python3 "$AUX/devbox.py" ./gradlew --offline --no-daemon -Psection=A :app:inspectBase
+# On the candidate worktree:
+python3 "$AUX/devbox.py" ./gradlew --offline --no-daemon -Psection=A -Pdelivery=true check --rerun-tasks
+PARENT="$(mktemp -d)"
+python3 "$AUX/devbox.py" ./gradlew --offline --no-daemon -Psection=A :app:installPrivate \
+  :app:packageInspectTestProviders "-PinstallDir=$PARENT/tool"
+```
+
+The internal namespace UID above corresponds to the observed non-root cloud account. The external mount roots must be distinct, owned by the test account, and mode 0700. Verify the source and output identities again on another host. The bootstrap and wrapper setup need network if their pinned development inputs are absent; Gradle `--offline` does not provision the wrapper. If containment, permissions, or filesystem prerequisites differ, record the block and stop; do not relax them.
+
+## Installed command, no checkout
+
+Copy only `app/tests/inspect_installed.py` and `app/build/test-only/inspect-a-controls.jar` to a private control directory; keep the production distribution separate. Run from a fresh empty working directory with the following no-route, no-profile layout (within a private, qualified Linux deployment):
+
+```sh
+CONTROLS="$(mktemp -d)"
+cp app/tests/inspect_installed.py "$CONTROLS/probe.py"
+cp app/build/test-only/inspect-a-controls.jar "$CONTROLS/controls.jar"
+unshare --user --map-root-user --net -- bwrap --unshare-user --uid 1000 --gid 1000 \
+  --unshare-pid --unshare-ipc --die-with-parent --new-session --cap-drop ALL --clearenv \
+  --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+  --dev /dev --proc /proc --tmpfs /tmp --ro-bind "$CONTROLS" /controls \
+  --ro-bind "$PARENT/tool" /tool --ro-bind "$JAVA_HOME" /jdk \
+  --setenv JAVA_HOME /jdk --setenv HOME /tmp --setenv PATH /jdk/bin:/usr/bin:/bin \
+  --setenv TZ UTC --setenv LANG C.UTF-8 --chdir /tmp -- \
+  python3 -B /controls/probe.py /tool /controls/controls.jar
+```
+
+The actual operator entry is `bin/bedrock2java inspect --input INPUT --output NEW`. The harness invokes that launcher, and separately the same installed Main at `-Xmx256m`. Only a temporary copy receives the test-only B/C providers. In that copy a deliberately invalid conversion service descriptor proves the inspector does **not** resolve E01. The production distribution remains unchanged, contains no test classes and does not pretend to implement the sibling ports. The harness checks fixtures and all three outputs byte-for-byte as well as missing/duplicate inspection providers and occupied destinations. For section-level archive controls see `InspectInputTest`, `InspectZipPolicyTest` and frozen `ExchangeTest.delivery`; for deterministic arbitration between processes see `InspectPublicationTest`. All system-level tests use empty synthetic directories and inert data.
