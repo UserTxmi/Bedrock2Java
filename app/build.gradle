@@ -1,1 +1,43 @@
-// Section-owned. Common wiring is fixed in the root build.
+// Local private installation only. No release, network resolution or sibling task.
+dependencies { implementation project(':host') }
+
+def installed = providers.gradleProperty('installDir')
+tasks.register('installPrivate') {
+    dependsOn tasks.named('jar'), ':host:jar', ':contracts:jar'
+    doLast {
+        if (!installed.isPresent()) throw new GradleException('Supply an absolute new -PinstallDir outside the checkout.')
+        def target = new File(installed.get())
+        if (!target.isAbsolute() || target.exists() || !target.parentFile.isDirectory() ||
+            target.canonicalFile.toPath().startsWith(rootDir.canonicalFile.toPath()))
+            throw new GradleException('Refusing an occupied destination or a directory inside the checkout.')
+        if (!java.nio.file.Files.getFileStore(target.parentFile.toPath()).supportsFileAttributeView("posix"))
+            throw new GradleException("Private install requires qualified POSIX permissions; native Windows is not qualified.")
+        // Exclusively create the installation leaf; never synchronize or delete an existing directory.
+        java.nio.file.Files.createDirectory(target.toPath(), java.nio.file.attribute.PosixFilePermissions
+            .asFileAttribute(java.nio.file.attribute.PosixFilePermissions.fromString('rwx------')))
+        def lib = new File(target, 'lib'); java.nio.file.Files.createDirectory(lib.toPath())
+        def bin = new File(target, 'bin'); java.nio.file.Files.createDirectory(bin.toPath())
+        def all = [tasks.jar.archiveFile.get().asFile] + configurations.runtimeClasspath.files.findAll {
+            !it.name.startsWith('picocli-')
+        }.sort { it.name }
+        all.each { f -> java.nio.file.Files.copy(f.toPath(), new File(lib, f.name).toPath()) }
+        for (def n : ['bedrock2java', 'bedrock2java.ps1']) {
+            java.nio.file.Files.copy(file("src/launchers/$n").toPath(), new File(bin,n).toPath())
+        }
+        java.nio.file.Files.setPosixFilePermissions(new File(bin,'bedrock2java').toPath(),
+            java.nio.file.attribute.PosixFilePermissions.fromString('rwx------'))
+    }
+}
+tasks.withType(Test).configureEach { jvmArgs '--enable-native-access=ALL-UNNAMED' }
+
+// Built only when explicitly requested by the section's regression harness. Never part of installPrivate.
+tasks.register('packageTestProviders', Jar) {
+    dependsOn tasks.named('testClasses')
+    archiveFileName = 'section-a-test-providers.jar'
+    destinationDirectory = layout.buildDirectory.dir('test-only')
+    from(sourceSets.test.output) { include 'org/bedrock2java/e01/app/testing/**' }
+    from('src/test-providers')
+    from(rootProject.file('gradlew')) { into 'e01-control' }
+    from(rootProject.file('gradlew.bat')) { into 'e01-control' }
+    from(rootProject.file('gradle/wrapper')) { into 'e01-control/gradle/wrapper' }
+}

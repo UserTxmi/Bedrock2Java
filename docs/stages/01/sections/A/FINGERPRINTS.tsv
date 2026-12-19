@@ -1,0 +1,62 @@
+object	SHA-256	definition
+Linux Temurin 25.0.5.1+2	760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0	Downloaded archive, verified with pinned official SHA-256.
+Gradle 9.8.2 bin ZIP	21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607	Downloaded archive, verified against pinned wrapper properties.
+distribution/bin/bedrock2java	bdff5032736630fa881a26fd0f63afb455bc241e01e8e15fff56727950d4664a	Private installation, not attached or released.
+distribution/bin/bedrock2java.ps1	f25e1a6277686adb14a0080206234b3be2c05f7ef5df681a9ac8307c582bc2de	Private installation, not attached or released.
+distribution/lib/app.jar	0b0ca9dcc1ee919cd1f6ba35a1a182ed1cfeb42c5f0b61c72598c3fb56b5a0a8	Private installation, not attached or released.
+distribution/lib/contracts.jar	268e0a4cafe21beb25eca755b765449e8daa42737ab4fbe14fcf3983d205cfc4	Private installation, not attached or released.
+distribution/lib/host.jar	7433862df05bf242b08dbc9a4157ecde1ed0f049c383ef25ac89d09ff393a3c0	Private installation, not attached or released.
+distribution/lib/jackson-annotations-2.23.jar	e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c	Private installation, not attached or released.
+distribution/lib/jackson-core-2.23.1.jar	1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2	Private installation, not attached or released.
+distribution/lib/jackson-databind-2.23.1.jar	cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14	Private installation, not attached or released.
+Install	feae5d782fdd7aba5b29c34d620b427c6dd22b0082a18de2fe64e979d32610e7	SHA256 of sorted relative file manifest, each UTF-8 line: SHA256 + two spaces + path + LF.
+Synthetic successful output manifest	0a2a19d96d966058d2ed0a8cb1368bb4ef6a879fa29af26fcb56d8808816fdd2	SHA256 of sorted relative file manifest, each UTF-8 line: SHA256 + two spaces + path + LF.
+Independent A2 sealed publication control	90198f42df735cb032ad81e5d1584cbe720c48d142aaf000dc0c620367fc2b68	Reported by independent worker; test-only and not published.
+Independent privacy check	2ff9c5d8306fc01492888aa5c631870d6ad77b6c70eba1066890a0e85120ef5c	Reported by independent worker; test-only and not published.
+Independent installed recovery check	b692cf17338329766f67d690bd3ad17aadbd3740788fd2147427541091a9cbec	Reported by independent worker; test-only and not published.
+Independent A4 synthetic positive checker	8cab2899fb1d167dec5046126ebd247815dd94e94bf4dda9caa78f80266ffb74	Reported by independent worker; test-only and not published.
+Independent A4 positive synthetic JAR	5ab2463cb130959776b5b3ba3c8e73f3d0ba90ecbc5d505f08e1b9df19b68c9f	Reported by independent worker; test-only and not published.
+app/build/test-results/test/TEST-org.bedrock2java.e01.BoundaryTest.xml	6b0f26195bdec42dcb600301db71ddf9d2d1aab745e716ff9c43c8d72b14efcc	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+app/build/test-results/test/TEST-org.bedrock2java.e01.app.ConversionTest.xml	1bc823bf9182654336df43aa88720d5fe868558d5cb60041653cd2c4c81bfe74	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+app/build/test-results/test/TEST-org.bedrock2java.e01.app.ProductionApplicationTest.xml	73274fe3106a8fdc7cb11b1298d843fde3da532ef3b6882af55abdfba767ae54	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+app/build/test-results/test/TEST-org.bedrock2java.e01.app.ReportsTest.xml	c282fb4b344cf20f2f457c7ae6ef285c19e37448d89ce2da3be25a5216447032	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+host/build/test-results/test/TEST-org.bedrock2java.e01.BoundaryTest.xml	e63e3e077d54f20f4595df4d30295226723e02c3374f24736f1d88b6e098f8c4	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+host/build/test-results/test/TEST-org.bedrock2java.e01.host.HostSessionTest.xml	3fbcba4811105d0d8a70c3a6ed3c0a7107f91707f0e144cfbe6a8f59f0b87b8c	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+host/build/test-results/test/TEST-org.bedrock2java.e01.host.ProcessProbeTest.xml	88edfb7fccb7771bdd0d692a486039efe142f04de2caeccf15b76b5c0330fee6	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+R1/before-receipt.log	02e7f8ff395f0ee4ab04d539002eca63471e0394bd5e9d9c916fa0a6f1933ecc	Private cloud transcript fingerprint; raw log not published.
+R1/before-guidance.log	836f9b7380e5238935152cb90f151bc505a07920b5e8e3836a2fa3e9500c5b96	Private cloud transcript fingerprint; raw log not published.
+R1/exact-before2.log	60eb33fc64a3eb1b1f7460d48eff47332a84d0f9c2cc876111b8a9067a453022	Private cloud transcript fingerprint; raw log not published.
+R1/exact-follow-before.log	94982f072656da7e1675bb653d4dd8ac53e63d1af888d1a2fc8741ede76e58a0	Private cloud transcript fingerprint; raw log not published.
+R1/host-before/results.log	a0c628d58f8cfe8ffd0baddb9dac817e19e3b84157baf8c90f06be816f0c26a4	Private cloud transcript fingerprint; raw log not published.
+R1/host-before/budgets.log	fffa63740fc6433ed562b2cbfc500e537996da38a9ec884b1dbd21f8ddd807c2	Private cloud transcript fingerprint; raw log not published.
+R1/host-after/tmpfs.log	bcfa21f7f4ffd8eed628e604fd5a6f75e841223ec6120f181007465d3e11b49f	Private cloud transcript fingerprint; raw log not published.
+R1/host-after/ext4.log	0b70907b91f547d8b3e36c77954f6b7546ea9e2ff4423a0805d4a27f00f248b5	Private cloud transcript fingerprint; raw log not published.
+R1/pre-review-host.log	18a49d8ae679437a297e2b855fe31c6c348d7d542e720a8da572c3d8ef669d92	Private cloud transcript fingerprint; raw log not published.
+R1/final-normal.log	b8774f23705300b9314ea0be512fe5e40c14fbbe344163a26ede5176a8185fcc	Private cloud transcript fingerprint; raw log not published.
+R1/final-delivery.log	4366a6bc2c6ff59377964e5cdfd9697dba1924de1389e473d411cf993512270d	Private cloud transcript fingerprint; raw log not published.
+R1/final-cli.log	ed7e0006788b06e9aaa4d94ac6c3c450944af93ea96bf2c35a1e0283b29cbd83	Private cloud transcript fingerprint; raw log not published.
+R1/final-hostprobe.log	351855d836ed3678b25612a082a7d2a976f219a689f1b82c68b09286cfab21fa	Private cloud transcript fingerprint; raw log not published.
+R1/final-tools.log	ac8415475a643a5a26f4f8805f9306d529c855525544e4f8ad14982118f4d868	Private cloud transcript fingerprint; raw log not published.
+R1/final-offline.log	ac8415475a643a5a26f4f8805f9306d529c855525544e4f8ad14982118f4d868	Private cloud transcript fingerprint; raw log not published.
+R1/final-install.log	b597eb5a070fbe41a9e2aa486f157549d75ab603590eefde60c94a1beae887b4	Private cloud transcript fingerprint; raw log not published.
+R1/hreview/results/final-independent.log	0a79b608709edf30d498aabb4fbd4e497e68a2992c38c9c72afbf756194eb163	Private cloud transcript fingerprint; raw log not published.
+R1/hreview/results/strict-properties.log	f1aefaf1aa638b988c5e3e8249c185d24133f25c4a03be1792d33c8f30496dee	Private cloud transcript fingerprint; raw log not published.
+R1/exact-review-all-cli.log	f8171bcda2f70d5e2e7e4a0f8c401fcd78bede6b95323f566d44f24b442eb21d	Private cloud transcript fingerprint; raw log not published.
+R1/exact-review-host.log	d13e379b51fa352e0658178c3fb53e81f1ed62a1af557a174d8ff107e7964453	Private cloud transcript fingerprint; raw log not published.
+R1/hreview/results/receipt-clock.log	0f85f11ea482bcef258672c0d248cc324369fa5bf364eae4adcba131302d1502	Private cloud transcript fingerprint; raw log not published.
+R1/hreview/results/closed-proc-store.log	f02b18d2340b6487ae188467905af7a3a6a0cfa25820d5cd5e02eb6714afd1c7	Private cloud transcript fingerprint; raw log not published.
+R1/hreview/results/d977-all.log	ed5d57fcdbd073102fc47b217687fb775f2b00e50f40315ab8906b0caaa0edc1	Private cloud transcript fingerprint; raw log not published.
+R1/hreview/results/d977-installed.log	90351b658bf9f7b2a85f58e7b20d876b4b3195ac433b18b077ac1361f3208006	Private cloud transcript fingerprint; raw log not published.
+R1/install/bin/bedrock2java	bdff5032736630fa881a26fd0f63afb455bc241e01e8e15fff56727950d4664a	Private installation (binary not published).
+R1/install/bin/bedrock2java.ps1	f25e1a6277686adb14a0080206234b3be2c05f7ef5df681a9ac8307c582bc2de	Private installation (binary not published).
+R1/install/lib/app.jar	04b663ac32cd6d125532a19aea5921fe294f5a4628b4c2136e5af96bbf5df972	Private installation (binary not published).
+R1/install/lib/contracts.jar	268e0a4cafe21beb25eca755b765449e8daa42737ab4fbe14fcf3983d205cfc4	Private installation (binary not published).
+R1/install/lib/host.jar	7acc42ebe6420f802e7be566c45475accb4b4955b90de1f84867d774f7379aa7	Private installation (binary not published).
+R1/install/lib/jackson-annotations-2.23.jar	e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c	Private installation (binary not published).
+R1/install/lib/jackson-core-2.23.1.jar	1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2	Private installation (binary not published).
+R1/install/lib/jackson-databind-2.23.1.jar	cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14	Private installation (binary not published).
+R1/installed-manifest	49553fbe53bd5578e9e7f6cb235ae123f0faa2ab5ef67d798f7fcabed1aa98ab	Sorted SHA-256, two spaces, relative path, LF. Eight installed files; no test providers.
+R1/synthetic-output-manifest	b9cc8216c978f64f68a3d91d39023966a6f6dd0212aaa6004a76d5d4f418ed52	Every generated file and the three reports; sorted SHA-256, two spaces, path, LF.
+R1/synthetic-output-independent-original	09c9e21d70f7f40e64f780598e4592b0973dc744d04fe6ce5d850d8672a2985d	Independent synthetic output manifest from original reviewer process environment (not the UTC runbook replay).
+R1/timezone-control.log	f8b625da610145ed35c84515f14bafddac7ba7c746e46ae14b55c7d65741f5fe	Controlled private replay, no raw environmental values or artifacts published.
+R1/exact-baseline-evidence.log	d36a7c513637cf798fad275dc593da6822822b0bd1984298b7473535020145b2	Controlled private replay, no raw environmental values or artifacts published.
