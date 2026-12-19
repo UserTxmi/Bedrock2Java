@@ -19,11 +19,11 @@ public final class SourceReader {
         var items = files.keySet().stream().filter(p -> p.startsWith("BP/items/") && p.endsWith(".json"))
                 .sorted().toList();
         if (items.size()!=1) {
-            throw new InputProblem("ITEM-001","","BP/items","","Exactly one item definition is required.");
+            throw new InputProblem("ITEM-001","","BP/items","",InputCause.ITEM_COUNT);
         }
         String file = items.getFirst();
         if (!ItemRules.stem(file.substring("BP/items/".length(),file.length()-5))) {
-            throw new InputProblem("PATH-001","",file,"","Unsupported item filename.");
+            throw new InputProblem("PATH-001","",file,"",InputCause.ITEM_FILENAME);
         }
         return new Documents(manifests,item(manifests, file, StrictJson.parse(files.get(file),file)));
     }
@@ -36,31 +36,31 @@ public final class SourceReader {
         var initial = new JsonShape("ITEM-001",file,"");
         initial.object(root, "", Set.of("format_version","minecraft:item"),NO);
         if (!"1.21.90".equals(initial.string(root.path("format_version"),"/format_version"))) {
-            throw initial.invalid("/format_version","Expected item format 1.21.90.");
+            throw initial.invalid("/format_version",InputCause.ITEM_VERSION);
         }
         var node = root.path("minecraft:item");
         initial.object(node,ITEM,Set.of("description","components"),NO);
         var desc = node.path("description");
         initial.object(desc,DESC,Set.of("identifier"),NO);
         String id = initial.string(desc.path("identifier"),ID);
-        if (!ItemRules.id(id)) throw initial.invalid(ID,"Invalid or reserved item identifier.");
+        if (!ItemRules.id(id)) throw initial.invalid(ID,InputCause.ITEM_ID);
         var s = new JsonShape("ITEM-001",file,id);
         var c = node.path("components");
         s.object(c,C,Set.of(DISPLAY,STACK,ICON),Set.of(GLINT));
         var d = c.path(DISPLAY);
         s.object(d,C+"/"+DISPLAY,Set.of("value"),NO);
         String name = s.string(d.path("value"),C+"/"+DISPLAY+"/value");
-        if (!ItemRules.display(name)) throw s.invalid(C+"/"+DISPLAY+"/value","Invalid literal display name.");
+        if (!ItemRules.display(name)) throw s.invalid(C+"/"+DISPLAY+"/value",InputCause.ITEM_NAME);
         int stack = s.integer(c.path(STACK),C+"/"+STACK,1,64);
         var icon = c.path(ICON);
         s.object(icon,C+"/"+ICON,Set.of("textures"),NO);
         var textures = icon.path("textures");
         s.object(textures,C+"/"+ICON+"/textures", Set.of("default"),NO);
         String key = s.string(textures.path("default"),C+"/"+ICON+"/textures/default");
-        if (!ItemRules.stem(key)) throw s.invalid(C+"/"+ICON+"/textures/default","Invalid texture key.");
+        if (!ItemRules.stem(key)) throw s.invalid(C+"/"+ICON+"/textures/default",InputCause.ITEM_ICON);
         Boolean glint = null;
         if (c.has(GLINT)) {
-            if (!c.path(GLINT).isBoolean()) throw s.invalid(C+"/"+GLINT,"Glint must be a JSON boolean.");
+            if (!c.path(GLINT).isBoolean()) throw s.invalid(C+"/"+GLINT,InputCause.ITEM_GLINT);
             glint = c.path(GLINT).booleanValue();
         }
         return new SourceItem(packs.behavior().header().uuid(),file,id,name,stack,key,glint);

@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 import org.bedrock2java.e01.Ports;
+import org.bedrock2java.e01.bedrock.InputCause;
 import org.bedrock2java.e01.bedrock.InputProblem;
 import org.bedrock2java.e01.bedrock.ItemRules;
 
@@ -20,16 +21,16 @@ final class SnapshotBoundary {
     private SnapshotBoundary() {}
 
     static Map<String,byte[]> capture(Ports.Snapshot input, Deadline deadline) throws InputProblem {
-        if (input == null) throw problem("PACK-001","", "No snapshot was supplied.");
+        if (input == null) throw problem("PACK-001","", InputCause.SNAPSHOT_ABSENT);
         var files=input.files();
-        if (files.size() > MAX_COUNT) throw limit("File count exceeds 32.");
+        if (files.size() > MAX_COUNT) throw limit(InputCause.FILE_COUNT);
         for (String path:files.keySet()) {
-            if (path.length()>MAX_PATH) throw limit("Input name exceeds the component/depth budget.");
+            if (path.length()>MAX_PATH) throw limit(InputCause.PATH_LENGTH);
         }
         var paths=files.keySet().stream().sorted().toList();
         validateNames(paths,deadline);
         for (String path:paths) if (!supported(path)) {
-            throw problem("UNSUPPORTED-001",path,"Unexpected file for a single item pack.");
+            throw problem("UNSUPPORTED-001",path,InputCause.EXTRA_FILE);
         }
         Map<String,byte[]> result=new HashMap<>();
         int total=0;
@@ -37,8 +38,8 @@ final class SnapshotBoundary {
             deadline.check();
             // Bytes has no public size accessor. This is the first possible byte-length check.
             byte[] value=files.get(p).data();
-            if (value.length>MAX_FILE) throw problem("LIMIT-001",p,"File exceeds 64 KiB.");
-            if (value.length>MAX_TOTAL-total) throw limit("Combined byte count exceeds 1 MiB.");
+            if (value.length>MAX_FILE) throw problem("LIMIT-001",p,InputCause.FILE_SIZE);
+            if (value.length>MAX_TOTAL-total) throw limit(InputCause.TOTAL_SIZE);
             total+=value.length;
             result.put(p,value);
         }
@@ -52,7 +53,7 @@ final class SnapshotBoundary {
         for (String p:paths) {
             deadline.check();
             String[] parts=p.split("/",-1);
-            if (parts.length>MAX_DEPTH) throw limit("More than six path components.");
+            if (parts.length>MAX_DEPTH) throw limit(InputCause.PATH_DEPTH);
             var prefix=new StringBuilder();
             for (int i=0;i<parts.length;i++) {
                 boolean leaf=i==parts.length-1;
@@ -62,10 +63,10 @@ final class SnapshotBoundary {
                 String folded=original.toLowerCase(Locale.ROOT);
                 String prior=spellings.putIfAbsent(folded,original);
                 if ((prior!=null && !prior.equals(original)) || (leaf?dirs:leaves).contains(folded)) {
-                    throw problem("PATH-001","","Ambiguous file or directory spelling.");
+                    throw problem("PATH-001","",InputCause.AMBIGUOUS_NAME);
                 }
                 (leaf?leaves:dirs).add(folded);
-                if (dirs.size()>MAX_DIRECTORIES) throw limit("More than 64 distinct parent directories.");
+                if (dirs.size()>MAX_DIRECTORIES) throw limit(InputCause.DIRECTORY_COUNT);
             }
         }
     }
@@ -74,16 +75,16 @@ final class SnapshotBoundary {
         int dot=component.indexOf('.');
         String name=file && dot>=0 ? component.substring(0,dot) : component;
         if (!COMPONENT.matcher(name).matches() || DEVICE.matcher(name).matches()) {
-            throw problem("PATH-001","","Invalid or reserved relative name component.");
+            throw problem("PATH-001","",InputCause.PATH_COMPONENT);
         }
         if (file && !(component.endsWith(".json") || component.endsWith(".png"))) {
             if (dot<0 || (dot>0 && COMPONENT.matcher(component.substring(dot+1)).matches())) {
-                throw problem("UNSUPPORTED-001","","Unsupported file type.");
+                throw problem("UNSUPPORTED-001","",InputCause.FILE_TYPE);
             }
-            throw problem("PATH-001","","Invalid filename or extension.");
+            throw problem("PATH-001","",InputCause.FILE_EXTENSION);
         }
         if (file && dot>=0 && !Set.of(".json",".png").contains(component.substring(dot))) {
-            throw problem("PATH-001","","Invalid or repeated filename extension.");
+            throw problem("PATH-001","",InputCause.REPEATED_EXTENSION);
         }
     }
 
@@ -95,8 +96,8 @@ final class SnapshotBoundary {
         return path.startsWith(prefix) && path.endsWith(extension)
                 && ItemRules.stem(path.substring(prefix.length(),path.length()-extension.length()));
     }
-    private static InputProblem limit(String reason) { return problem("LIMIT-001","",reason); }
-    private static InputProblem problem(String code,String file,String reason) {
+    private static InputProblem limit(InputCause reason) { return problem("LIMIT-001","",reason); }
+    private static InputProblem problem(String code,String file,InputCause reason) {
         return new InputProblem(code,"",file,"",reason);
     }
 }

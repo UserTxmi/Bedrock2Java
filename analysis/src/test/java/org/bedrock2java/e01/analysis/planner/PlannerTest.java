@@ -94,7 +94,7 @@ class PlannerTest {
         assertEquals(ITEM_ID, loss.item());
         assertEquals(ITEM_PATH, loss.source());
         assertEquals("/minecraft:item/components/minecraft:glint", loss.property());
-        assertTrue(loss.impact().contains("shine"));
+        assertEquals("El objeto no se puede convertir sin perder el brillo.", loss.impact());
     }
 
     @Test void permissiveMakesTheOnlyApprovedLossExplicit() throws Exception {
@@ -110,7 +110,7 @@ class PlannerTest {
         assertEquals(ITEM_ID, loss.item());
         assertEquals(ITEM_PATH, loss.source());
         assertEquals("/minecraft:item/components/minecraft:glint", loss.property());
-        assertTrue(loss.impact().contains("will not shine"));
+        assertEquals("El objeto convertido no tendrá brillo.", loss.impact());
     }
 
     @ParameterizedTest @EnumSource(Mode.class)

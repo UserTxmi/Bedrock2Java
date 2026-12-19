@@ -47,28 +47,28 @@ public final class Planner {
                 "LOSS-001", strict ? Severity.ERROR : Severity.WARNING,
                 ir.identity().value(), ir.properties().source(), GLINT,
                 strict ? Fidelity.UNSUPPORTED : Fidelity.PARTIAL,
-                "The source requests glint, which e01/v1 cannot preserve.",
-                strict ? "The item cannot be converted without losing its shine."
-                        : "The converted item will not shine.",
-                strict ? "Rejected the item; no plan was produced."
-                        : "Omitted glint under the explicit permissive-mode rule.",
-                "Set minecraft:glint to false or remove it to avoid this loss."
+                "El objeto de origen pide brillo y e01/v1 no puede conservarlo.",
+                strict ? "El objeto no se puede convertir sin perder el brillo."
+                        : "El objeto convertido no tendrá brillo.",
+                strict ? "Se rechazó el objeto sin generar un plan."
+                        : "Se omitió el brillo en el plan, tal como permite el modo permisivo.",
+                "Si necesitás conservar el brillo, no uses la conversión parcial: e01/v1 no puede reproducirlo."
         ));
     }
 
     private static List<Finding> convertedProperties(ItemIr ir) {
         return List.of(
-                preserved(ir, "EXACT-ID", ID, "Kept the source identifier."),
-                preserved(ir, "EXACT-NAME", NAME, "Kept the literal display name."),
-                preserved(ir, "EXACT-STACK", STACK, "Kept the stack limit."),
-                preserved(ir, "EXACT-ICON", ICON, "Kept the resolved icon's original PNG bytes.")
+                preserved(ir, "EXACT-ID", ID, "Se conservó el identificador original."),
+                preserved(ir, "EXACT-NAME", NAME, "Se conservó el nombre visible tal como está escrito."),
+                preserved(ir, "EXACT-STACK", STACK, "Se conservó la cantidad máxima por pila."),
+                preserved(ir, "EXACT-ICON", ICON, "Se conservaron sin cambios los bytes del PNG al que apunta el atlas.")
         );
     }
 
     private static Finding preserved(ItemIr ir, String code, String property, String action) {
         return new Finding(code, Severity.INFO, ir.identity().value(), ir.properties().source(),
-                property, Fidelity.EXACT, "Supported e01/v1 item property.",
-                "The property is preserved.", action, "None.");
+                property, Fidelity.EXACT, "e01/v1 admite esta propiedad del objeto.",
+                "El valor se mantiene sin cambios en el plan.", action, "No hace falta corregir nada.");
     }
 
     private static Ports.Plan toPlan(ItemIr ir) {

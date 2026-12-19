@@ -1,5 +1,7 @@
 # E01-B status · section only
 
+**E01-B R3 / ES-1:** [Spanish public findings, exact outcomes and independent review](R3.md). The B correction is verified for section review; draft #11 and tracking issue #14 remain open. See the [104 production decisions](R3-INVENTORY.tsv) and [104 before/after regression cases](R3-CHECKS.tsv).
+
 **E01-B R2 / issue #14:** [BC-01 correction and evidence](R2.md); BA-01/02 and AB-01 verified. Draft section handoff only. The table-only R1 policy below is historical.
 
 **R1 / issue #14:** See [correction, tests and independent review](R1.md). The draft PR remains the section handoff, not stage or director acceptance.

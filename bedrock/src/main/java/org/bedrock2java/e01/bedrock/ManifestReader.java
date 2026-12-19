@@ -28,18 +28,18 @@ public final class ManifestReader {
         Pack behavior = pack(files, BP, "data", true), resource = pack(files, RP, "resources", false);
         var ids = new HashSet<UUID>();
         for (Pack p : new Pack[]{behavior, resource}) {
-            if (!ids.add(p.header.uuid)) throw fault(p.source, "/header/uuid", "Pack UUID is not unique.");
-            if (!ids.add(p.module.uuid)) throw fault(p.source, "/modules/0/uuid", "Module UUID is not unique.");
+            if (!ids.add(p.header.uuid)) throw fault(p.source, "/header/uuid", InputCause.PACK_UUID_REPEAT);
+            if (!ids.add(p.module.uuid)) throw fault(p.source, "/modules/0/uuid", InputCause.MODULE_UUID_REPEAT);
         }
         if (!behavior.dependency.equals(resource.header)) {
-            throw fault(BP, "/dependencies/0", "Dependency must match the resource header UUID and complete version.");
+            throw fault(BP, "/dependencies/0", InputCause.PACK_DEPENDENCY);
         }
         return new Pair(behavior, resource);
     }
 
     private static Pack pack(Map<String, byte[]> files, String file, String kind, boolean behavior) throws InputProblem {
         var shape = new JsonShape("PACK-001", file, "");
-        if (!files.containsKey(file)) throw shape.invalid("", "Pack manifest is absent.");
+        if (!files.containsKey(file)) throw shape.invalid("", InputCause.PACK_ABSENT);
         JsonNode n = StrictJson.parse(files.get(file), file);
         shape.object(n, "", behavior ? Set.of("format_version","header","modules","dependencies")
                 : Set.of("format_version","header","modules"), EMPTY);
@@ -49,11 +49,11 @@ public final class ManifestReader {
         var module = one(shape, n.path("modules"), "/modules");
         shape.object(module, "/modules/0", Set.of("uuid","version","type"), EMPTY);
         if (!kind.equals(shape.string(module.path("type"), "/modules/0/type"))) {
-            throw shape.unsupported("/modules/0/type", "Unsupported module type for this pack.");
+            throw shape.unsupported("/modules/0/type", InputCause.MODULE_TYPE);
         }
         Version minimum = version(shape, h.path("min_engine_version"), "/header/min_engine_version");
         if (minimum.compareTo(new Version(1,21,90)) > 0) {
-            throw shape.invalid("/header/min_engine_version", "Minimum engine exceeds the supported version.");
+            throw shape.invalid("/header/min_engine_version", InputCause.ENGINE_VERSION);
         }
         Ref dep = null;
         if (behavior) {
@@ -67,7 +67,7 @@ public final class ManifestReader {
     }
 
     private static JsonNode one(JsonShape s, JsonNode n, String p) throws InputProblem {
-        if (!n.isArray() || n.size() != 1) throw s.invalid(p, "Exactly one entry is required.");
+        if (!n.isArray() || n.size() != 1) throw s.invalid(p, InputCause.ENTRY_COUNT);
         return n.get(0);
     }
     private static Ref ref(JsonShape s, JsonNode n, String p) throws InputProblem {
@@ -79,16 +79,16 @@ public final class ManifestReader {
                 throw new IllegalArgumentException();
             }
         } catch (IllegalArgumentException e) {
-            throw s.invalid(p + "/uuid", "Expected a canonical lowercase non-nil UUID.");
+            throw s.invalid(p + "/uuid", InputCause.UUID_SHAPE);
         }
         return new Ref(uuid, version(s, n.path("version"), p + "/version"));
     }
     private static Version version(JsonShape s, JsonNode n, String p) throws InputProblem {
-        if (!n.isArray() || n.size()!=3) throw s.invalid(p, "Expected a version triple.");
+        if (!n.isArray() || n.size()!=3) throw s.invalid(p, InputCause.VERSION_TRIPLE);
         return new Version(s.integer(n.get(0),p+"/0",0,65535), s.integer(n.get(1),p+"/1",0,65535),
                 s.integer(n.get(2),p+"/2",0,65535));
     }
-    private static InputProblem fault(String file, String p, String reason) {
+    private static InputProblem fault(String file, String p, InputCause reason) {
         return new InputProblem("PACK-001", "", file, p, reason);
     }
 }

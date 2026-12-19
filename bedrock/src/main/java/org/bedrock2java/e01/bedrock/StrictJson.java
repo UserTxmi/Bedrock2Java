@@ -23,26 +23,26 @@ public final class StrictJson {
     private StrictJson() {}
 
     public static JsonNode parse(byte[] data, String source) throws InputProblem {
-        if (data == null) throw error(source, "Required JSON is absent.");
+        if (data == null) throw error(source, InputCause.JSON_ABSENT);
         if (data.length > FILE_LIMIT) {
-            throw new InputProblem("LIMIT-001", "", source, "", "JSON exceeds the snapshot file limit.");
+            throw new InputProblem("LIMIT-001", "", source, "", InputCause.JSON_SIZE);
         }
         try {
             String text = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(data)).toString();
-            if (text.startsWith("\uFEFF")) throw error(source, "UTF-8 BOM is not permitted.");
+            if (text.startsWith("\uFEFF")) throw error(source, InputCause.JSON_BOM);
             JsonNode root = MAPPER.readTree(text);
             if (root == null || root.isMissingNode() || !allScalars(root)) {
-                throw error(source, "Empty JSON or unpaired Unicode surrogate.");
+                throw error(source, InputCause.JSON_SCALARS);
             }
             return root;
         } catch (CharacterCodingException ex) {
-            throw error(source, "Invalid UTF-8 sequence.");
+            throw error(source, InputCause.JSON_UTF8);
         } catch (IOException ex) {
-            throw error(source, "Malformed, duplicate, trailing or over-depth JSON.");
+            throw error(source, InputCause.JSON_SYNTAX);
         }
     }
 
-    private static InputProblem error(String source, String cause) {
+    private static InputProblem error(String source, InputCause cause) {
         return new InputProblem("JSON-001", "", source, "", cause);
     }
 

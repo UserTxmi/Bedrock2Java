@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.zip.CRC32;
 import java.util.zip.DataFormatException;
 import java.util.zip.Inflater;
+import org.bedrock2java.e01.bedrock.InputCause;
 import org.bedrock2java.e01.bedrock.InputProblem;
 
 /** Checks the frozen e01/v1 subset, without a plugin decoder, metadata lookup or filesystem cache. */
@@ -31,40 +32,40 @@ final class PngProfile {
 
     private void checkChunks(byte[] bytes) throws InputProblem {
         if (bytes.length > MAX_FILE) {
-            throw error("LIMIT-001", "PNG exceeds the 64 KiB file budget.");
+            throw error("LIMIT-001", InputCause.PNG_SIZE);
         }
-        require(bytes.length >= 8 && Arrays.equals(bytes, 0, 8, SIGNATURE, 0, 8), "Invalid PNG signature.");
+        require(bytes.length >= 8 && Arrays.equals(bytes, 0, 8, SIGNATURE, 0, 8), InputCause.PNG_SIGNATURE);
         var compressed = new ByteArrayOutputStream();
         boolean dataSeen = false;
         for (int pos = 8; pos < bytes.length;) {
-            require(bytes.length - pos >= 12, "Incomplete PNG chunk.");
+            require(bytes.length - pos >= 12, InputCause.PNG_CHUNK_INCOMPLETE);
             int size = u32(bytes, pos);
-            require(size >= 0 && size <= bytes.length - pos - 12, "PNG chunk length is outside the input.");
+            require(size >= 0 && size <= bytes.length - pos - 12, InputCause.PNG_CHUNK_LENGTH);
             int type = u32(bytes, pos + 4);
             checkName(bytes, pos + 4);
             int off = pos + 8;
             var crc = new CRC32();
             crc.update(bytes, pos + 4, size + 4);
-            require((int) crc.getValue() == u32(bytes, off + size), "PNG chunk CRC does not match.");
+            require((int) crc.getValue() == u32(bytes, off + size), InputCause.PNG_CRC);
             if (pos == 8) {
-                require(type == IHDR && size == 13, "Expected a single 13-byte IHDR first.");
+                require(type == IHDR && size == 13, InputCause.PNG_FIRST);
                 checkHeader(bytes, off);
             } else if (type == IDAT) {
                 dataSeen = true;
                 compressed.write(bytes, off, size);
             } else if (type == IEND) {
                 require(size == 0 && dataSeen && off + size + 4 == bytes.length,
-                        "Invalid IEND, missing IDAT or trailing PNG bytes.");
+                        InputCause.PNG_END);
                 checkPixels(compressed.toByteArray());
                 return;
             } else if (type == IHDR) {
-                throw error("TEXTURE-002", "Repeated IHDR.");
+                throw error("TEXTURE-002", InputCause.PNG_REPEATED_HEADER);
             } else {
-                throw error("UNSUPPORTED-001", "PNG chunk is not in the static e01/v1 profile.");
+                throw error("UNSUPPORTED-001", InputCause.PNG_CHUNK_UNSUPPORTED);
             }
             pos += size + 12;
         }
-        throw error("TEXTURE-002", "PNG is missing its terminating IEND.");
+        throw error("TEXTURE-002", InputCause.PNG_MISSING_END);
     }
 
     private void checkHeader(byte[] bytes, int off) throws InputProblem {
@@ -80,18 +81,18 @@ final class PngProfile {
         };
         int interlace = bytes[off + 12] & 0xff;
         require(width > 0 && height > 0 && validPair && bytes[off + 10] == 0
-                && bytes[off + 11] == 0 && interlace <= 1, "Invalid IHDR dimensions or encoding.");
+                && bytes[off + 11] == 0 && interlace <= 1, InputCause.PNG_HEADER);
         if (width != SIDE || height != SIDE || depth != 8 || color != 6 || interlace != 0) {
-            throw error("UNSUPPORTED-001", "Requires static 16 by 16 RGBA8 noninterlaced PNG.");
+            throw error("UNSUPPORTED-001", InputCause.PNG_PROFILE);
         }
     }
 
     private void checkName(byte[] b, int off) throws InputProblem {
         for (int i = 0; i < 4; i++) {
             int c = b[off + i] & 0xff;
-            require(c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z', "Invalid PNG chunk name.");
+            require(c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z', InputCause.PNG_CHUNK_NAME);
         }
-        require((b[off + 2] & 32) == 0, "Invalid PNG chunk reserved bit.");
+        require((b[off + 2] & 32) == 0, InputCause.PNG_RESERVED_BIT);
     }
 
     private void checkPixels(byte[] compressed) throws InputProblem {
@@ -103,26 +104,26 @@ final class PngProfile {
             inflater.setInput(compressed);
             while (!inflater.finished() && written < rows.length) {
                 int count = inflater.inflate(rows, written, rows.length - written);
-                require(count != 0 || inflater.finished(), "Incomplete or invalid PNG zlib stream.");
+                require(count != 0 || inflater.finished(), InputCause.PNG_ZLIB_INCOMPLETE);
                 written += count;
             }
             require(written == SIDE * ROW && inflater.finished() && inflater.getRemaining() == 0,
-                    "Unexpected decoded size or trailing compressed data.");
+                    InputCause.PNG_INFLATED_LENGTH);
         } catch (DataFormatException invalid) {
-            throw error("TEXTURE-002", "Invalid PNG zlib encoding.");
+            throw error("TEXTURE-002", InputCause.PNG_ZLIB);
         } finally {
             inflater.end();
         }
         for (int offset = 0; offset < SIDE * ROW; offset += ROW) {
-            require((rows[offset] & 0xff) <= 4, "Invalid scanline filter.");
+            require((rows[offset] & 0xff) <= 4, InputCause.PNG_FILTER);
         }
     }
 
-    private void require(boolean condition, String reason) throws InputProblem {
+    private void require(boolean condition, InputCause reason) throws InputProblem {
         if (!condition) throw error("TEXTURE-002", reason);
     }
 
-    private InputProblem error(String code, String reason) {
+    private InputProblem error(String code, InputCause reason) {
         return new InputProblem(code, item, path, "", reason);
     }
 
