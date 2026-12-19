@@ -1,6 +1,10 @@
 # E01-C · DOT 03 · editable Fabric generation and production JAR boundary
 
-**Correction round R1 (2026-12-19):** see [current R1 status, D108 matrix and reproduction](R1.md). The real Backend now prepares its bundled, verified raw-input catalog on first connected use, with no seed property. An executable offline Loom image is **not** complete. The prior manual seed instructions below are historical and are not supported on this revision.
+**Current R2 decision:** the Backend prepares a new verified local repository, wrapper and Loom originals without trusting an executable cache. Build/readiness remains closed without an independently qualified isolated control. No mod JAR or positive receipt was produced. See the [R2 evidence matrix and host runbook](R2.md).
+
+## Historical R1 record
+
+**Correction round R1 (2026-12-19):** see [R1 status at its checkpoint, D108 matrix and reproduction](R1.md). The real Backend now prepares its bundled, verified raw-input catalog on first connected use, with no seed property. An executable offline Loom image is **not** complete. The prior manual seed instructions below are historical and are not supported on this revision.
 
 ## Archived initial E01-C record (prior head `534704a2ac10a1cc4b67d6fb08a09406767621c3`)
 

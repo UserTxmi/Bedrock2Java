@@ -1,6 +1,10 @@
 # E01-C status · 2026-12-19 UTC
 
-**Correction round R1 (2026-12-19):** see [current R1 status, D108 matrix and reproduction](R1.md). The real Backend now prepares its bundled, verified raw-input catalog on first connected use, with no seed property. An executable offline Loom image is **not** complete. The prior manual seed instructions below are historical and are not supported on this revision.
+**Current R2 status:** BC-01/CA-01 and verified original-input preparation are tested. The offline control and product builds remain unexecuted on this host; E01-C is not accepted. See the [R2 evidence matrix and host runbook](R2.md).
+
+## Historical R1 record
+
+**Correction round R1 (2026-12-19):** see [R1 status at its checkpoint, D108 matrix and reproduction](R1.md). The real Backend now prepares its bundled, verified raw-input catalog on first connected use, with no seed property. An executable offline Loom image is **not** complete. The prior manual seed instructions below are historical and are not supported on this revision.
 
 | R1 deliverable | Status | Handoff |
 |---|---|---|

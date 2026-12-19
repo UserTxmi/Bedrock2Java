@@ -1,6 +1,10 @@
 # E01-C blockers and unverified capabilities
 
-**Correction round R1 (2026-12-19):** see [current R1 status, D108 matrix and reproduction](R1.md). The real Backend now prepares its bundled, verified raw-input catalog on first connected use, with no seed property. An executable offline Loom image is **not** complete. The prior manual seed instructions below are historical and are not supported on this revision.
+**Current R2 blocker:** the first outstanding requirement is a working authorized Linux isolation boundary for the fixed offline control. Raw inputs, fresh layout and explicit local graphs are verified; no known missing byte was observed in those audited graphs. Actual Loom configuration, generation of derivatives and the product release qualification remain unverified. See the [R2 evidence matrix and host runbook](R2.md).
+
+## Historical R1 record
+
+**Correction round R1 (2026-12-19):** see [R1 status at its checkpoint, D108 matrix and reproduction](R1.md). The real Backend now prepares its bundled, verified raw-input catalog on first connected use, with no seed property. An executable offline Loom image is **not** complete. The prior manual seed instructions below are historical and are not supported on this revision.
 
 **Active blockers:** C-CATALOG (complete selected transitive dependency closure and independently pinned per-file offline image missing) and C-HOST (no evidence that the earlier namespace restriction has changed). The real provider can now prepare the catalogued raw bytes, not assemble a production mod. See [requirements and concrete next inputs](R1.md#remaining-work-without-guessing-checksums) and [OS prerequisites](../../../../../build-adapter/CAPSULE.md). No identical namespace retry, external runner, permission change or newly executed Loom control.
 
