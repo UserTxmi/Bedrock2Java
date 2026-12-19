@@ -6,23 +6,20 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import static org.bedrock2java.e02.app.InventoryReceipt.require;
+import static org.bedrock2java.e02.app.WitnessLine.*;
 import static org.bedrock2java.inspect.Inspection.*;
 
-/**
- * A witness is a local mention of the declaring manifest, selector, requested version and
- * standalone resolution. Literal order, surrounding prose and the spelling of the introduction
- * are irrelevant. A literal dependency index, when shown, restricts the eligible declaration.
- * The candidates may be displayed afterwards. Do not use a pack header, a reverse edge or an
- * issue code to supply fields missing from the declaration. Nothing here calculates a resolution.
- */
+/** Matches roles, not vocabulary or prose. Every bound field needs its own span of unchanged
+ * text. In particular identical selector, requirement and resolution values need as many
+ * independent occurrences as there are roles. The matched report owns the graph. */
 final class DependencyWitnesses {
-    private static final String POINTER = "/dependencies/";
-    private static final Resolution[] LABELS = Resolution.values();
-    private record Key(String selector, String version, Resolution label) {}
-    private record Source(String path, int offset, int count, Map<Key, BitSet> needs) {}
-    private record Address(int end, int index) {}
-    private enum Kind { LABEL, PATH, VALUE }
+    record Key(String selector, String version, Resolution label) {
+        String field(int role) { return role == 0 ? selector : role == 1 ? version : label.name(); }
+    }
+    private record Source(String path, String name, int offset, int count, Map<Key, BitSet> needs) {}
+    private static final int[][] ORDERS = {{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
     private final List<Source> sources = new ArrayList<>();
+    private final List<Issue> issues;
     @FunctionalInterface
     interface Checkpoint { void check() throws InterruptedException, Fault; }
     private final Checkpoint time;
@@ -36,6 +33,7 @@ final class DependencyWitnesses {
     DependencyWitnesses(Report report, Checkpoint time) throws InterruptedException, Fault {
         this.time = time;
         int offset = 0;
+        issues = report.issues();
         for (var pack : report.inventory().packs()) {
             time.check();
             Map<Key, BitSet> needs = new LinkedHashMap<>();
@@ -47,116 +45,114 @@ final class DependencyWitnesses {
                 needs.computeIfAbsent(k, unused -> new BitSet()).set(offset - 1);
             }
             int count = pack.dependencies().size();
-            if (count != 0) sources.add(new Source(pack.manifest(), offset - count, count, needs));
+            if (count != 0) sources.add(new Source(pack.manifest(), pack.name(), offset - count, count, needs));
         }
         witnesses = new DistinctWitnesses(offset);
     }
 
     void verify(String log) throws InterruptedException, Fault {
-        int line = 0;
-        while (!witnesses.complete() && line < log.length()) {
+        var diagnostics = DiagnosticSpans.reserve(issues, log, time);
+        for (int first = 0; !witnesses.complete() && first < log.length();) {
             time.check();
-            int end = log.indexOf('\n', line); // BundleReceipt already checked the LF terminator.
+            int end = log.indexOf('\n', first); // The enclosing receipt already checked the LF terminator.
             require(end >= 0);
-            for (int start = line; start < end && !witnesses.complete();) {
-                int next = nextWitness(log, start, end);
-                if (next < 0) break;
-                start = next; // Never reuse these characters, even for two identical declarations.
+            if (end - first >= shortest) {
+                var line = new WitnessLine(log, first, end, diagnostics, time);
+                for (int start = first; start < end && !witnesses.complete();) {
+                    var next = new Choices();
+                    for (var source : sources) {
+                        time.check();
+                        locate(line, start, source, next);
+                    }
+                    if (next.options.isEmpty()) break;
+                    witnesses.offer(next.options, time);
+                    start = next.end; // A second declaration cannot reuse these characters.
+                }
             }
-            line = end + 1;
+            first = end + 1;
         }
         require(witnesses.complete());
     }
 
-    /** Consume the earliest complete, non-overlapping mention; no array of untrusted lines. */
-    private int nextWitness(String log, int start, int end) throws InterruptedException, Fault {
-        time.check();
-        if (end - start < shortest) return -1;
-        int[] labels = new int[LABELS.length];
-        boolean any = false;
-        for (var label : LABELS) {
-            int pos = markerEnd(log, label.name(), start, end, Kind.LABEL);
-            labels[label.ordinal()] = pos;
-            any |= pos >= 0;
+    /** Try each occurrence that could still finish an earliest witness; neither first nor last
+     * appearance identifies provenance. An index belongs to its own source occurrence. */
+    private void locate(WitnessLine line, int start, Source src, Choices next) throws InterruptedException, Fault {
+        for (int at = start; at < next.end;) {
+            var path = line.find(src.path, at, Kind.PATH);
+            if (path == null || path.from() >= next.end) break;
+            at = path.from() + 1;
+            var location = line.location(path);
+            if (location.index() >= src.count || !line.available(location.span())) continue;
+            bind(line, start, src, location, next);
         }
-        if (!any) return -1;
-        int earliest = Integer.MAX_VALUE;
-        var options = new BitSet();
-        for (var pack : sources) {
-            time.check();
-            int sourceEnd = markerEnd(log, pack.path(), start, end, Kind.PATH);
-            if (sourceEnd < 0) continue;
-            for (var item : pack.needs().entrySet()) {
-                var k = item.getKey();
-                int resolution = labels[k.label().ordinal()];
-                if (resolution < 0 || resolution > earliest) continue;
-                int selector = markerEnd(log, k.selector(), start, end, Kind.VALUE);
-                if (selector < 0 || selector > earliest) continue;
-                int version = markerEnd(log, k.version(), start, end, Kind.VALUE);
-                if (version < 0) continue;
-                int core = Math.max(Math.max(selector, version), Math.max(resolution, sourceEnd));
-                Address source = address(log, start, end, core, sourceEnd);
-                if (source.index() >= pack.count()) continue;
-                int slot = pack.offset() + source.index();
-                if (source.index() >= 0 && !item.getValue().get(slot)) continue;
-                int finish = Math.max(core, source.end());
-                if (finish > earliest) continue;
-                if (finish < earliest) { options.clear(); earliest = finish; }
-                if (source.index() < 0) options.or(item.getValue()); else options.set(slot);
-            }
-        }
-        if (options.isEmpty()) return -1;
-        witnesses.offer(options, time);
-        return earliest;
     }
 
-    /** Handle both concatenated and separately printed pointers; their wording isn't parsed. */
-    private Address address(String log, int start, int end, int coreEnd, int pathEnd)
+    private void bind(WitnessLine line, int start, Source src, Location location, Choices next)
             throws InterruptedException, Fault {
-        int p = pathEnd;
-        // A space-separated pointer immediately after the source belongs to it too.
-        while (p < end && Character.isWhitespace(log.charAt(p))) {
-            if ((p & 1023) == 0) time.check();
-            p++;
-        }
-        if (!log.startsWith(POINTER, p)) {
-            p = log.indexOf(POINTER, start, coreEnd);
-            while (p >= 0 && p != start && pathPart(log.charAt(p - 1))) {
-                time.check();
-                p = log.indexOf(POINTER, p + POINTER.length(), coreEnd);
-            }
-            if (p < 0) return new Address(pathEnd, -1);
-        }
-        int first = p + POINTER.length();
-        int i = first;
-        while (i < end && log.charAt(i) >= '0' && log.charAt(i) <= '9' && i - first <= 2) i++;
-        boolean valid = i > first && i - first <= 2 && (i - first == 1 || log.charAt(first) != '0')
-                && (i == end || !wordPart(log.charAt(i)));
-        int index = valid ? Integer.parseInt(log, first, i, 10) : Integer.MAX_VALUE;
-        return new Address(Math.max(i, pathEnd), index);
-    }
-
-    private int markerEnd(String s, String marker, int from, int end, Kind kind) throws InterruptedException, Fault {
-        for (int p = from; (p = s.indexOf(marker, p, end)) >= 0; p++) {
+        for (var item : src.needs.entrySet()) {
             time.check();
-            int q = p + marker.length();
-            if (p != from && joined(s, p - 1, from, end, kind, true)) continue;
-            boolean pointer = kind == Kind.PATH && s.startsWith(POINTER, q);
-            if (q != end && !pointer && joined(s, q, from, end, kind, false)) continue;
-            return q;
+            if (location.index() >= 0 && !item.getValue().get(src.offset + location.index())) continue;
+            new Binding(line, start, src, location, item.getKey(), item.getValue(), next).offer();
         }
-        return -1;
     }
 
-    private static boolean joined(String s, int pos, int start, int end, Kind kind, boolean left) {
-        char c = s.charAt(pos);
-        if (wordPart(c)) return true;
-        if (kind == Kind.LABEL) return false;
-        if (c == '/' || c == '!' && kind == Kind.PATH) return true;
-        int beyond = left ? pos - 1 : pos + 1;
-        return c == '.' && beyond >= start && beyond < end && wordPart(s.charAt(beyond));
+    private static final class Choices {
+        int end = Integer.MAX_VALUE;
+        final BitSet options = new BitSet();
+        void grant(int finish, int slot, BitSet group) {
+            if (finish > end) return;
+            if (finish < end) { options.clear(); end = finish; }
+            if (slot < 0) options.or(group); else options.set(slot);
+        }
     }
 
-    private static boolean wordPart(char c) { return Character.isLetterOrDigit(c) || c == '-' || c == '_'; }
-    private static boolean pathPart(char c) { return wordPart(c) || c == '.' || c == '/' || c == '!'; }
+    private record Binding(WitnessLine line, int start, Source src, Location origin, Key key, BitSet group,
+                           Choices next) {
+        void offer() throws Fault, InterruptedException {
+            Span[] fields = new Span[3];
+            for (int role = 0; role < fields.length; role++) {
+                fields[role] = find(role, start);
+                if (fields[role] == null) return;
+            }
+            if (!fields[0].overlaps(fields[1]) && !fields[0].overlaps(fields[2]) && !fields[1].overlaps(fields[2])) {
+                complete(fields);
+                return;
+            }
+            // Overlapping literal occurrences: for each of the six possible role orders,
+            // earliest-end scheduling gives the earliest three disjoint spans in that order.
+            for (int[] order : ORDERS) {
+                int pos = start;
+                for (int role : order) {
+                    fields[role] = find(role, pos);
+                    if (fields[role] == null) break;
+                    pos = fields[role].to();
+                    if (role == order[2]) complete(fields);
+                }
+            }
+        }
+
+        private Span find(int role, int pos) throws Fault, InterruptedException {
+            String value = key.field(role);
+            while (pos < next.end) {
+                var s = line.find(value, pos, role == 2 ? Kind.LABEL : Kind.VALUE);
+                if (s == null || s.to() > next.end) return null;
+                if (!s.overlaps(origin.span())) return s;
+                pos = s.from() + 1;
+            }
+            return null;
+        }
+
+        private void complete(Span[] fields) throws Fault, InterruptedException {
+            int finish = origin.span().to();
+            for (var s : fields) finish = Math.max(finish, s.to());
+            int index = origin.index();
+            if (index >= 0) {
+                next.grant(finish, src.offset + index, group);
+            } else {
+                var slots = new SourceSlots(src.offset, src.count, group);
+                var eligible = line.detached(start, finish, slots, src.name, fields);
+                if (!eligible.isEmpty()) next.grant(finish, -1, eligible);
+            }
+        }
+    }
 }

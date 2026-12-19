@@ -1,3 +1,33 @@
+# E02-A · reproduce A4 R2
+
+Use the private non-root Linux x64 setup below. Provision the exact pinned tools, then disconnect external routes. Keep the wrapper and Gradle cache outside the published changes; use a new exported source and a new external installation each time.
+
+```sh
+python3 gradle/bootstrap.py
+java gradle/HostProbe.java
+./gradlew --no-daemon --version
+python3 gradle/bootstrap.py --offline
+./gradlew --offline --no-daemon -Psection=A :app:inspectBase
+./gradlew --offline --no-daemon -Psection=A -Pdelivery=true --rerun-tasks check
+./gradlew --offline --no-daemon -Psection=A :app:installPrivate :app:packageInspectTestProviders \
+    :app:packageTestProviders "-PinstallDir=$NEW_PARENT/tool"
+```
+
+The two primary gates are independent. Reproduce just the role cases on the corrected candidate with JUnit (do not run the incomplete suite on old code):
+
+```sh
+./gradlew --offline --no-daemon -Psection=A -Pdelivery=true :app:test --rerun-tasks \
+    --tests '*R2RoleBindingTest' --tests '*DetachedAddressTest' --tests '*DeclarationBudgetTest'
+```
+
+The fixture rebuilds the single changed string in frozen synthetic BLUE_BYTES, length, SHA-256, Inventory/Report and JSON. Human projections are built separately, not mined from Command output. Each incomplete case changes only the log and escaped HTML, retaining the same Report and JSON objects/content. The tests invoke the real Command, check both port counters, every result byte, the full input/prior output inventory and absence of staging. Intact-only baseline: overlay only the two R2Role test sources on a clean R1 copy and run the three intact methods; do not overlay production classes.
+
+For the separate process checks use the detached launcher capsule and four frozen Python commands below, with the fresh install read-only, two fixture JARs mounted separately, and no checkout/home or external route. The supplemental F9/SM/FE launcher observation used a temporary SPI built from the same test vectors and checked every output against the independently prepared triplet; hashes and callback observations are in [the report](REPORT.md). That private SPI is not a shipped Reader or Reporter.
+
+---
+
+## Historical R1 and initial section records
+
 # E02-A · R1 verification
 
 Use the non-root private mounts and no-external-network development capsule described below, with an independent external installation destination. Run the infrastructure gate separately from the delivery gate:
@@ -23,7 +53,7 @@ python3 -B /controls/installed_findings.py /tool /controls/section-a-test-provid
 python3 -B /controls/installed_capture_guidance.py /tool /controls/section-a-test-providers.jar /examples
 ```
 
-A complete product or game campaign is neither required nor authorized. See [before/after](CHECKS.tsv), [report](REPORT.md), and [manifest](INSTALLED.SHA256).
+A complete product or game campaign is neither required nor authorized. See [R1 before/after](https://github.com/UserTxmi/Bedrock2Java/blob/6704dbd3c3ec10f5c07cbde4d18caf9590059513/docs/stages/02/sections/A/CHECKS.tsv), [report](REPORT.md), and [manifest](INSTALLED.SHA256).
 
 ---
 

@@ -1,55 +1,47 @@
-id	before_bc4fe5b	after_R1	baseline_basis	criterion and evidence
-I0	PASS	PASS	remote read	Same origin, frozen stage/02, existing section history and open draft #21; no matching push/PR workflow.
-V-BLUE	FAIL	PASS	prior code inspection	No global borrowing for FULL blue index 0 MATCH; omission with consistent HTML/log gives 1/CONTRACT-001.
-V-RED	FAIL	PASS	prior code inspection	No global borrowing for FULL red index 0 MATCH; omission with consistent HTML/log gives 1/CONTRACT-001.
-V-SOLO	FAIL	PASS	prior code inspection	No global borrowing for SOLO MISSING with its independent DEP-MISSING issue retained; omission with consistent HTML/log gives 1/CONTRACT-001.
-V-TWO	PASS	PASS	prior positive replay	Identical declarations accepted when independently visible; exact output triplet.
-V-ONE	FAIL	PASS	prior code inspection	One mention cannot satisfy two identical declared needs; no output.
-V-INDEX	FAIL	PASS	prior code inspection	Two references to the same explicit index do not cover two slots; no output.
-V-NO-POINTER	PASS	PASS	prior positive replay	Pointer-free relation wording accepted without translating or parsing prose.
-V-CANDIDATES	PASS	PASS	prior positive replay	Declaring source, optional/detached index, selector, requested version and resolution on a line; candidates may be printed separately.
-V-CLAUSES	UNTESTED	PASS	not measured on frozen predecessor	Distinct mentions on a single line with a later detached pointer. Early R1 3/4 legal layouts, refined candidate 4/4.
-V-BUDGET	UNTESTED	PASS	different sizes tested before; not this stress	2048 slots (32 x 64), repeated selector/version/resolution, 147136 chars, 82975 polls, 22 ms on writer final test JVM; not total CLI latency.
-V-CANCEL	UNTESTED	PASS	not measured for this old matcher	Explicit interruption while validating repeats stops at checkpoint 1024; non-author interrupted the actual command in its matcher, exit 130, no residue.
-B-MATCH	FAIL	PASS	prior code inspection	Typed MATCH requires exactly one; zero and two rejected. No UUID, version or connectivity resolution by A.
-B-VERSION	FAIL	PASS	prior code inspection	Typed VERSION requires exactly one; zero and two rejected, one accepted with its issue. No UUID, version or connectivity resolution by A.
-B-AMBIGUOUS	FAIL	PASS	prior code inspection	Typed AMBIGUOUS requires two or more; zero and one rejected; positive duplicate-pack case accepted. No UUID, version or connectivity resolution by A.
-B-MISSING	FAIL	PASS	prior code inspection	Typed MISSING requires no candidates; candidate rejected, SOLO accepted. No UUID, version or connectivity resolution by A.
-B-EXTERNAL	FAIL	PASS	prior code inspection	Typed EXTERNAL requires no candidates; candidate rejected, positive name-based declaration accepted. No UUID, version or connectivity resolution by A.
-B-SELECTOR	FAIL	PASS	prior code inspection	Only name-based needs may be EXTERNAL and every name-based need must be EXTERNAL; both wrong directions rejected.
-B-ISSUE-ABSENT	FAIL	PASS	prior code inspection	Reject absent per-edge issue; real Command, zero partial publication and previous output preserved.
-B-ISSUE-DUPLICATE	FAIL	PASS	prior code inspection	Reject second issue for one dependency; real Command, zero partial publication and previous output preserved.
-B-ISSUE-CODE	FAIL	PASS	prior code inspection	Reject wrong DEP code; real Command, zero partial publication and previous output preserved.
-B-ISSUE-SOURCE	FAIL	PASS	prior code inspection	Reject wrong declaring manifest; real Command, zero partial publication and previous output preserved.
-B-ISSUE-INDEX	FAIL	PASS	prior code inspection	Reject wrong dependency index; real Command, zero partial publication and previous output preserved.
-B-ISSUE-ORDER	FAIL	PASS	prior code inspection	Reject out-of-order dependency issues; real Command, zero partial publication and previous output preserved.
-B-ISSUE-MATCH-EXTRA	FAIL	PASS	prior code inspection	Reject extra DEP issue for MATCH; real Command, zero partial publication and previous output preserved.
-B-ISSUE-EXTERNAL-EXTRA	FAIL	PASS	prior code inspection	Reject extra DEP issue for EXTERNAL; real Command, zero partial publication and previous output preserved.
-B-ISSUE-PACK-FIRST	FAIL	PASS	prior code inspection	Reject package issue before a required dependency issue; real Command, zero partial publication and previous output preserved.
-B-PACK-DUPLICATE	UNTESTED	PASS	not separately replayed before	Typed AMBIGUOUS with two known candidates and valid ordered PACK-DUPLICATE diagnostics accepted without graph recalculation.
-B-PACK-SEPARATE	UNTESTED	PASS	not separately replayed before	Valid final PACK-SEPARATE and nonblank text containing NBSP accepted.
-B-NBSP	FAIL	PASS	prior predicate inspection	A remedy or detail consisting solely of U+00A0 is blank; unchanged safe Unicode text is not normalized.
-AB-DIR-64	PASS	PASS	prior Command replay	directory: legal 64-character component (57 letters + .mcpack for inner); both callbacks once and FULL exit 0.
-AB-DIR-65	FAIL	PASS	prior Command replay	directory: sole excess at 65 (58 + .mcpack for inner); before 2/PATH-001, after 2/LIMIT-001; 0/0 callbacks, no publication or staging residue.
-AB-ZIP-64	PASS	PASS	prior Command replay	ZIP: legal 64-character component (57 letters + .mcpack for inner); both callbacks once and FULL exit 0.
-AB-ZIP-65	FAIL	PASS	prior Command replay	ZIP: sole excess at 65 (58 + .mcpack for inner); before 2/PATH-001, after 2/LIMIT-001; 0/0 callbacks, no publication or staging residue.
-AB-INNER-64	PASS	PASS	prior Command replay	MCADDON inner .mcpack: legal 64-character component (57 letters + .mcpack for inner); both callbacks once and FULL exit 0.
-AB-INNER-65	FAIL	PASS	prior Command replay	MCADDON inner .mcpack: sole excess at 65 (58 + .mcpack for inner); before 2/PATH-001, after 2/LIMIT-001; 0/0 callbacks, no publication or staging residue.
-AB-LEN	UNTESTED	PASS	specific pair not run before	Nested virtual path length 240 accepted, 241 rejected LIMIT-001, including generated ! and slashes.
-AB-DEPTH	UNTESTED	PASS	specific pair not run before	Virtual depth 12 accepted and 13 rejected LIMIT-001; same byte source and prior destination after failure.
-AB-UNSAFE	PASS	PASS	original delivery evidence	Unchanged frozen invalid member is PATH-001 before callbacks; cumulative byte/member and identity gates remain active.
-INFRA	PASS	PASS	prior original base gate	Offline :app:inspectBase on unmodified predecessor: 7 PASS, 1 conditional skip; does not credit live provider.
-DELIVERY	PASS	PASS	prior section gate	Prior 119 PASS/2 conditional, now 169 PASS/2 conditional; explicit delivery rerun with no failures or errors.
-INSTALL	PASS	PASS	prior installed baseline	12-file A-only private installation; two independent current builds identical, test SPIs separate.
-FULL	PASS	PASS	prior installed baseline	FULL exits 0/COMPLETE and publishes exactly the unchanged golden HTML, JSON and log.
-SOLO	PASS	PASS	prior installed baseline	SOLO exits 2/ISSUES and publishes exactly the unchanged golden HTML, JSON and log.
-LATE	PASS	PASS	prior command tests	Late Reporter failure on the real Command prevents publication; independent installed copy with a test Reporter also refused.
-INTERRUPT	PASS	PASS	prior command tests	Interrupted callback joined and no publication; independent installed CLI SIGINT returned 130.
-RACE	PASS	PASS	prior real worker barrier	Two independent installed processes: exactly one complete result, one OUTPUT-001; occupied target remains intact.
-E01	PASS	PASS	prior section gate	E01 section tests, detached installed conversion controls with separate synthetic providers; no real mod/build/game.
-R4	PASS	PASS	prior non-author review	R3/R4 independent build, legitimate alternate layouts, repeated-values cancellation and installed doubles.
-PREV-INVALID	UNTESTED	UNTESTED	excluded baseline execution	Deliberately invalid reporter bundles were not run against the old validation boundary. All corresponding negative Command tests were forward-only.
-ENV-WINDOWS	BLOCKED	BLOCKED	existing qualification blocker	No native Windows qualification on this Linux host.
-ENV-BTRFS	BLOCKED	BLOCKED	existing qualification blocker	No Btrfs qualification; host policy remains fail closed.
-NEXT-INTEGRATION	UNTESTED	UNTESTED	outside scope	Actual sibling providers, stage integration, noncooperative providers and general adversarial certification.
-NEXT-PRODUCT	UNTESTED	UNTESTED	outside scope	Product campaign, real mod compilation, gameplay, servers or director acceptance.
+id	before_6704dbd	after_R2	baseline_basis	criterion and evidence
+I0	PASS	PASS	authenticated remote reads / known refs	Origin, rights, base/ancestor/parent, complete trees, branch, draft and CI checked before working; expected-parent update and independent remote readback required.
+F9-INTACT	FAIL	PASS	old and final Command plus installed launcher	Informational name resembling an address; old incorrect 1/CONTRACT-001, now 0/COMPLETE and exact triplet.
+SM-INTACT	PASS	PASS	old and final Command plus installed launcher	SOLO name MISSING retains a separate complete dependency and diagnostic: 2/ISSUES, exact triplet.
+FE-INTACT	PASS	PASS	old and final Command plus installed launcher	FULL name-based selector EXTERNAL has its own actual resolution: 0/COMPLETE, exact triplet.
+F9-OMIT	UNTESTED	PASS	old incomplete not executed; final Command and installed launcher	No declaration for index 0. Typed Report/JSON unchanged. 1/CONTRACT-001, 1/1 callbacks, unpublished and intact.
+SM-OMIT	UNTESTED	PASS	old incomplete not executed; final Command and installed launcher	Issue retained; no independent relationship. Typed Report/JSON unchanged. 1/CONTRACT-001, 1/1 callbacks, unpublished and intact.
+FE-OMIT	UNTESTED	PASS	old incomplete not executed; final Command and installed launcher	Selector retained; no independent resolution. Typed Report/JSON unchanged. 1/CONTRACT-001, 1/1 callbacks, unpublished and intact.
+R1-ADDRESS-SOURCE	FAIL	PASS	earlier source review / forward Command	R1 selected an incidental address. The passing controls include both physical orderings.
+R1-ISSUE-OWNERSHIP	FAIL	PASS	earlier source review / forward Command	The previous matcher did not reserve the typed diagnostic fields; independent relation evidence is now required in SM.
+R1-SCALAR-OWNERSHIP	FAIL	PASS	earlier source review / forward Command	The earlier projection did not ensure distinct scalar occurrences; FE now requires separate resolution evidence.
+NAME-INDEX	FAIL	PASS	both intact Commands	A valid name equal to a current address; tested on both intact Commands.
+NAME-AFTER	PASS	PASS	both intact Commands	A valid name printed after the real location; no first/last-location template.
+NAME-SELECTOR	PASS	PASS	both intact Commands	A valid name equals a labeled selector phrase, two physically distinct displays.
+NAME-VERSION	PASS	PASS	both intact Commands	A valid name equals a labeled version phrase, two physically distinct displays.
+NAME-HEADER-ONLY	PASS	PASS	both intact Commands	In two variants the optional name is displayed in its header only.
+NAME-TEXT	PASS	PASS	both intact Commands	SOLO opaque name with punctuation, different literal delimiter.
+REQ-LABEL	PASS	PASS	both intact Commands	Requested version spells EXTERNAL but does not replace the independent resolution.
+REQ-UNICODE	PASS	PASS	both intact Commands	Opaque decomposed Unicode requested value, alternative literal separator.
+NO-NORMALIZATION	UNTESTED	PASS	corrected boundary only	A different canonically equivalent version spelling is refused without changing Report/JSON.
+OTHER-OMISSIONS	UNTESTED	PASS	corrected boundary only	Six additional single omissions from the varied name/requirement/separator fixtures; exact rejected side effects.
+GOLDEN-FULL	PASS	PASS	frozen R1/current CLI	FULL: 0/COMPLETE, exactly published golden HTML, JSON and log.
+GOLDEN-SOLO	PASS	PASS	frozen R1/current CLI	SOLO: 2/ISSUES, exactly published golden HTML, JSON and log.
+NO-POINTER	PASS	PASS	R1/forward tests	Alternative legal wording without a literal pointer accepted.
+INDEX	PASS	PASS	R1/forward tests	An explicit index restricts the declaration slot; separately printed candidates allowed.
+DETACHED	FAIL	PASS	independent intact Commands: old 3/8; final 8/8	Five legal old detached-address forms falsely rejected; all eight now pass. An optional name alone is not a compulsory detached index; independent coordinate evidence can restrict equal needs.
+DUPLICATE	PASS	PASS	R1/forward tests	Two independently visible equal needs accepted; cannot use one witness twice.
+CARDINALITIES	PASS	PASS	R1/forward tests	BoundEdgeReceiptTest retains 29 typed edge/cardinality/issue/nonblank controls, no recomputation.
+DIAGNOSTIC-LAYOUT	UNTESTED	PASS	independent positive controls	A diagnostic may wrap, and a genuine complete dependency may coexist on its physical line.
+REPEATED-2048	PASS	PASS	both bounded projection tests	32 x 64 independent declarations with repeated values; positive complete coverage.
+EQUAL-2048	UNTESTED	PASS	final plus independent projection controls	Selector, requirement and resolution all spell EXTERNAL, with a distinct occurrence for each.
+MATCHER-CANCEL	PASS	PASS	both bounded cancellation tests	Cooperative interruption during repeated matching; deterministic checkpoint 1024 in both R2 variants.
+INFRA	PASS	PASS	both frozen gates	inspectBase: 7 passed, 1 conditional; infrastructure only.
+DELIVERY	PASS	PASS	prior 169/2; current rerun	Whole A delivery with forced task execution, no failed or errored tests.
+INSTALL	PASS	PASS	isolated rebuilds	12 production files outside checkout; independent manifest agreement and separate, test-only ports.
+INPUT-PRIOR	UNTESTED	PASS	current specific cases	Every tested R2 case preserved inventory of input, prior output and production installation.
+LATE	PASS	PASS	installed/Command controls	Late Reporter failure returned 1/IO-001, with no residue or publication.
+SIGINT	PASS	PASS	installed private JVM	OS SIGINT returned 130, prior output and source unchanged; no leftover.
+DEADLINE	PASS	PASS	cooperative timeout	Actual 30-second deadline refused without publishing.
+RACE	PASS	PASS	installed process barrier	Two synchronized JVMs: one complete output, one OUTPUT-001; no replacement.
+E01	PASS	PASS	same section regression using separate test ports	Installed conversion smoke, long deadline, SIGINT, race, finding projections and capture guidance. No actual mod build.
+R3-R4	PASS	PASS	independent current and previous section reviews	Separate source/contract review, positive alternatives, clean build and installed controls.
+PREVIOUS-INVALID	UNTESTED	UNTESTED	excluded baseline run	Old improperly incomplete receipts were not run; code inspection is not a runtime result.
+HOST-WINDOWS	BLOCKED	BLOCKED	no native Windows	Unqualified; no policy change.
+HOST-BTRFS	BLOCKED	BLOCKED	no qualified Btrfs	Unqualified; no policy change.
+SIBLINGS	UNTESTED	UNTESTED	outside scope	No production Reader or Reporter, integration, or arbitrary opaque semantic proof.
+PRODUCT	UNTESTED	UNTESTED	outside scope	No real product, mod compilation, game/server or acceptance.

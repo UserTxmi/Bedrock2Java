@@ -1,6 +1,18 @@
+# E02-A · A4 R2 limits and unexecuted checks
+
+No shared change is required for F9, SM or FE. Old deliberately incomplete projections were **not executed against R1**; the baseline gives only static evidence for those paths. The R1 false rejection on intact F9 was reproduced using both the real Command and the installed launcher.
+
+**Scope of the claim.** A validates unchanged literal fields and a distinct witness per declaration; it does not interpret arbitrary Spanish, infer the graph, or certify every possible provider presentation. If a pack name is exactly an optional detached index and is displayed only once, untagged prose alone may not distinguish the pack name from an independently printed index. The single optional name is not treated as mandatory index evidence; an independently printed or attached coordinate can constrain the slot. Two complete, identical needs can still have unindexed descriptions. Requiring a unique semantic interpretation of identical untagged bytes would need direction/contract clarification, not a private protocol in A.
+
+Native Windows and Btrfs qualification remain **BLOCKED** on this host; no bypass or fallback was enabled. Real sibling providers, live products, uncooperative/untrusted in-process providers, games and stage acceptance were not tested. Reported memory samples are not quotas or full-VM peaks. See [D108](CHECKS.tsv).
+
+---
+
+## Historical R1 and initial section records
+
 # E02-A · D150 R1 boundaries
 
-No common-contract change or unresolved R1 Linux implementation blocker. The two native qualification blockers persist (Windows and Btrfs); neither was relaxed. Deliberately inconsistent reports were exercised **only on corrected code**, not on the vulnerable predecessor. The [ledger](CHECKS.tsv) distinguishes prior static code findings, positive baseline runs and real before/after length controls. It does not assert a successful runtime bypass on the old revision.
+No common-contract change or unresolved R1 Linux implementation blocker. The two native qualification blockers persist (Windows and Btrfs); neither was relaxed. Deliberately inconsistent reports were exercised **only on corrected code**, not on the vulnerable predecessor. The [R1 ledger](https://github.com/UserTxmi/Bedrock2Java/blob/6704dbd3c3ec10f5c07cbde4d18caf9590059513/docs/stages/02/sections/A/CHECKS.tsv) distinguishes prior static code findings, positive baseline runs and real before/after length controls. It does not assert a successful runtime bypass on the old revision.
 
 The visibility check associates distinct literal evidence with declarations; it is not a semantic Spanish parser and does not certify arbitrary provider prose. A checks edge/issue shape without recalculating UUID matches, versions or graph connectivity. The 30 s deadline still relies on cooperative provider cancellation. Actual production Reader/Reporter integration, arbitrary non-cooperative providers, native Windows/Btrfs, a product rebuild, gameplay and stage acceptance are not established.
 
