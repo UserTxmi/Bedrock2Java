@@ -52,6 +52,7 @@ public final class InventoryProbe {
                 new Definition("geometry.second","/minecraft:geometry/1/description/identifier")))));
             System.out.println("PASS " + layout);
         }
+        IsolatedExchange.run(reader);
         // The test process measures its own Linux peak; JVM heap limit is not an RSS limit.
         System.out.println(Files.readAllLines(Path.of("/proc/self/status")).stream()
                 .filter(line -> line.startsWith("VmHWM:")).findFirst().orElseThrow());

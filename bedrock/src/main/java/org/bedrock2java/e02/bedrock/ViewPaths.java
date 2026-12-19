@@ -68,13 +68,15 @@ final class ViewPaths {
     }
 
     private static String portable(String original) throws Fault {
-        if (original.isEmpty() || original.length() > 64 || !PORTABLE.matcher(original).matches()
+        if (original.isEmpty() || !PORTABLE.matcher(original).matches()
                 || original.startsWith(" ") || original.endsWith(" ") || original.endsWith("."))
             throw new Fault("PATH-001");
         String lower = original.toLowerCase(Locale.ROOT);
         int dot = lower.indexOf('.');
         String stem = (dot < 0 ? lower : lower.substring(0, dot)).stripTrailing();
         if (DOS.matcher(stem).matches()) throw new Fault("PATH-001");
+        // The caller already removed the transport marker. Portable spelling is ASCII.
+        if (original.length() > 64) throw new Fault("LIMIT-001");
         return lower;
     }
 

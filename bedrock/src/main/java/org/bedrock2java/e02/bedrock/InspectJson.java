@@ -83,14 +83,19 @@ public final class InspectJson {
         return value instanceof IntegerValue number ? number.number : null;
     }
 
-    /** Projected strings are preserved literally, subject only to the common field bounds. */
-    public static boolean validText(String text) {
+    /** Admit a literal projected string. Invalid content is distinct from a pure scalar-budget overrun. */
+    public static String projectedText(String text) throws Fault {
+        if (!validText(text)) throw new Fault("PACK-001");
+        if (text.codePointCount(0, text.length()) > 160) throw new Fault("LIMIT-001");
+        return text;
+    }
+
+    static boolean validText(String text) {
         if (text == null) return false;
         boolean nonblank = false;
-        int count = 0;
         for (int i = 0; i < text.length();) {
             int cp = text.codePointAt(i);
-            if (++count > 160 || isSurrogate(cp) || Character.isISOControl(cp)
+            if (isSurrogate(cp) || Character.isISOControl(cp)
                     || cp == 0x2028 || cp == 0x2029 || isBidiControl(cp)) return false;
             if (!Character.isWhitespace(cp) && !Character.isSpaceChar(cp)) nonblank = true;
             i += Character.charCount(cp);

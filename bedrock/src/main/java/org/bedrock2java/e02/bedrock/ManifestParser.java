@@ -25,7 +25,7 @@ public final class ManifestParser {
 
         Value header = root.field("header");
         if (header == null) throw malformed();
-        String name = text(header.field("name"));
+        String name = InspectJson.projectedText(literal(header.field("name")));
         String uuid = uuid(header.field("uuid"));
         Version version = version(header.field("version"));
         List<Component> modules = modules(root.field("modules"), uuid, budget);
@@ -45,7 +45,7 @@ public final class ManifestParser {
         for (int i = 0; i < value.size(); i++) {
             budget.check();
             Value object = value.element(i);
-            String type = text(object.field("type"));
+            String type = literal(object.field("type"));
             boolean resource = "resources".equals(type);
             if (!resource && !"data".equals(type) && !"script".equals(type)) throw malformed();
             if (resourcePack != null && resource != resourcePack) throw malformed();
@@ -71,7 +71,8 @@ public final class ManifestParser {
             Value requirement = object.field("version");
             needs.add(uuidSelector != null
                     ? new Need(uuid(uuidSelector), version(requirement), "", "")
-                    : new Need("", null, text(moduleSelector), text(requirement)));
+                    : new Need("", null, InspectJson.projectedText(literal(moduleSelector)),
+                            InspectJson.projectedText(literal(requirement))));
         }
         return needs;
     }
@@ -88,15 +89,13 @@ public final class ManifestParser {
     }
 
     private static String uuid(Value value) throws Fault {
-        String literal = text(value);
-        if (literal.length() != 36 || !UUID.matcher(literal).matches() || NIL_UUID.equals(literal)) throw malformed();
+        String literal = literal(value);
+        if (literal == null || !UUID.matcher(literal).matches() || NIL_UUID.equals(literal)) throw malformed();
         return literal;
     }
 
-    private static String text(Value value) throws Fault {
-        String literal = value == null ? null : value.text();
-        if (!InspectJson.validText(literal)) throw malformed();
-        return literal;
+    private static String literal(Value value) {
+        return value == null ? null : value.text();
     }
 
     private static Fault malformed() { return new Fault("PACK-001"); }

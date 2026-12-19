@@ -129,7 +129,7 @@ class EntryIndexTest {
         String id = "x".repeat(160);
         var e = json("models/a.json", geometry(object(id)));
         assertEquals(id, e.definitions().getFirst().id());
-        assertEquals("PACK-001", assertThrows(Fault.class, () -> json("models/a.json",
+        assertEquals("LIMIT-001", assertThrows(Fault.class, () -> json("models/a.json",
                 geometry(object(id + "x")))).code());
     }
 
@@ -193,7 +193,7 @@ class EntryIndexTest {
         String field = "x Ω " + "🍃".repeat(156);
         var e = json("models/a.json", geometry(object(field)));
         assertEquals(field, e.definitions().getFirst().id());
-        assertEquals("PACK-001", assertThrows(Fault.class, () -> json("models/a.json",
+        assertEquals("LIMIT-001", assertThrows(Fault.class, () -> json("models/a.json",
                 geometry(object(field + "🍃")))).code());
         assertEquals(Family.OTHER, json("models/a.json", geometry(object("\u00a0"))).family());
     }

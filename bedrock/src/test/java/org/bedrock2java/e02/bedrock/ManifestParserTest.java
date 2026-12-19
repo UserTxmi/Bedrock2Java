@@ -112,7 +112,7 @@ final class ManifestParserTest {
         String asTyped = "🍋".repeat(160);
         assertEquals(asTyped, read(manifest("2", HEADER.replace("  Azul & Sur 🍋  ", asTyped),
                 "[" + DATA + "]", null)).name());
-        assertBad(manifest("2", HEADER.replace("  Azul & Sur 🍋  ", asTyped + "🍋"), "[" + DATA + "]", null));
+        assertFault("LIMIT-001", manifest("2", HEADER.replace("  Azul & Sur 🍋  ", asTyped + "🍋"), "[" + DATA + "]", null));
         for (String escaped : List.of("   ", "\\u00A0", "before\\nnext", "before\\u0085next",
                 "before\\u2028next", "before\\u2029next", "before\\u061Cnext", "before\\u202Enext",
                 "before\\u2066next", "before\\u2069next")) {

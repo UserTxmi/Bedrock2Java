@@ -79,15 +79,11 @@ final class EntryIndex {
         return id == null || id.codePoints().allMatch(cp -> Character.isWhitespace(cp) || Character.isSpaceChar(cp));
     }
 
-    private static void requireProjectable(String id) throws Fault {
-        if (!InspectJson.validText(id)) throw new Fault("PACK-001");
-    }
-
     private static List<Definition> single(Kind kind, Value node, Budget budget)
             throws Fault, InterruptedException {
         String id = id(node);
         if (missingId(id)) return List.of();
-        requireProjectable(id);
+        InspectJson.projectedText(id);
         budget.definitions(1);
         return List.of(new Definition(id, "/" + kind.node + "/description/identifier"));
     }
@@ -104,8 +100,7 @@ final class EntryIndex {
         var definitions = new ArrayList<Definition>(node.size());
         for (int i = 0; i < node.size(); i++) {
             budget.check();
-            String id = id(node.element(i));
-            requireProjectable(id);
+            String id = InspectJson.projectedText(id(node.element(i)));
             definitions.add(new Definition(id, "/minecraft:geometry/" + i + "/description/identifier"));
         }
         return definitions;

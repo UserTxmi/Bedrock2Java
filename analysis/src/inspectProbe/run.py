@@ -51,7 +51,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="inspect-probe-") as tmp:
         caller = Path(tmp) / "caller"
         caller.mkdir()
-        subprocess.run([java/"bin/javac","--release","25","-cp",jars[0],"-d",caller,HERE/"InventoryProbe.java"],check=True)
+        cases = ROOT / "analysis/src/test/java/org/bedrock2java/e02/analysis/ReaderBoundaryCases.java"
+        subprocess.run([java/"bin/javac","--release","25","-cp",jars[0],"-d",caller,
+                        HERE/"InventoryProbe.java",HERE/"IsolatedExchange.java",cases],check=True)
         check_c = "#include <sys/socket.h>\n#include <errno.h>\nint main(void){return !(socket(AF_INET,SOCK_STREAM,0)==-1 && errno==EPERM);}\n"
         socket_test = Path(tmp) / "socket-check"
         subprocess.run(["cc","-x","c","-","-o",socket_test],input=check_c.encode(),check=True)
