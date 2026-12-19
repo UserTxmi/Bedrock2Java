@@ -1,0 +1,460 @@
+{
+  "I1": {
+    "cold": {
+      "d108": "PASS",
+      "measurement": {
+        "cache_after": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 177970487,
+            "regular_files": 922
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "cache_before": {
+          "dependencies": {
+            "logical_bytes": 0,
+            "regular_files": 0
+          },
+          "whole_home": {
+            "logical_bytes": 0,
+            "regular_files": 0
+          },
+          "wrapper": {
+            "logical_bytes": 0,
+            "regular_files": 0
+          }
+        },
+        "elapsed_s": 59.067,
+        "exit": 0,
+        "label": "cold",
+        "largest_reaped_child_maxrss_kib": 776460,
+        "max_sampled_processes": 3,
+        "nominal_sample_interval_s": 0.2,
+        "readable_rss_samples": 293,
+        "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+        "sampled_tree_peak_rss_kib": 1069628,
+        "utc_start": "2026-12-19T00:09:10.901+00:00"
+      },
+      "verification": {
+        "artifacts": {
+          "descriptor-0.1.0.jar": {
+            "bytes": 1970,
+            "sha256": "445e6a0839c9d45995723b1e33fd604b4dc83e2b435c6585de7b14891f2923e1"
+          },
+          "smoke-app-0.1.0.jar": {
+            "bytes": 1269,
+            "sha256": "46e44dac82e72caf75b5e12c705afb74fe9a042545708a01b7605a22fbafb1de"
+          },
+          "smoke-app-0.1.0.zip": {
+            "bytes": 2215776,
+            "sha256": "63574f42ddfa51a7dab88695270a32f75f7ca1a6ff63f05a12125e87bbcc19e9"
+          }
+        },
+        "bundled_dependencies": [
+          "jackson-annotations-2.23.jar",
+          "jackson-core-2.23.1.jar",
+          "jackson-databind-2.23.1.jar"
+        ],
+        "class_major": 69,
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        }
+      }
+    },
+    "offline": {
+      "d108": "PASS",
+      "measurement": {
+        "cache_after": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 178033395,
+            "regular_files": 926
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "cache_before": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 178002998,
+            "regular_files": 924
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "elapsed_s": 12.372,
+        "exit": 0,
+        "label": "offline",
+        "largest_reaped_child_maxrss_kib": 520364,
+        "max_sampled_processes": 3,
+        "nominal_sample_interval_s": 0.2,
+        "readable_rss_samples": 61,
+        "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+        "sampled_tree_peak_rss_kib": 777404,
+        "utc_start": "2026-12-19T00:10:23.420+00:00"
+      },
+      "verification": {
+        "artifacts": {
+          "descriptor-0.1.0.jar": {
+            "bytes": 1970,
+            "sha256": "445e6a0839c9d45995723b1e33fd604b4dc83e2b435c6585de7b14891f2923e1"
+          },
+          "smoke-app-0.1.0.jar": {
+            "bytes": 1269,
+            "sha256": "46e44dac82e72caf75b5e12c705afb74fe9a042545708a01b7605a22fbafb1de"
+          },
+          "smoke-app-0.1.0.zip": {
+            "bytes": 2215776,
+            "sha256": "63574f42ddfa51a7dab88695270a32f75f7ca1a6ff63f05a12125e87bbcc19e9"
+          }
+        },
+        "bundled_dependencies": [
+          "jackson-annotations-2.23.jar",
+          "jackson-core-2.23.1.jar",
+          "jackson-databind-2.23.1.jar"
+        ],
+        "class_major": 69,
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        }
+      }
+    },
+    "warm": {
+      "d108": "PASS",
+      "measurement": {
+        "cache_after": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 178002998,
+            "regular_files": 924
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "cache_before": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 177970487,
+            "regular_files": 922
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "elapsed_s": 13.091,
+        "exit": 0,
+        "label": "warm",
+        "largest_reaped_child_maxrss_kib": 528656,
+        "max_sampled_processes": 3,
+        "nominal_sample_interval_s": 0.2,
+        "readable_rss_samples": 64,
+        "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+        "sampled_tree_peak_rss_kib": 785520,
+        "utc_start": "2026-12-19T00:10:10.140+00:00"
+      },
+      "verification": {
+        "artifacts": {
+          "descriptor-0.1.0.jar": {
+            "bytes": 1970,
+            "sha256": "445e6a0839c9d45995723b1e33fd604b4dc83e2b435c6585de7b14891f2923e1"
+          },
+          "smoke-app-0.1.0.jar": {
+            "bytes": 1269,
+            "sha256": "46e44dac82e72caf75b5e12c705afb74fe9a042545708a01b7605a22fbafb1de"
+          },
+          "smoke-app-0.1.0.zip": {
+            "bytes": 2215776,
+            "sha256": "63574f42ddfa51a7dab88695270a32f75f7ca1a6ff63f05a12125e87bbcc19e9"
+          }
+        },
+        "bundled_dependencies": [
+          "jackson-annotations-2.23.jar",
+          "jackson-core-2.23.1.jar",
+          "jackson-databind-2.23.1.jar"
+        ],
+        "class_major": 69,
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        }
+      }
+    }
+  },
+  "I2": {
+    "cold": {
+      "d108": "PASS",
+      "measurement": {
+        "cache_after": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 177970692,
+            "regular_files": 922
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "cache_before": {
+          "dependencies": {
+            "logical_bytes": 0,
+            "regular_files": 0
+          },
+          "whole_home": {
+            "logical_bytes": 0,
+            "regular_files": 0
+          },
+          "wrapper": {
+            "logical_bytes": 0,
+            "regular_files": 0
+          }
+        },
+        "elapsed_s": 56.21,
+        "exit": 0,
+        "label": "cold",
+        "largest_reaped_child_maxrss_kib": 831964,
+        "max_sampled_processes": 3,
+        "nominal_sample_interval_s": 0.2,
+        "readable_rss_samples": 279,
+        "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+        "sampled_tree_peak_rss_kib": 1114032,
+        "utc_start": "2026-12-19T00:12:26.637+00:00"
+      },
+      "verification": {
+        "artifacts": {
+          "descriptor-0.1.0.jar": {
+            "bytes": 1970,
+            "sha256": "445e6a0839c9d45995723b1e33fd604b4dc83e2b435c6585de7b14891f2923e1"
+          },
+          "smoke-app-0.1.0.jar": {
+            "bytes": 1269,
+            "sha256": "46e44dac82e72caf75b5e12c705afb74fe9a042545708a01b7605a22fbafb1de"
+          },
+          "smoke-app-0.1.0.zip": {
+            "bytes": 2215776,
+            "sha256": "63574f42ddfa51a7dab88695270a32f75f7ca1a6ff63f05a12125e87bbcc19e9"
+          }
+        },
+        "bundled_dependencies": [
+          "jackson-annotations-2.23.jar",
+          "jackson-core-2.23.1.jar",
+          "jackson-databind-2.23.1.jar"
+        ],
+        "class_major": 69,
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        }
+      }
+    },
+    "offline": {
+      "d108": "PASS",
+      "measurement": {
+        "cache_after": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 178033980,
+            "regular_files": 926
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "cache_before": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 178003379,
+            "regular_files": 924
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "elapsed_s": 13.482,
+        "exit": 0,
+        "label": "offline",
+        "largest_reaped_child_maxrss_kib": 496392,
+        "max_sampled_processes": 3,
+        "nominal_sample_interval_s": 0.2,
+        "readable_rss_samples": 66,
+        "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+        "sampled_tree_peak_rss_kib": 752620,
+        "utc_start": "2026-12-19T00:13:36.174+00:00"
+      },
+      "verification": {
+        "artifacts": {
+          "descriptor-0.1.0.jar": {
+            "bytes": 1970,
+            "sha256": "445e6a0839c9d45995723b1e33fd604b4dc83e2b435c6585de7b14891f2923e1"
+          },
+          "smoke-app-0.1.0.jar": {
+            "bytes": 1269,
+            "sha256": "46e44dac82e72caf75b5e12c705afb74fe9a042545708a01b7605a22fbafb1de"
+          },
+          "smoke-app-0.1.0.zip": {
+            "bytes": 2215776,
+            "sha256": "63574f42ddfa51a7dab88695270a32f75f7ca1a6ff63f05a12125e87bbcc19e9"
+          }
+        },
+        "bundled_dependencies": [
+          "jackson-annotations-2.23.jar",
+          "jackson-core-2.23.1.jar",
+          "jackson-databind-2.23.1.jar"
+        ],
+        "class_major": 69,
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        }
+      }
+    },
+    "warm": {
+      "d108": "PASS",
+      "measurement": {
+        "cache_after": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 178003379,
+            "regular_files": 924
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "cache_before": {
+          "dependencies": {
+            "logical_bytes": 4493943,
+            "regular_files": 71
+          },
+          "whole_home": {
+            "logical_bytes": 177970692,
+            "regular_files": 922
+          },
+          "wrapper": {
+            "logical_bytes": 170459209,
+            "regular_files": 719
+          }
+        },
+        "elapsed_s": 12.917,
+        "exit": 0,
+        "label": "warm",
+        "largest_reaped_child_maxrss_kib": 518376,
+        "max_sampled_processes": 3,
+        "nominal_sample_interval_s": 0.2,
+        "readable_rss_samples": 63,
+        "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+        "sampled_tree_peak_rss_kib": 776568,
+        "utc_start": "2026-12-19T00:13:23.019+00:00"
+      },
+      "verification": {
+        "artifacts": {
+          "descriptor-0.1.0.jar": {
+            "bytes": 1970,
+            "sha256": "445e6a0839c9d45995723b1e33fd604b4dc83e2b435c6585de7b14891f2923e1"
+          },
+          "smoke-app-0.1.0.jar": {
+            "bytes": 1269,
+            "sha256": "46e44dac82e72caf75b5e12c705afb74fe9a042545708a01b7605a22fbafb1de"
+          },
+          "smoke-app-0.1.0.zip": {
+            "bytes": 2215776,
+            "sha256": "63574f42ddfa51a7dab88695270a32f75f7ca1a6ff63f05a12125e87bbcc19e9"
+          }
+        },
+        "bundled_dependencies": [
+          "jackson-annotations-2.23.jar",
+          "jackson-core-2.23.1.jar",
+          "jackson-databind-2.23.1.jar"
+        ],
+        "class_major": 69,
+        "junit": {
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests": 3
+        }
+      }
+    }
+  },
+  "instantaneous_resources": {
+    "host_memory_bytes": 10451402752,
+    "memory_available_bytes_at_00_15_utc": 8088846336,
+    "scratch_free_bytes_at_00_15_utc": 3593269248,
+    "scratch_total_bytes": 5225701376,
+    "swap_total_bytes": 0,
+    "visible_processors": 9,
+    "warning": "Samples of this host, not limits, reservations, or guaranteed capacity; RSS is sampled process-tree residency, not a host peak.",
+    "workspace_free_bytes_at_00_15_utc": 19070480384,
+    "workspace_total_bytes": 20957446144
+  },
+  "java": {
+    "host_unix_domain_channel": {
+      "d108": "BLOCKED",
+      "exit": 1,
+      "message": "java.net.SocketException: Operation not permitted",
+      "operation": "SocketChannel.open(StandardProtocolFamily.UNIX); no bind, listen or connect"
+    },
+    "java_25_probe": "PASS: javac --release 25; packaged main executed",
+    "linux_archive_sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+    "release": "25.0.5.1+2",
+    "vendor": "Temurin",
+    "versions_checked": [
+      "java",
+      "javac",
+      "jar"
+    ]
+  }
+}

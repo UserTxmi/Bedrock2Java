@@ -1,0 +1,382 @@
+{
+  "A": "See A-builds.json -> I2; empty Gradle home at cold start.",
+  "B": {
+    "jar": {
+      "bytes": 2417011,
+      "sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb"
+    },
+    "r1": {
+      "d108": "PASS",
+      "exit": 0,
+      "json_report_sha256": "348fe2c9772d5aa7597c3b2c7fe90843d3dbad9212ea399f22d8c15a63ca6407",
+      "observed_criteria": [
+        {
+          "check": "ruby-16",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:38+00:00"
+        },
+        {
+          "check": "azure-8",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:38+00:00"
+        },
+        {
+          "check": "stack-5",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:39+00:00"
+        },
+        {
+          "check": "stack-1",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:40+00:00"
+        },
+        {
+          "check": "stack-64",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:40+00:00"
+        },
+        {
+          "check": "stack-0",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:41+00:00"
+        },
+        {
+          "check": "stack-65",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:42+00:00"
+        },
+        {
+          "check": "name-256",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:42+00:00"
+        },
+        {
+          "check": "name-256-supplementary",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:43+00:00"
+        },
+        {
+          "check": "name-257",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:43+00:00"
+        },
+        {
+          "check": "name-format-zwj",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:45+00:00"
+        },
+        {
+          "check": "name-blank",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:46+00:00"
+        },
+        {
+          "check": "name-iso-control",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:46+00:00"
+        },
+        {
+          "check": "name-lone-surrogate",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:47+00:00"
+        },
+        {
+          "check": "id-160",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:48+00:00"
+        },
+        {
+          "check": "id-161",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:49+00:00"
+        },
+        {
+          "check": "segment-101",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:49+00:00"
+        },
+        {
+          "check": "namespace-100",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:50+00:00"
+        },
+        {
+          "check": "namespace-101",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:51+00:00"
+        },
+        {
+          "check": "reserved-namespace-and-path",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:51+00:00"
+        },
+        {
+          "check": "reserved-namespace-only",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:52+00:00"
+        },
+        {
+          "check": "reserved-with-extension",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:53+00:00"
+        },
+        {
+          "check": "reserved-nested",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:53+00:00"
+        },
+        {
+          "check": "not-reserved",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:54+00:00"
+        },
+        {
+          "check": "trailing-dot",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:55+00:00"
+        },
+        {
+          "check": "empty-segment",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:55+00:00"
+        },
+        {
+          "check": "png-256x256",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:56+00:00"
+        },
+        {
+          "check": "png-257x256",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:56+00:00"
+        },
+        {
+          "check": "png-256x257",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:57+00:00"
+        },
+        {
+          "check": "png-read-1048576-invalid-signature",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:58+00:00"
+        },
+        {
+          "check": "png-read-1048577",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:58+00:00"
+        },
+        {
+          "check": "png-256-chunks",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:59+00:00"
+        },
+        {
+          "check": "png-257-chunks",
+          "status": "PASS",
+          "utc": "2026-12-19T00:13:59+00:00"
+        },
+        {
+          "check": "png-phys-valid",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:00+00:00"
+        },
+        {
+          "check": "png-phys-duplicate",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:01+00:00"
+        },
+        {
+          "check": "png-phys-bad-unit",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:01+00:00"
+        },
+        {
+          "check": "png-zero-gamma",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:02+00:00"
+        },
+        {
+          "check": "png-invalid-srgb-intent",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:02+00:00"
+        },
+        {
+          "check": "png-valid-indexed",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:03+00:00"
+        },
+        {
+          "check": "png-indexed-no-palette",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:03+00:00"
+        },
+        {
+          "check": "missing-clean-and-prior-valid",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:04+00:00"
+        },
+        {
+          "check": "adapter-serialized-8192-vs-8193",
+          "status": "PASS",
+          "utc": "2026-12-19T00:14:05+00:00"
+        }
+      ]
+    },
+    "suites": {
+      "offline": {
+        "artifact_passes": 12,
+        "blackbox_passes": 28,
+        "d108": "PASS",
+        "exit": 0,
+        "log_sha256": "1becf9aca6a057cad6b35acc157159b40e7d7d2542f32d89cf2a5869191a158e",
+        "observed_named_passes": {
+          "descriptor": [
+            "keyword and punctuation become valid unique Java identifiers",
+            "generated Java source reproducible across paths",
+            "generated descriptor compiles with a clean classpath",
+            "descriptor is public/final",
+            "namespace identifier round-trips",
+            "display name round-trips unchanged",
+            "validated integer round-trips",
+            "new IR produces different source",
+            "generated descriptor compiles with a clean classpath",
+            "descriptor is public/final",
+            "namespace identifier round-trips",
+            "display name round-trips unchanged",
+            "validated integer round-trips"
+          ],
+          "domain": [
+            "immutable decoded source snapshot",
+            "typed IR values pass through",
+            "key resolves to dynamic relative PNG",
+            "provenance points to selected dependency",
+            "provenance escapes JSON Pointer key",
+            "name and bytes have separate origins",
+            "planned bytes are independently owned",
+            "plan has interchange values",
+            "hash is independently known",
+            "independent property edit changes IR",
+            "explicit PNG suffix not doubled",
+            "missing texture maps to its actual relative source",
+            "missing RP dependency",
+            "same UUID not enough: require version",
+            "ambiguous duplicate RP reference",
+            "missing atlas key",
+            "unsafe atlas path: textures/../x",
+            "unsafe atlas path: /textures/p",
+            "unsafe atlas path: textures/./p",
+            "unsafe atlas path: textures//p",
+            "unsafe atlas path: textures\\p",
+            "stack outside range: 0",
+            "stack outside range: 65",
+            "valid stack boundary: 1",
+            "valid stack boundary: 64",
+            "invalid identifier",
+            "control character in display name"
+          ],
+          "parser": [
+            "Jackson nested duplicate rejected",
+            "Jackson trailing root rejected",
+            "Jackson comment rejected",
+            "Jackson non-JSON numeric token rejected",
+            "object-root policy",
+            "malformed UTF-8 rejected",
+            "depth limit",
+            "byte cap",
+            "node types do not coerce",
+            "sanitized line/column",
+            "Gson STRICT tree kept last duplicate (comparison, not selected)"
+          ]
+        }
+      },
+      "online": {
+        "artifact_passes": 12,
+        "blackbox_passes": 28,
+        "d108": "PASS",
+        "exit": 0,
+        "log_sha256": "3676eb82684233193ec672e70dcad0b0a0c4d6d7530d2984ca52964da689891c",
+        "observed_named_passes": {
+          "descriptor": [
+            "keyword and punctuation become valid unique Java identifiers",
+            "generated Java source reproducible across paths",
+            "generated descriptor compiles with a clean classpath",
+            "descriptor is public/final",
+            "namespace identifier round-trips",
+            "display name round-trips unchanged",
+            "validated integer round-trips",
+            "new IR produces different source",
+            "generated descriptor compiles with a clean classpath",
+            "descriptor is public/final",
+            "namespace identifier round-trips",
+            "display name round-trips unchanged",
+            "validated integer round-trips"
+          ],
+          "domain": [
+            "immutable decoded source snapshot",
+            "typed IR values pass through",
+            "key resolves to dynamic relative PNG",
+            "provenance points to selected dependency",
+            "provenance escapes JSON Pointer key",
+            "name and bytes have separate origins",
+            "planned bytes are independently owned",
+            "plan has interchange values",
+            "hash is independently known",
+            "independent property edit changes IR",
+            "explicit PNG suffix not doubled",
+            "missing texture maps to its actual relative source",
+            "missing RP dependency",
+            "same UUID not enough: require version",
+            "ambiguous duplicate RP reference",
+            "missing atlas key",
+            "unsafe atlas path: textures/../x",
+            "unsafe atlas path: /textures/p",
+            "unsafe atlas path: textures/./p",
+            "unsafe atlas path: textures//p",
+            "unsafe atlas path: textures\\p",
+            "stack outside range: 0",
+            "stack outside range: 65",
+            "valid stack boundary: 1",
+            "valid stack boundary: 64",
+            "invalid identifier",
+            "control character in display name"
+          ],
+          "parser": [
+            "Jackson nested duplicate rejected",
+            "Jackson trailing root rejected",
+            "Jackson comment rejected",
+            "Jackson non-JSON numeric token rejected",
+            "object-root policy",
+            "malformed UTF-8 rejected",
+            "depth limit",
+            "byte cap",
+            "node types do not coerce",
+            "sanitized line/column",
+            "Gson STRICT tree kept last duplicate (comparison, not selected)"
+          ]
+        }
+      }
+    }
+  },
+  "C": {
+    "jar": {
+      "bytes": 746782,
+      "sha256": "a3a91872138e463ea3446aa488af08369ff60676a98b9b1a801e11e2926335a8"
+    },
+    "suites": {
+      "original59.log": {
+        "d108": "PASS",
+        "effective_checks": 59,
+        "exit": 0,
+        "stdout_sha256": "3e7bdb356c71b9fc1b710e2785364b781bda34174ab0e04e27d8193fa286f42a"
+      },
+      "r1.log": {
+        "d108": "PASS",
+        "effective_checks": 40,
+        "exit": 0,
+        "stdout_sha256": "e74ca8b49f56e25b12d3b23ec32676904a3827c5144a851cf2157618e46d0c24"
+      }
+    }
+  },
+  "artifact_publication": "No JAR, archive or game file published.",
+  "source_tree": "aae5e5196819d1ad07f48adfdd61e82e2b96fb73"
+}

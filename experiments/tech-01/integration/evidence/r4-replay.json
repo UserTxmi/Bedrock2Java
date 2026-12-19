@@ -1,0 +1,190 @@
+{
+  "assembly": {
+    "file_count": 120,
+    "full_tree": "1a220b3d2ca80bf37dee084a8a568dd168ff7a05",
+    "source": "fresh assembly pinned, compared via Git index; no merge",
+    "subtree": "aae5e5196819d1ad07f48adfdd61e82e2b96fb73"
+  },
+  "cases": {
+    "azure-1": {
+      "centered_diamond": true,
+      "full_generated_file_manifest_sha256": "eebac03af27f4edbc0d68443d29295d1ba9a962d72ee66a1289c8cfe50e8d6c5",
+      "icon_sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+      "id": "b2j_test:azure",
+      "item_json_sha256": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87",
+      "opaque_pixels": 112,
+      "rgb": [
+        12,
+        110,
+        218
+      ],
+      "source_resource_sha256": "8372eb5f11aae094af3801143e8728944a49f624520bc6c54a129c7bd1ad6bd8",
+      "stack": 8,
+      "stage_exits": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "verified_build_admission": true
+    },
+    "azure-2": {
+      "centered_diamond": true,
+      "full_generated_file_manifest_sha256": "eebac03af27f4edbc0d68443d29295d1ba9a962d72ee66a1289c8cfe50e8d6c5",
+      "icon_sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+      "id": "b2j_test:azure",
+      "item_json_sha256": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87",
+      "opaque_pixels": 112,
+      "rgb": [
+        12,
+        110,
+        218
+      ],
+      "source_resource_sha256": "8372eb5f11aae094af3801143e8728944a49f624520bc6c54a129c7bd1ad6bd8",
+      "stack": 8,
+      "stage_exits": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "verified_build_admission": true
+    },
+    "missing-empty": {
+      "failure_object": {
+        "code": "TEXTURE-001",
+        "id": "b2j_test:missing",
+        "schema": 1,
+        "source": "RP/textures/items/missing.png",
+        "status": "REJECTED"
+      },
+      "invocation_counts": {
+        "converter": 1,
+        "emitter": 0,
+        "gradle": 0
+      },
+      "output_after_sha256": "5666a890c1e1bb81d112ea33e5fc30a926d5163dae4cd704a906e8e3d95bc266",
+      "output_before_sha256": "5666a890c1e1bb81d112ea33e5fc30a926d5163dae4cd704a906e8e3d95bc266",
+      "prior_payload": false,
+      "prior_project": false,
+      "prior_real_mod_jars": 0,
+      "stage_exits": [
+        2
+      ],
+      "status": "PASS",
+      "stderr_code": "TEXTURE-001"
+    },
+    "missing-prior": {
+      "failure_object": {
+        "code": "TEXTURE-001",
+        "id": "b2j_test:missing",
+        "schema": 1,
+        "source": "RP/textures/items/missing.png",
+        "status": "REJECTED"
+      },
+      "invocation_counts": {
+        "converter": 1,
+        "emitter": 0,
+        "gradle": 0
+      },
+      "output_after_sha256": "e297a9911497ccc33d8c4cacb3669d2957633c130173deeb6a5ecce843f2b076",
+      "output_before_sha256": "e297a9911497ccc33d8c4cacb3669d2957633c130173deeb6a5ecce843f2b076",
+      "prior_payload": true,
+      "prior_project": true,
+      "prior_real_mod_jars": 0,
+      "stage_exits": [
+        2
+      ],
+      "status": "PASS",
+      "stderr_code": "TEXTURE-001"
+    },
+    "ruby-1": {
+      "centered_diamond": true,
+      "full_generated_file_manifest_sha256": "2488f88cdb0e35e17cd1b88525ef684302f0d2bdd492af461169e769a1797b6f",
+      "icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+      "id": "b2j_test:ruby",
+      "item_json_sha256": "74226c0b0f5d0a447e407141f337adf347a503f30804ec0c9ce01ddc78f964fd",
+      "opaque_pixels": 112,
+      "rgb": [
+        215,
+        22,
+        66
+      ],
+      "source_resource_sha256": "de668fce885ae2cf69e82d9eba0041ca46104f1d2cf797bb5de1e1ec28979014",
+      "stack": 16,
+      "stage_exits": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "verified_build_admission": true
+    },
+    "ruby-2": {
+      "centered_diamond": true,
+      "full_generated_file_manifest_sha256": "2488f88cdb0e35e17cd1b88525ef684302f0d2bdd492af461169e769a1797b6f",
+      "icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+      "id": "b2j_test:ruby",
+      "item_json_sha256": "74226c0b0f5d0a447e407141f337adf347a503f30804ec0c9ce01ddc78f964fd",
+      "opaque_pixels": 112,
+      "rgb": [
+        215,
+        22,
+        66
+      ],
+      "source_resource_sha256": "de668fce885ae2cf69e82d9eba0041ca46104f1d2cf797bb5de1e1ec28979014",
+      "stack": 16,
+      "stage_exits": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "verified_build_admission": true
+    },
+    "ruby-stack5": {
+      "centered_diamond": true,
+      "full_generated_file_manifest_sha256": "fb53bfb9810f7f1d092876832b4670c51927a690acb2b8f8cf08b02de100ac6d",
+      "icon_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+      "id": "b2j_test:ruby",
+      "item_json_sha256": "711150b62d2ac1029023569199b2b6b49528bb5ed73667dc5511e4e2ef72aeb4",
+      "opaque_pixels": 112,
+      "rgb": [
+        215,
+        22,
+        66
+      ],
+      "source_resource_sha256": "c19460692358372ec85f37282d7a458e3da5f861ddf9e7cf920f239f6730cc27",
+      "stack": 5,
+      "stage_exits": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "verified_build_admission": true
+    }
+  },
+  "comparison": "independent versus first crossing matches per case on payload hashes, resource/source manifest, C report, complete generated file manifest, and Missing diagnostics/stop",
+  "environment": "same authorized Linux cloud; new clones, private roots, separately provisioned component cache",
+  "finished_utc": "2026-12-19T00:15:43+00:00",
+  "limitations": [
+    "Guard execution here means validation of exact labeled admissions and allowlists, not a Gradle build or mod inspection.",
+    "No fabricated prior production JAR.",
+    "No gameplay/network acceptance."
+  ],
+  "phase": "I5 independent fresh-build and crossing replay",
+  "rebuilt": {
+    "converter": {
+      "bytes": 2417011,
+      "sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb"
+    },
+    "emitter": {
+      "bytes": 746782,
+      "sha256": "a3a91872138e463ea3446aa488af08369ff60676a98b9b1a801e11e2926335a8"
+    }
+  },
+  "reviewed_components": {
+    "B/isolate.py": "07fb52064e880b161212cd1cde6ca4ec39e92f2ba3872ddde76212d3cb6f6560",
+    "assemble.py": "cda9fd36c2a1e565b0e7335fb6c9698a5ae47d93f333dbc38341b82ca78d33cb",
+    "build_projects.py": "56e97ef10aee8a18c5859f5d4efb167bb0033f1b01391e509317fb49156dde0c",
+    "cases.py": "3c1f438a6c5fe74f90a20b0827af5369a9ba05b5538dbdee752154a7db2097c4"
+  },
+  "screened_paths": {},
+  "status": "PASS"
+}
