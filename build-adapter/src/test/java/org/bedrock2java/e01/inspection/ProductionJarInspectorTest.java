@@ -27,7 +27,8 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Independent archive controls. No C1 generator, C2 process, game code, game JAR or class loading. */
 final class ProductionJarInspectorTest {
     @TempDir Path scratch;
-    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final ObjectMapper JSON = new ObjectMapper()
+            .enable(com.fasterxml.jackson.databind.SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS);
 
     @ParameterizedTest
     @ValueSource(strings = {"ruby", "azure", "lima"})
@@ -104,7 +105,7 @@ final class ProductionJarInspectorTest {
                 .getMessage().startsWith("JAR-001"));
     }
 
-    private static Map<String, byte[]> entries(Plan p) throws IOException {
+    static Map<String, byte[]> entries(Plan p) throws IOException {
         String[] id = p.item().id().split(":");
         String base = "assets/" + id[0] + "/", tex = id[0] + ":item/" + id[1], main = main(p);
         var values = new LinkedHashMap<String, byte[]>();
@@ -137,11 +138,13 @@ final class ProductionJarInspectorTest {
         });
     }
 
-    private static byte[] zip(Map<String, byte[]> members) throws IOException {
+    static byte[] zip(Map<String, byte[]> members) throws IOException {
         var bytes = new ByteArrayOutputStream();
         try (var zip = new ZipOutputStream(bytes)) {
             for (var entry : members.entrySet()) {
-                zip.putNextEntry(new ZipEntry(entry.getKey()));
+                var member = new ZipEntry(entry.getKey());
+                member.setTimeLocal(java.time.LocalDateTime.of(2000, 1, 1, 0, 0));
+                zip.putNextEntry(member);
                 zip.write(entry.getValue());
                 zip.closeEntry();
             }
