@@ -1,1 +1,4 @@
 // Section-owned. Common wiring is fixed in the root build.
+
+// The section-owned planner consumes typed Bedrock values, never a sibling section.
+dependencies { implementation project(':bedrock') }
