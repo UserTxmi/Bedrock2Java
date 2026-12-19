@@ -4,6 +4,7 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
+from oracles import GUIDANCE, LOSS_LINE
 from cases import CASES, PRIOR, REPORTS, VERSIONS, digest, manifest, project_paths, projection, sha
 
 FIELDS = ("code","severity","item","source","property","fidelity","cause","impact","action","remedy")
@@ -13,41 +14,150 @@ def need(value, label):
     if not value:
         raise ValueError(label)
 
-def compare_projection(actual, expected):
-    seen = [tuple(f[k] for k in FIELDS[:6]) for f in actual]
-    need(sorted(seen) == sorted(expected), "finding projection mismatch")
+def unique_members(pairs):
+    obj = {}
+    for key, value in pairs:
+        need(key not in obj, "json: duplicate member")
+        obj[key] = value
+    return obj
 
-def compare_renderings(model, directory, console):
+def report_model(directory):
+    return json.loads((directory/"report.json").read_bytes(), object_pairs_hook=unique_members)
+
+def compare_projection(actual, expected, channel="json"):
+    """Compare each decoded surface against the predeclared test rows, never against another surface."""
+    need(isinstance(actual, list), channel + ": invalid finding array")
+    oracle = {r[0]: r for r in expected}
+    need(len(oracle) == len(expected) and all(len(r) == len(FIELDS) for r in expected), "invalid oracle")
+    seen = set()
+    for row in actual:
+        need(isinstance(row, dict) and set(row) == set(FIELDS), channel + ": finding schema")
+        code = row["code"]
+        need(isinstance(code, str) and code in oracle, channel + ": unexpected finding")
+        need(code not in seen, channel + ": duplicate finding " + code)
+        seen.add(code)
+        for key, value in zip(FIELDS, oracle[code], strict=True):
+            need(row[key] == value, f"{channel}: {code}.{key} mismatch")
+    need(seen == oracle.keys(), channel + ": missing finding")
+
+def human_row(lines, channel):
+    row = {}
+    for line in lines:
+        label, sep, value = line.partition(": ")
+        if not sep or label not in LABELS:
+            continue
+        key = FIELDS[LABELS.index(label)]
+        need(key not in row, f"{channel}: duplicate field {key}")
+        row[key] = "" if value == "No indicado." else value
+    if "code" in row and "severity" in row:
+        orientations = [s.partition(": ")[2] for s in lines if s.startswith("Orientación:")]
+        wanted = [GUIDANCE.get(row["code"])] if row["severity"] in {"ERROR","WARNING","FATAL"} else []
+        need(orientations == wanted, channel + ": finding guidance")
+    return row
+
+def loss_expected(expected):
+    return [r[0] for r in expected if r[0] == "LOSS-001" and r[5] == "PARTIAL"]
+
+def check_html(html, expected):
+    page = ET.fromstring(html.removeprefix("<!doctype html>\n"))
+    need(page.tag == "html" and page.attrib == {"lang":"es"}, "html: language")
+    # Closed passive tag set for this pinned A renderer; reject nested markup in data-bearing tags.
+    allowed = {"html","head","body","meta","title","h1","h2","h3","p","section"}
+    for node in page.iter():
+        need(node.tag in allowed, "html: unexpected element")
+        if node.tag not in {"html","meta"}:
+            need(not node.attrib, "html: unexpected attribute")
+        if node.tag in {"p","h1","h2","h3","title"}:
+            need(len(node) == 0, "html: markup in text")
+    need(page.findall(".//meta") == page.findall("head/meta"), "html: unexpected outside-head meta")
+    metas = [n.attrib for n in page.findall("head/meta")]
+    need(metas == [{"charset":"utf-8"}, {"http-equiv":"Content-Security-Policy",
+          "content":"default-src 'none'; base-uri 'none'; form-action 'none'"}], "html: missing offline CSP")
+    sections = page.findall(".//section")
+    rows, losses = [], []
+    for sec in sections:
+        lines = [p.text or "" for p in sec.findall("p")]
+        row = human_row(lines, "html")
+        need([n.text for n in sec.findall("h3")] == [row.get("code")], "html: finding heading")
+        for s in lines:
+            if s.startswith("Pérdida:"):
+                need(s == LOSS_LINE, "html: loss label differs")
+                losses.append(row.get("code"))
+        rows.append(row)
+    compare_projection(rows, expected, "html")
+    body_lines = [n.text or "" for n in page.findall("./body/p")]
+    need(not any(s.partition(": ")[0] in LABELS for s in body_lines), "html: finding field outside section")
+    all_loss = [s for s in page.itertext() if s.startswith("Pérdida:")]
+    need(len(all_loss) == len(losses) and losses == loss_expected(expected), "html: loss label vs fidelity")
+    return [n.text or "" for n in page.findall("./body/p")]
+
+def check_log(log, expected):
+    lines = log.splitlines()
+    starts = [i for i,l in enumerate(lines) if l.startswith("Código:")]
+    ends = starts[1:] + [len(lines)]
+    rows = [human_row(lines[i:j], "log") for i,j in zip(starts, ends)]
+    compare_projection(rows, expected, "log")
+    before = lines[:starts[0]] if starts else lines
+    need(not any(s.partition(": ")[0] in LABELS for s in before), "log: orphan finding field")
+    losses = []
+    for i, line in enumerate(lines):
+        if line.startswith("Pérdida:"):
+            need(line == LOSS_LINE and i+1 < len(lines) and lines[i+1] == "Código: LOSS-001",
+                 "log: malformed or misplaced loss label")
+            losses.append("LOSS-001")
+    need(losses == loss_expected(expected), "log: loss label vs fidelity")
+    return lines
+
+def compare_renderings(model, directory, console, expected, stop):
     html = (directory/"report.html").read_text(encoding="utf-8")
     log = (directory/"conversion.log").read_text(encoding="utf-8")
-    page = ET.fromstring(html.removeprefix("<!doctype html>\n"))
-    need(page.attrib.get("lang")=="es" and page.find(".//script") is None, "nonstatic or non-Spanish page")
-    need("default-src 'none'" in html, "missing offline CSP")
-    need(all(x not in html+log+console for x in ("/case/incoming","§CLima")), "privacy marker")
-    for key in ("status","mode","command"):
-        need(all(model[key] in s for s in (html,log)), "inconsistent summary")
-    sections = page.findall(".//section")
-    groups = ("\n"+log).split("\nCódigo: ")[1:]
-    need(len(sections)==len(model["findings"])==len(groups), "finding count differs")
-    for f, section, group in zip(model["findings"],sections,groups,strict=True):
-        need(set(f)==set(FIELDS) and section.findtext("h3")==f["code"],"finding schema differs")
-        paragraphs = [p.text for p in section.findall("p")]
-        lines = ("Código: "+group).splitlines()
-        for k,label in zip(FIELDS,LABELS,strict=True):
-            entry = f"{label}: {f[k] or 'No indicado.'}"
-            need(entry in paragraphs and entry in lines, "finding detail differs")
-        if f["code"] == "LOSS-001":
-            need("Pérdida: El brillo del objeto no se conserva." in paragraphs and
-                 "\nPérdida: El brillo del objeto no se conserva.\nCódigo: LOSS-001\n" in "\n"+log, "loss not visible")
+    # Independent errors identify precisely which surface(s) rejected a common or divergent mutation.
+    errs = []
+    try: compare_projection(model["findings"], expected)
+    except ValueError as e: errs.append(str(e))
+    try: html_summary = check_html(html, expected)
+    except (ValueError, ET.ParseError) as e: errs.append(str(e))
+    try: log_lines = check_log(log, expected)
+    except ValueError as e: errs.append(str(e))
+    need(not errs, "; ".join(errs))
+    bundle = "\n".join((json.dumps(model,ensure_ascii=False),html,log,console))
+    markers = ["/case/incoming", "/case/out", "§CLima"]
+    if stop == "PATH-001":
+        markers += ["plain.txt", "Inert test note"]
+    need(not any(marker in bundle for marker in markers), "private marker in report or console")
+    # verify() has checked status/mode/evidence against the case. Tie the projections
+    # to the exact labeled lines, not a substring that could occur in another field.
+    states = {"FAILED":"Fallo operativo. No se publicó el resultado.",
+              "REJECTED":"Entrada rechazada. No se llamó al generador.",
+              "SUCCESS":"Conversión completada.", "PARTIAL":"Conversión parcial con pérdidas."}
+    state = model["status"]
+    command = "bedrock2java convert --input DIR_ENTRADA --output DESTINO_NUEVO --mode "+model["mode"].lower()+" --offline"
+    need(model["command"] == command, "json: command mismatch")
+    summaries = {"Estado":state+" · "+states[state], "Modo":model["mode"],
+                 "Evidencia alcanzada":", ".join(model["evidence"]) or "Ninguna.",
+                 "JAR":model["jar"] or "No disponible.", "Comando con rutas de ejemplo":command}
+    if stop:
+        summaries["Diagnóstico"] = stop
+    for name,rows in (("html",html_summary),("log",log_lines)):
+        for key, value in summaries.items():
+            need([s for s in rows if s.startswith(key+":")] == [key+": "+value],
+                 f"{name}: {key} summary mismatch")
+    if stop:
+        advice = GUIDANCE[stop]
+        need(model.get("guidance") == advice, "json: guidance mismatch")
+        for name,rows in (("html",html_summary),("log",log_lines)):
+            need([s for s in rows if s.startswith("Próximo paso:")] == ["Próximo paso: "+advice],
+                 name + ": guidance mismatch")
+        check_console(console, stop)
     for k in ("versions","hashes"):
         for name, value in model[k].items():
             line = f"{name}: {value}"
             need(line in html and line in log, "receipt parity differs")
-    if "code" in model:
-        for text in (console, html, log):
-            need(model["code"] in text and model["guidance"] in text,"diagnostic guidance differs")
-        if model["code"]=="CACHE-001":
-            need("Con --offline" in model["guidance"] and "caché privada" in model["guidance"],"offline guidance")
+
+def check_console(console, stop):
+    expected = f"Bedrock2Java: {stop}. {GUIDANCE[stop]}"
+    diagnostics = [s for s in console.splitlines() if s.startswith("Bedrock2Java:")]
+    need(diagnostics == [expected], "console: diagnostic or guidance mismatch")
 
 def published(root, model, spec, jdk):
     dest = root/"out/result"
@@ -102,7 +212,8 @@ def verify(root, label, rc, console, qualified=False, jdk=None):
     reports = list(parent.glob(".b2j-failure-*"))
     need(not list(parent.glob(".b2j-run-*")),"abandoned run")
     if stop=="OUTPUT-001":
-        need("OUTPUT-001" in console and manifest(dest)=={"prior.txt":sha(PRIOR)} and not reports,"occupied preservation")
+        check_console(console, stop)
+        need(manifest(dest)=={"prior.txt":sha(PRIOR)} and not reports,"occupied preservation")
         return {"status":"OCCUPIED","reports":0}
     if rc:
         need(not dest.exists() and len(reports)==1,"failure published or report missing")
@@ -111,7 +222,7 @@ def verify(root, label, rc, console, qualified=False, jdk=None):
     else:
         need(dest.is_dir() and not reports,"success publication")
         directory=dest
-    model=json.loads((directory/"report.json").read_bytes())
+    model=report_model(directory)
     status = ("REJECTED" if rc==2 else "FAILED") if rc else ("PARTIAL" if spec.edit=="glint" else "SUCCESS")
     evidence = ["ANALYZED"] if rc==2 else [] if stop=="PATH-001" else ["ANALYZED","GENERATED"]
     if not rc:
@@ -119,8 +230,8 @@ def verify(root, label, rc, console, qualified=False, jdk=None):
     need((model["schema"],model["status"],model["mode"],model["evidence"],model["offline"])==
          (1,status,spec.mode.upper(),evidence,True),"status/mode/evidence mismatch")
     item, = (root/"incoming/BP/items").glob("*.json")
-    compare_projection(model["findings"],projection(spec,item.relative_to(root/"incoming").as_posix(),stop))
-    compare_renderings(model,directory,console)
+    want=projection(spec,item.relative_to(root/"incoming").as_posix(),stop)
+    compare_renderings(model,directory,console,want,stop)
     row={"status":status,"reports":3,"findings":len(model["findings"]),
          "report_manifest":digest({k:sha((directory/k).read_bytes()) for k in REPORTS})}
     if rc:

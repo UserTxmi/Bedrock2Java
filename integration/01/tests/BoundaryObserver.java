@@ -104,13 +104,17 @@ public final class BoundaryObserver {
         Analyzer analyzer = exactlyOne(Analyzer.class);
         Backend backend = exactlyOne(Backend.class);
         if (args.length == 1 && args[0].equals("invalid-plan")) System.exit(invalid(analyzer,backend));
-        AtomicInteger calls = new AtomicInteger();
-        int rc = app.run(List.of(args), analyzer, (plan, ws) -> {
+        AtomicInteger calls = new AtomicInteger(), analyses = new AtomicInteger();
+        int rc = app.run(List.of(args), (snapshot, mode) -> {
+            analyses.incrementAndGet();
+            return analyzer.analyze(snapshot, mode);
+        }, (plan, ws) -> {
             calls.incrementAndGet();
             Result result = backend.build(plan, ws);
             if (result instanceof Built || (result instanceof Failed f && f.generated())) generated(plan, ws);
             return result;
         });
+        System.out.println("D139-ANALYSES " + analyses.get());
         System.out.println("D137-CALLS " + calls.get());
         System.exit(rc);
     }

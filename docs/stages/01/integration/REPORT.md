@@ -1,3 +1,65 @@
+# D139 · what the Spanish-speaking user actually sees
+
+**A, B and C real, installed together.** A valid Lima reached analysis and generated all 14 expected project files. A new empty offline cache then produced exit 1, FAILED/CACHE-001 and no mod; the cause and remedy concern the private cache and pinned versions, not reconnecting. Missing, formatted names, strict glint and unexpected input now explain different failures in Spanish. This was not a Loom run, a positive conversion, or acceptance.
+
+[Per-criterion D108](D139-CHECKS.tsv) · [case-by-case evidence](D139-I2.tsv) · [old/new verifier](D139-NEGATIVES.tsv) · [five pins/trees](INTEGRATION.md) · [commands](../../../../integration/01/README.md). Earlier D137 records below are explicitly historical.
+
+## Visible behavior and conservative boundaries
+
+| Fresh input | Exit / evidence | What the operator sees |
+|---|---|---|
+| Lima 12, Ruby 16/5, Azure 8, Lima 3, Limón 🍋, ordinary input ID other:aux, citrus:verde stack 23 | 1/FAILED; ANALYZED, GENERATED; one actual Backend entry each on the separately observed replay | Each of four INFO/EXACT traces has “No hace falta corregir nada.” Operational CACHE-001 states “Falta la caché verificada o no es válida.” / “Comprobá la integridad de la caché privada y las versiones fijadas.” No reconnect instruction. |
+| Missing, both modes | 2/REJECTED, ERROR/INVALID, zero Backend | TEXTURE-001 at `RP/textures/items/missing.png`, `/minecraft:item/components/minecraft:icon/textures/default`. “Restaurá el PNG indicado por el atlas.” |
+| Formatted §CLima, both modes | 2/REJECTED, ITEM-001, zero Backend | Name pointer `/minecraft:item/components/minecraft:display_name/value`. Plain text, Unicode scalar and format-code guidance; the private literal is not echoed. Valid Limón 🍋 was preserved in localization. |
+| Glint=true strict | 2/REJECTED, one ERROR/UNSUPPORTED LOSS-001; no Backend | No generated plan or consumed-loss label. Impact: “El objeto no se puede convertir sin perder el brillo.” |
+| Glint=true permissive | Four exacts + LOSS-001 WARNING/PARTIAL; then operational CACHE-001, exit 1/FAILED | Impact “El objeto convertido no tendrá brillo.” and visible loss in HTML/log. This finding survives the subsequent cache failure; it does **not** mean a PARTIAL mod was published. Ninth case reaching generation. |
+| Inert plain.txt / occupied destination | 1/PATH-001 / 1/OUTPUT-001, 0 Analyzer and 0 Backend for both | PATH: same concrete advice about names, .json/.png, extra entries, links and disjoint directories on console, JSON, HTML and log; no private names, evidence or findings. OUTPUT: guidance without disclosure of a private report, prior bytes intact. |
+
+All inputs and earlier outputs were preserved. In the 15 cases with three report files, only a private failure-report directory was written; no final conversion directory or JAR. The already-occupied case did not get a new report trio. The actual CLI never saw expected values or the observer. An instrumented second pass wrapped the real Analyzer and Backend, returned original results unchanged and measured 14 Analyzer / 9 Backend entries across 16 runs: nine 1/1, five 1/0, two 0/0. Call counts in a direct launch are intentionally blank, not inferred to be zero.
+
+Each ready case verified the exact set and SHA-256 of 14 generated files **before cleanup**, including four decoded Gradle settings, identifier, stack, Java source, localization, model, item definition and original icon. Across six comparison pairs, glint changed zero generated files, two stack changes changed one source each, Unicode changed only localization, and two identifier/namespace changes each changed nine entries. Lima-12 project manifest `bd79df6565bb7f5ca2ffe88af4e2009616c4901e7a8f7be0ea4e4a2ae1fa28a7`, icon `9293abc155802a0b33ff691cb34363f53f631c176faef89c9cee82b79cb5632b`. All nine project/icon fingerprints reproduce D137; **all 15 emitted report-set fingerprints changed**. Historical comparison uses only the immutable *published* table, not earlier private inputs, installations or products.
+
+## Before/after: why comparing surfaces to each other was insufficient
+
+The old comparator independently checked six identity fields, not the four human fields. It also required a consumed loss for every LOSS-001. Exact D137 verifier sources were replayed on newly produced D139 report copies: **4/7 correct decisions** versus **7/7** with the new harness (three intact cases + four requested mutations). See [per-mutation reasons](D139-NEGATIVES.tsv):
+
+- It previously accepted the same English Missing remedy everywhere. Each of the three formats now independently rejects TEXTURE-001.remedy; in the separate single-log mutation only the log rejects. This is a fixed, test-only case oracle, not language detection.
+- It wrongly rejected the unmodified strict report and accepted that report with a made-up consumed loss. Both strict and permissive HTML/log now check loss-label presence against LOSS-001 fidelity, never the final run status. Removing the permissive badge and adding it to strict are each rejected in both surfaces.
+- Extra negative checks: repeated JSON key/finding, duplicate HTML/log field, inert markup in data text, deliberately wrong expected pointer, and direct invalid Plan with null workspace (PLAN-001/generated=false, no I/O). HTML parser checks the pinned passive shape/CSP; existing A renderer tests separately checked real escaping and label/path/credential redaction. These observations do not prove arbitrary input safety.
+
+**P01:** reused the D137 compose/assemble/detached/install, scoped simulations, public D137 fingerprints and checked-in B R3 independent F01–F08 vectors/C R5 failure example. New code adds per-surface ten-field validation, no duplicate findings or fields, loss checks by fidelity, an Analyzer counter and isolated observer compilation. No runtime translator, shared phrase protocol, section patch or new dependency.
+
+## Commands, systems and measured resources (UTC, 2026-12-19)
+
+Linux x86-64, Debian 13, kernel 6.18.64; Temurin 25.0.5.1+2 and Gradle 9.8.2. At 18:34:27: 9 visible CPUs, RAM 10,206,448 KiB total / 9,601,496 KiB available, /tmp tmpfs 5,225,701,376 bytes available, ext4 development workspace 19,040,661,504 bytes available. JDK about 303 MiB, private Gradle home about 175 MiB; installed payload 2,849,954 bytes. No cgroup or total JVM peak claimed.
+
+| UTC | Execution | Result |
+|---|---|---|
+| 18:34–18:36 | Git/API read-only verification: base, refs, permissions, PRs, existing D137, events, workflow filters/zero matching runs. Fresh disposable composition and before-bootstrap mode/digest checks. | 55/46/90 disjoint changes; 178 additions/13 modifications, 278 files. Wrong-copy guard rejected. On-disk BAT 112 CRLF, corresponding canonical LF blob. |
+| 18:36–18:38 | Fresh, verified development archives and 7 development pins; `python3 gradle/bootstrap.py --offline`, isolated `./gradlew --offline --no-daemon -Pdelivery=true check --dry-run`. Independent unfiltered actual check 18:37:36.622–18:38:08.242. | **779 PASS, 4 conditional skips, zero failures/errors**: analysis 433/0, app 40/0, bedrock 57/1, build-adapter 199/0, contracts 1/0, fabric 10/1, host 39/2 (passed/skipped). Three non-provider boundary placeholders and one native Windows case. 31 development tasks executed, 31.620 s. No operator/product task. |
+| 18:37:59.856–18:38:10.873 | Stock `:app:installPrivate` + fresh B/C module JAR closure; runtime checks complete 18:38:43.288. | 11 JARs + 2 launchers. Four changed module JARs vs D137 (app, bedrock, analysis, build-adapter); the other nine files identical. One Application/Analyzer/Backend, 1,264 distinct loadable class paths, 1,306 entries, 4 wrapper resources, 4 original lock resources checked as bundled metadata, not downloaded inputs. Omit Analyzer on a copy: PROVIDER-001/1, no publication. |
+| 18:39:06.249–18:39:27.772 | 16 stock CLI + 16 fresh observed runs, six generation comparisons, two boundary/oracle and 12 original/mutated report-copy controls | **52/52 PASS**, 21.523 s. Largest child observable from parent 17,512 KiB, not JVM/cgroup peak. The full [case ledger](D139-I2.tsv) records measured times and per-case hashes. |
+| 18:39:33–35 | Run D137 and D139 comparators side-by-side on fresh intact/mutated D139 reports | [Seven specific comparisons](D139-NEGATIVES.tsv); no private D137 output or binary used. |
+| 18:39:40.215–18:40:08.207 | Additional writer check under a conservative one-test filter after permission review of `IsolatedLoom.build` | 778 passed + 4 conditional, one direct pre-launch cache guard omitted from this extra run only. The whole unfiltered gate above did include that guard. Entering the empty-cache adapter method is not running Loom; audited code throws before qualification, host probe or process launch. |
+| 18:40:15.969–18:40:23.037 | `:app:packageTestProviders` prepared separately; actual signal and separate processes on a throwaway injected install | 4/4: coherent incomplete receipt JAR-001/1; late BUILD-001/1 with ANALYZED, GENERATED; SIGINT/130; 0/1 arbitration with complete winner, unchanged prior inventory. No result attributed to B/C. |
+| 18:42:04.785–18:42:27.265 | Definitive author 52-row repeat after harness-only shallow-path fix | 52/52 PASS, 22.480 s; counters, results, all report/generated hashes and rejection reasons matched across reruns, excluding time fields. Private ledger SHA-256 `a684afa65c6045d5a777af46df953c0f426020392cec7ff8e66eb83b8d58fb8a`. |
+
+## Non-author R3 and reinforced R4
+
+All three direct workers were configured with `gpt-6.2-astra` and reasoning `max`; these are launch settings, not backend hardware attestation. The non-author `d139_pre` did the I0 contract/security review, recomputed the composition independently, and rebuilt all modules/a new external distribution. `d139_projection` worked in an isolated worktree on the independent test oracle; `d139_writer` alone consolidated/published. The coordinator observed all three running during 18:34 UTC. No recursive delegation or outreach to section DOTs.
+
+Independent complete gate log SHA-256 `7349e46517324ba9d5ff6ab8b2a98c77cd96575c0fc28757037a4700ad44e1e2`. Independent assembly 18:38:34.358–18:38:43.143; second official assembly-script replay 18:41:30.381–18:41:39.930. Both matched all 13 production files. Two separate missing-provider copies gave exit 1/no publication; four fresh simulations confirmed by 18:39:53. Independent matrix at 18:40:04–18:40:30 gave 52/52. Private non-author ledger hash `6807605838646ac2c99aa3910165614ec32bc4b64aaf0e705c08ebdd9a106f9d`; simulated provider JAR fingerprint `a6a377b4cbd03213e8d2c5cb698ae15153942730d444693af84be1ae67dfb6ff`. Final non-author replay of the consolidated, path-portable harness 18:42:46.387–18:43:08.711: 52/52 PASS (22.240 s measured by the driver), same outcomes/counters/hashes. Final independent ledger SHA-256 `fcfa47c50da9d79cccc3a3d4b421a1ecf9728d00df849b643026559dba9fa04a`. No private runner log or binary in this PR.
+
+Only the trusted Python supervisor orchestrates the authorized synthetic inputs outside the child sandboxes; all executed project processes, observer and its compiler use individually confined mounts and network. An *extra* nested sandbox for the supervisor hit a user-namespace map denial before compilation and is not a qualified topology. Product qualification, originals, real builds, cold/warm positive products, Windows, game and acceptance are **UNTESTED here by design**, not rerun D137 blockers. [Limitations and owner](BLOCKERS.md).
+
+## Reproduction and PR
+
+Use the [D139 recipe](../../../../integration/01/README.md) and [matrix usage](../../../../integration/01/tests/README.md). Run on the pinned ref set and new private destinations only. The final remote head, tree and expected parent are checked through Git/API on existing [draft #16](https://github.com/UserTxmi/Bedrock2Java/pull/16); there are no merged section SHAs.
+
+---
+
+**Historical D137 record (unchanged below).** Commands and positive prerequisites in the historical text are not D139 instructions. [Original immutable record](https://github.com/UserTxmi/Bedrock2Java/tree/dd9afc252cc5bf823f0ac05e82bbf548b828e417/docs/stages/01/integration).
+
 # D137 · experimental private installation of E01
 
 ## Scope delivered and commit IDs

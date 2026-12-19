@@ -1,3 +1,18 @@
+# STATUS · D139, Spanish reports without Loom
+
+| Task | State | Evidence | Next action |
+|---|---|---|---|
+| I0 recovery / non-author contract and security review | PASS | All five pinned trees/refs and PRs, stage as shared ancestor, D137 recovered intact; 37 visible public events, no applicable workflow | Revalidate same refs before each publication; never overwrite a divergence |
+| I1 composition and detached private installation | PASS | 278 tracked files, 26/26 fixtures, 779 passed/4 conditional in independent full check, 13 reproducible production files, 1/1/1 actual providers | Use only the new external distribution |
+| I2 user-facing reports | PASS | 16 real CLI, 16 counted replays, 6 project comparisons, Plan/pointer controls and 12 report-copy checks, 52/52 | See [per-case observations](D139-I2.tsv) and [checker before/after](D139-NEGATIVES.tsv) |
+| I3 independent R3/reinforced R4 | PASS | Same fresh installation and independent 52/52, plus 4/4 separately simulated controls; latest independent checker replay 18:42:46–18:43:08 UTC | Hand back updated draft #16. No acceptance or stage/section edits |
+
+[D139 criteria](D139-CHECKS.tsv) · [current report](REPORT.md) · [frozen heads and trees](INTEGRATION.md).
+
+---
+
+**Historical D137 record (unchanged below).** Commands and positive prerequisites in the historical text are not D139 instructions. [Original immutable record](https://github.com/UserTxmi/Bedrock2Java/tree/dd9afc252cc5bf823f0ac05e82bbf548b828e417/docs/stages/01/integration).
+
 # STATUS
 
 | Task | State | Commit / tree | Evidence | Next action | UTC 2026-12-19 |

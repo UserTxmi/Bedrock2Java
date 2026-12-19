@@ -2,6 +2,7 @@
 """Offline, detached, real SPI integration checks. No product build without separately verified prerequisites."""
 import argparse
 import collections
+import csv
 import datetime as dt
 import json
 import os
@@ -15,6 +16,7 @@ import time
 
 from cases import CASES, PRODUCTS, digest, manifest, prepare, project_paths, sha
 from verify import need, verify
+from negative_renderings import controls
 
 HERE = Path(__file__).resolve().parent
 def utc():
@@ -30,9 +32,8 @@ def cmd(cfg, root, action, args, observer=None):
 
 def compile_observer(cfg, root):
     target = root/"counter"
-    target.mkdir(mode=0o700)
-    subprocess.run([str(cfg.jdk/"bin/javac"),"-proc:none","--release","25","-encoding","UTF-8",
-                    "-cp",str(cfg.install/"lib/*"),"-d",str(target),str(HERE/"BoundaryObserver.java")],
+    subprocess.run([sys.executable,"-B",str(cfg.launcher.resolve().with_name("compile_observer.py")),
+                    str(cfg.jdk),str(cfg.install),str(target),str(HERE/"BoundaryObserver.java")],
                    check=True,timeout=30)
     return target
 
@@ -41,6 +42,9 @@ def observation(raw, root, label, row, measured):
     calls = re.findall(r"^D137-CALLS ([0-9]+)$",raw,re.M)
     need(calls == [str(spec.calls)],"entry counter missing or disagrees")
     row["backend_calls"]=int(calls[0])
+    analyses = re.findall(r"^D139-ANALYSES ([0-9]+)$",raw,re.M)
+    need(analyses == ["0" if spec.stop in {"OUTPUT-001","PATH-001"} else "1"],"analyzer entry counter disagrees")
+    row["analyzer_calls"]=int(analyses[0])
     items=re.findall(r"^D137-GENERATED (\d+) ([a-f0-9]{64}) ([a-f0-9]{64}) (\d+) ([a-z0-9_:]+) ([0-9a-f]{64})$",raw,re.M)
     if not spec.calls:
         need(not items,"unexpected generation")
@@ -58,7 +62,30 @@ def observation(raw, root, label, row, measured):
     row["icon"]=png_sha
     measured[label]=hashes
 
-def run_case(cfg, label, owner, target, obs, measured, failures):
+def reference_rows(path):
+    # Only the published historical metadata is consulted, never previous installs/projects/reports.
+    need(sha(path.read_bytes())=="ffad5a2cafe72a1e1845988e15b6878b6c1721f14e68b387d2a10f1b9be1883a",
+         "unexpected historical D137 ledger")
+    with path.open(encoding="utf-8",newline="") as f:
+        rows=list(csv.DictReader(f,delimiter="\t"))
+    by_key={(r["path"],r["case"]):r for r in rows if r["path"] in {"launch","observe"}}
+    need(len(by_key)==32,"incomplete D137 reference")
+    return by_key
+
+def compare_history(prior, row, input_digest, rc, observed):
+    need(prior["input_sha256"]==input_digest and prior["exit"]==str(rc) and
+         prior["status"]==row["status"],"input/status/exit differ from frozen D137")
+    if observed:
+        need(prior["backend_entries"]==str(row["backend_calls"]),"backend call count differs from D137")
+        if row["backend_calls"]:
+            need((row["project_manifest"],row["icon"])==
+                 (prior["generated_project_sha256"],prior["original_icon_sha256"]),
+                 "generated project or icon differs from D137")
+    # Text is the subject of this round, so report the observed difference, not a passing hash from the past.
+    old,new=prior["three_report_sha256"],row.get("report_manifest","-")
+    row["d137_reports"]=("not emitted" if old==new=="-" else "same" if old==new else "changed")
+
+def run_case(cfg, label, owner, target, obs, measured, failures, history):
     spec=CASES[label]
     root=owner / label
     root.mkdir(mode=0o700)
@@ -81,9 +108,12 @@ def run_case(cfg, label, owner, target, obs, measured, failures):
         row=verify(root,label,run.returncode,raw)
         need(manifest(root/"incoming")==original,"input mutated")
         if not obs:
-            need("D137-CALLS" not in raw, "observer leaked into actual CLI")
+            need("D137-CALLS" not in raw and "D139-ANALYSES" not in raw, "observer leaked into actual CLI")
+            for check,reason in controls(root,label,raw):
+                line(check=check,path="report-copy",d108="PASS",reason=reason)
         else:
             observation(raw,root,label,row,measured)
+        compare_history(history[action,label],row,digest(original),run.returncode,obs)
         line(check=label,path=action,d108="PASS",seconds=round(time.monotonic()-start,3),
              rc=run.returncode,input_manifest=digest(original),**row)
     except (ValueError,KeyError,IndexError,OSError) as err:
@@ -121,6 +151,8 @@ def main():
     parser.add_argument("--jdk",type=Path)
     parser.add_argument("--case",choices=CASES.keys(),default="lima-12")
     parser.add_argument("--root",type=Path)
+    parser.add_argument("--history",type=Path,default=HERE.parent.parent.parent/"docs/stages/01/integration/I2-CHECKS.tsv",
+                        help="frozen published D137 text ledger, not an earlier output directory")
     args=parser.parse_args()
     if args.operation=="prepare":
         need(args.root is not None and not args.root.exists(),"new root required")
@@ -140,6 +172,7 @@ def main():
     all_ok=True
     failures=collections.Counter()
     measured={}
+    history=reference_rows(args.history)
     with tempfile.TemporaryDirectory(prefix="d137-matrix-",dir="/tmp") as tmp:
         work=Path(tmp)
         classes=compile_observer(args,work)
@@ -147,22 +180,23 @@ def main():
             owner=work/("counted" if obs else "untouched")
             owner.mkdir(mode=0o700)
             for label in CASES:
-                all_ok=run_case(args,label,owner,classes,obs,measured,failures) and all_ok
+                all_ok=run_case(args,label,owner,classes,obs,measured,failures,history) and all_ok
         # Change just one expected item pointer against an already observed real report; the oracle must reject it.
         from cases import projection
         from verify import compare_projection
         refs=list((work/"untouched/missing-strict/out").glob(".b2j-failure-*/report.json"))
         found=json.loads(refs[0].read_bytes())["findings"] if len(refs)==1 else None
         wrong=projection(CASES["missing-strict"],"BP/items/probe.json","TEXTURE-001")
-        wrong[0]=(*wrong[0][:4],"/minecraft:item/description/identifier",wrong[0][-1])
+        wrong[0]=(*wrong[0][:4],"/minecraft:item/description/identifier",*wrong[0][5:])
         if found is None:
             line(check="altered oracle rejects",d108="BLOCKED",reason="no single actual Missing report")
             all_ok=False
         else:
             try:
                 compare_projection(found,wrong)
-            except ValueError:
-                line(check="altered oracle rejects",d108="PASS")
+            except ValueError as err:
+                need(str(err)=="json: TEXTURE-001.property mismatch","wrong pointer control failed for another reason")
+                line(check="altered oracle rejects",d108="PASS",reason=str(err))
             else:
                 line(check="altered oracle rejects",d108="FAIL")
                 all_ok=False

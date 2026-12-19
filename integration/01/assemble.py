@@ -15,6 +15,18 @@ MODULES=('app','host','contracts','analysis','bedrock','build-adapter','fabric')
 SERVICES={'Application':'org.bedrock2java.e01.app.E01Application',
           'Analyzer':'org.bedrock2java.e01.analysis.SectionAnalyzer','Backend':'org.bedrock2java.e01.adapter.FabricBackend'}
 def sha(data): return hashlib.sha256(data).hexdigest()
+def production_payload(src,module):
+    """Allow only fresh main classes/resources, plus Gradle's standard manifest."""
+    files = {}
+    for root in (src/module/'build/classes/java/main',src/module/'build/resources/main'):
+        if root.is_dir():
+            for entry in root.rglob('*'):
+                if entry.is_file():
+                    name=entry.relative_to(root).as_posix()
+                    must(name not in files,'ambiguous main payload')
+                    files[name]=entry
+    return files
+
 def validate(src,dest,dev):
     expected={f'{m}.jar' for m in MODULES}
     locks={p.split()[-1].split('/')[-1]:p.split()[0] for p in (src/'gradle/e01.lock').read_text().splitlines() if p and not p.startswith('#')}
@@ -35,6 +47,16 @@ def validate(src,dest,dev):
         else:must(jar.read_bytes()==(src/n[:-4]/'build/libs'/n).read_bytes(),'fresh module JAR')
         with zipfile.ZipFile(jar) as z:
             items=z.namelist(); must(len(items)==len(set(items)),'duplicate jar entries')
+            if n not in deps:
+                module=n[:-4]; main=production_payload(src,module)
+                entries={entry for entry in items if not entry.endswith('/')}
+                must(entries==set(main)|{'META-INF/MANIFEST.MF'},'module payload outside main outputs')
+                must(all(z.read(rel)==f.read_bytes() for rel,f in main.items()),'main output bytes')
+                for folder in ('src/test/resources','build/classes/java/test'):
+                    test=src/module/folder
+                    if test.exists():
+                        must(not any(f.relative_to(test).as_posix() in entries for f in test.rglob('*') if f.is_file()),
+                             'test-only class or oracle included')
             for path in items:
                 if path.endswith('/'): continue
                 total+=1

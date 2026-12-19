@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import shutil
 import stat
+from oracles import prose
 
 COMP = "/minecraft:item/components/minecraft:"
 PROPERTIES = {
@@ -116,7 +117,7 @@ def prepare(examples, root, label):
     if spec.edit == "inert":
         (incoming / "plain.txt").write_bytes(b"Inert test note; no executable content.\n")
 
-def projection(spec, item, stop):
+def identities(spec, item, stop):
     exact = [(k,"INFO",spec.item_id,item,p,"EXACT") for k,p in PROPERTIES.items()]
     if spec.stop == "TEXTURE-001":
         return [(spec.stop,"ERROR",spec.item_id,"RP/textures/items/missing.png",PROPERTIES["EXACT-ICON"],"INVALID")]
@@ -131,6 +132,9 @@ def projection(spec, item, stop):
     if stop == "CACHE-001":
         exact.append((stop,"ERROR",spec.item_id,"","","INVALID"))
     return exact
+
+def projection(spec, item, stop):
+    return [(*row, *prose(row[0], row[5])) for row in identities(spec, item, stop)]
 
 def project_paths(root, spec):
     pack = json.loads((root/"incoming/BP/manifest.json").read_text(encoding="utf-8"))["header"]["uuid"]
