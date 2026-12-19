@@ -85,7 +85,8 @@ final class InventoryReceipt {
     private static boolean part(int n) { return n >= 0 && n <= 65535; }
 
     static boolean singleLine(String s, int limit) {
-        return s != null && !s.isEmpty() && s.length() <= 2 * limit && !s.isBlank()
+        return s != null && !s.isEmpty() && s.length() <= 2 * limit
+                && s.codePoints().anyMatch(c -> !Character.isWhitespace(c) && !Character.isSpaceChar(c))
                 && s.codePointCount(0, s.length()) <= limit && s.codePoints().noneMatch(InventoryReceipt::unsafe);
     }
 

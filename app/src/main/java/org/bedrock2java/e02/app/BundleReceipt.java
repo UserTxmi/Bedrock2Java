@@ -1,7 +1,8 @@
 package org.bedrock2java.e02.app;
 
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import static org.bedrock2java.e02.app.InventoryReceipt.require;
 import static org.bedrock2java.inspect.Inspection.*;
 
@@ -28,44 +29,75 @@ final class BundleReceipt {
     }
 
     private static void checkShape(Inventory inv, Report report, InspectTime time) throws Fault, InterruptedException {
-        var packs = new HashMap<String, Pack>();
-        int count = 0;
+        var manifests = new HashSet<String>();
+        int declarations = 0;
         for (var p : inv.packs()) {
-            packs.put(p.manifest(), p);
-            count += p.dependencies().size();
+            manifests.add(p.manifest());
+            declarations += p.dependencies().size();
         }
-        require(report.edges().size() == count && report.issues().size() <= count + inv.packs().size() + 1);
-        require(report.status() == (report.issues().isEmpty() ? Status.COMPLETE : Status.ISSUES));
-        int position = 0;
+        var issues = report.issues();
+        require(report.edges().size() == declarations && issues.size() <= declarations + manifests.size() + 1);
+        require(report.status() == (issues.isEmpty() ? Status.COMPLETE : Status.ISSUES));
+        int edgePosition = 0, issuePosition = 0;
         for (var p : inv.packs()) for (int i = 0; i < p.dependencies().size(); i++) {
             time.check();
-            var e = report.edges().get(position++);
-            require(p.manifest().equals(e.manifest()) && e.index() == i && e.resolution() != null);
-            require(e.candidates().size() <= packs.size());
-            String previous = "";
-            for (var path : e.candidates()) {
-                require(path.length() <= MAX_PATH && packs.containsKey(path) && path.compareTo(previous) > 0);
-                previous = path;
+            var edge = report.edges().get(edgePosition++);
+            require(p.manifest().equals(edge.manifest()) && edge.index() == i && edge.resolution() != null);
+            checkCandidates(edge, p.dependencies().get(i), manifests);
+            String code = switch (edge.resolution()) {
+                case MISSING -> "DEP-MISSING";
+                case VERSION -> "DEP-VERSION";
+                case AMBIGUOUS -> "DEP-AMBIGUOUS";
+                case MATCH, EXTERNAL -> null;
+            };
+            if (code != null) {
+                require(issuePosition < issues.size());
+                var issue = issues.get(issuePosition++);
+                require(code.equals(issue.code()) && p.manifest().equals(issue.source())
+                        && ("/dependencies/" + i).equals(issue.pointer()));
+                checkText(issue);
             }
         }
-        for (Issue issue : report.issues()) {
-            time.check();
-            require(issue.source() != null && issue.source().length() <= MAX_PATH);
-            Pack p = packs.get(issue.source());
-            require(p != null && validLocation(p, issue) && InventoryReceipt.singleLine(issue.detail(), 512)
-                    && InventoryReceipt.singleLine(issue.remedy(), 512));
+        checkPackageIssues(report, issuePosition, manifests, time);
+    }
+
+    /** Verify the reported shape, not UUID matches, version comparisons or reachability (owned by C). */
+    private static void checkCandidates(Edge edge, Need need, Set<String> manifests) throws Fault {
+        int n = edge.candidates().size();
+        require(n <= manifests.size() && (need.version() == null) == (edge.resolution() == Resolution.EXTERNAL));
+        require(switch (edge.resolution()) {
+            case MATCH, VERSION -> n == 1;
+            case AMBIGUOUS -> n >= 2;
+            case MISSING, EXTERNAL -> n == 0;
+        });
+        String previous = "";
+        for (String path : edge.candidates()) {
+            require(path.length() <= MAX_PATH && manifests.contains(path) && path.compareTo(previous) > 0);
+            previous = path;
         }
     }
 
-    private static boolean validLocation(Pack p, Issue i) {
-        if (i.code() == null || i.pointer() == null || i.pointer().length() > 32) return false;
-        return switch (i.code()) {
-            case "PACK-DUPLICATE", "PACK-SEPARATE" -> i.pointer().equals("/header/uuid");
-            case "DEP-MISSING", "DEP-VERSION", "DEP-AMBIGUOUS" ->
-                java.util.stream.IntStream.range(0, p.dependencies().size())
-                        .anyMatch(n -> i.pointer().equals("/dependencies/" + n));
-            default -> false;
-        };
+    /** Remaining issues may describe duplicate headers in pack order, then one disconnected group. */
+    private static void checkPackageIssues(Report report, int from, Set<String> manifests, InspectTime time)
+            throws Fault, InterruptedException {
+        String previous = "";
+        for (int i = from; i < report.issues().size(); i++) {
+            time.check();
+            var issue = report.issues().get(i);
+            require(issue.source() != null && issue.source().length() <= MAX_PATH
+                    && manifests.contains(issue.source()) && "/header/uuid".equals(issue.pointer()));
+            if ("PACK-DUPLICATE".equals(issue.code())) {
+                require(issue.source().compareTo(previous) > 0);
+                previous = issue.source();
+            } else {
+                require("PACK-SEPARATE".equals(issue.code()) && i + 1 == report.issues().size());
+            }
+            checkText(issue);
+        }
+    }
+
+    private static void checkText(Issue issue) throws Fault {
+        require(InventoryReceipt.singleLine(issue.detail(), 512) && InventoryReceipt.singleLine(issue.remedy(), 512));
     }
 
     private static byte[] encode(String value, InspectTime time) throws Fault, InterruptedException {

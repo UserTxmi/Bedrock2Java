@@ -1,3 +1,20 @@
+# E02-A · D150 R1 status
+
+**Current section:** R1 tested in private Linux x64 cloud from `bc4fe5b86deddf58a982250e71287b79226d9199`, frozen stage base `e00c435e4c8c9ac47fd0d2ef1002af607599a1b4`. Continue the existing [draft #21](https://github.com/UserTxmi/Bedrock2Java/pull/21); references [#22](https://github.com/UserTxmi/Bedrock2Java/issues/22) and [#23](https://github.com/UserTxmi/Bedrock2Java/issues/23) are not closure instructions.
+
+| R1 task | State | Tested subtree | Evidence (December 19 UTC) |
+|---|---|---|---|
+| Per-declaration visible evidence | VERIFIED | app `2f95f2d2c941f0c44a2582eafde0bb8fab48f3c9` | Independent R3/R4; separate witnesses, pointer-free matches, separate candidate lines, repeated-value cost and cancellation |
+| Typed receipt and blank-text boundaries | VERIFIED | same app | 29 real-Command cases including 24 negative post-fix controls and 5 positives |
+| Count physical component length without the generated marker | VERIFIED | host `296790fcaea60ee864c825b1f109267ebec7e866` | Six directory/ZIP/wrapped controls before and after, plus four virtual path/depth boundary controls |
+| Consolidation / installation | VERIFIED | same app and host | Complete section gate 169 PASS, 2 conditional; 12-file install independently identical. Writer's final E01 installed controls ended 22:16:34Z. |
+
+[Current report](REPORT.md) · [R1 criteria before/after](CHECKS.tsv) · [install manifest](INSTALLED.SHA256). No sibling integration or stage acceptance.
+
+---
+
+## Historical section status (before R1)
+
 # E02-A · section status
 
 Frozen base `e00c435e4c8c9ac47fd0d2ef1002af607599a1b4`, base tree `c176b7978f2f1cbd2acf674ad26dc804fc3365d1`. Only the existing `section/02-a` is used; target `stage/02`, draft, no merge. Tree IDs identify precisely the tested code even though a commit cannot embed its own hash.

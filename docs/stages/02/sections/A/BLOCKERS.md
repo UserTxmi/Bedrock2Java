@@ -1,3 +1,13 @@
+# E02-A · D150 R1 boundaries
+
+No common-contract change or unresolved R1 Linux implementation blocker. The two native qualification blockers persist (Windows and Btrfs); neither was relaxed. Deliberately inconsistent reports were exercised **only on corrected code**, not on the vulnerable predecessor. The [ledger](CHECKS.tsv) distinguishes prior static code findings, positive baseline runs and real before/after length controls. It does not assert a successful runtime bypass on the old revision.
+
+The visibility check associates distinct literal evidence with declarations; it is not a semantic Spanish parser and does not certify arbitrary provider prose. A checks edge/issue shape without recalculating UUID matches, versions or graph connectivity. The 30 s deadline still relies on cooperative provider cancellation. Actual production Reader/Reporter integration, arbitrary non-cooperative providers, native Windows/Btrfs, a product rebuild, gameplay and stage acceptance are not established.
+
+---
+
+## Historical qualification notes (before R1)
+
 # E02-A · Blockers and boundaries
 
 | ID | Status | Impact and evidence | Owner / condition to reopen |

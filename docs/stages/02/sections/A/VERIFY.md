@@ -1,3 +1,34 @@
+# E02-A · R1 verification
+
+Use the non-root private mounts and no-external-network development capsule described below, with an independent external installation destination. Run the infrastructure gate separately from the delivery gate:
+
+```sh
+python3 gradle/bootstrap.py --offline
+java gradle/HostProbe.java
+./gradlew --no-daemon --version
+./gradlew --offline --no-daemon -Psection=A :app:inspectBase
+./gradlew --offline --no-daemon -Psection=A -Pdelivery=true --rerun-tasks check
+./gradlew --offline --no-daemon -Psection=A :app:installPrivate :app:packageInspectTestProviders \
+  :app:packageTestProviders "-PinstallDir=$NEW_PARENT/tool"
+```
+
+The 50 added JUnit rows are in `DeclarationProjectionTest`, `DeclarationBudgetTest`, `BoundEdgeReceiptTest`, `InspectComponentLimitTest` and `InspectVirtualBudgetTest`. Only the six benign component-length cases were intentionally run on both the original and patched host; unknown/contradictory report cases are **forward regressions on the corrected receipt boundary**. The two independent R4 builds tested the same scoped subtrees, not sibling code.
+
+In the detached launcher capsule below, add only read-only mounts of the frozen synthetic examples (`/examples`) and the *test-only* controls. Never put the fixture JARs in the production distribution. With those mounts the section controls are:
+
+```sh
+python3 -B /controls/inspect_installed.py /tool /controls/inspect-a-controls.jar
+E01_LONG_CONTROL=1 python3 -B /controls/installed_cli.py /tool /controls/section-a-test-providers.jar /examples
+python3 -B /controls/installed_findings.py /tool /controls/section-a-test-providers.jar /examples
+python3 -B /controls/installed_capture_guidance.py /tool /controls/section-a-test-providers.jar /examples
+```
+
+A complete product or game campaign is neither required nor authorized. See [before/after](CHECKS.tsv), [report](REPORT.md), and [manifest](INSTALLED.SHA256).
+
+---
+
+## Original section setup and launcher recipe
+
 # E02-A · Reproduce the section checks
 
 Use a disposable, operator-owned, non-root Linux x64 cloud workspace. Use only the frozen synthetic fixtures. Do not run game, server, conversion-build, workflow or integration tasks. Do not attach personal profiles or add-on data. These commands apply to the section revision being reviewed, not to B or C.

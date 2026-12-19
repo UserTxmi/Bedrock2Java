@@ -1,0 +1,19 @@
+evidence	sha256	scope
+installation manifest	3d16796d53cd22a7ff8dad3f7e88a873756e01828df42a0aa4d825dc732fa57c	Two independent external distributions; canonical sorted file hashes including launchers.
+R1 criterion ledger	2a654dc4002cd0ae9237444c2546bffcde937df16c6132c4826ddb9f2eed1815	54 status pairs, with explicit baseline evidence basis.
+predecessor installed manifest	abc29e8893b07c85f898e3db996026caf0bc44bc7a1e7e95fff36f23f4051d98	Historical E02-A predecessor, different app/host JARs.
+contract	cc16c020ab472cad44fdc94b63ce2384dd865ce89e04217cb92abb2e00be83d8	Unmodified frozen inspect/v1 contract.
+Samples	1c42962ea19372d2bd82ab06db45946b0ae3797f805ca9a12650e99a33114379	Unmodified synthetic samples.
+ExchangeTest	c132baf210810ba249813b5703e4ae48439659a5ceed0d3405864c322ee924bc	Unmodified independent infrastructure controls.
+E02 fixture SPI	b0183958a2cdfe1d5b4e2419ab1a3ecf0c4d50a2ecc4ab87717bb407966e0956	Test-only fixture JAR, absent from production.
+E01 fixture SPI	a6a377b4cbd03213e8d2c5cb698ae15153942730d444693af84be1ae67dfb6ff	Separate E01 test-only providers, absent from production.
+infrastructure run	aea557e3b5e9631e23af299f3d31aa63c1bdb6e9296ae9fb80389124f2f3a45d	Private writer bootstrap/HostProbe/version/inspectBase log; not published.
+delivery run	f909bb48e58f809c6d4eebe78de8a5b29c2f20cd01f0756b61eba17d9e0e3277	Private writer rerun, 169 passed plus 2 conditional skips.
+writer installed inspection run	c37a211c13fc52ca24c99fc425245c7cd5b272a14a295864cf00f2c8e204ffc8	Private captured summary, FULL/SOLO outputs and resource sample.
+writer E01 installed run	b6b1ecd5843f923fcf6eb1b96ec7fa17b598fa4a9847cb64f1edee6f14d34881	Private 46/46 synthetic section run including deadline.
+writer E01 findings run	4c40d3113e8e590d0d6bf93f36db1314b48d877b4d672877d4dcd725c85a4468	Private separate projection and divergence tests.
+writer E01 guidance run	881bbe2231fe54ee128dd8bee95aeb9c09208a118178f93e1e41aed27689810f	Private capture and guidance controls.
+prior length run	1bdb44b4de27c94626850ba1742ae970be7b86658b63424a6de768ab8fc291e2	Private six-case benign budget replay, 3 prior passes/3 diagnostic mismatches.
+corrected shape+length run	ddebf071e13aa3c1ab0374cb2a134f3655d36635eb81eef495fcd57d0f1a16f0	Private focused 29 shape and 6 length results, before added path/depth tests.
+independent final observations	8d85c6f4b76f20e952ce97ec10a4eeaba37e34de262551bfc4231d952b3999ae	Private non-author R3/R4, repeated-value/cancellation and alternate wording.
+independent installed observations	b15a3db054a19d1d369ca30482d5ab1feccbc6ee44393c441960d92602d04679	Private non-author installed product controls and bounded E01 regression.

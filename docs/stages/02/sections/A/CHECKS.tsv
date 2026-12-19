@@ -1,36 +1,55 @@
-id	status	observed criterion or reason
-PRE-01	PASS	Existing section and stage at frozen base; no prior section change or matching PR or CI; permissions declared.
-PRE-02	PASS	Independent contract/P01 review before writes; 3 concurrent direct workers, distinct local worktrees, one publisher.
-TOOL-01	PASS	Temurin 25.0.5.1+2 and Gradle 9.8.2 archives checked; online bootstrap and offline recheck, 11 locked artifacts.
-TOOL-02	PASS	HostProbe and real storage: non-root x64, qualified writable temp; read-only reviewer example mount and separate temp device.
-BASE-01	PASS	Untouched :app:inspectBase: 7 passed common tests, 1 delivery condition intentionally inactive; no provider claim.
-A1-01	PASS	Strict two-option inspect dispatch, reverse order, relative operator path resolution, argument files/extra options refused.
-A1-02	PASS	Actual Application and inspect Command registrations each unique in production; real inspect runs despite unusable conversion-only service in test copy.
-A1-03	PASS	No B/C test code in production; missing or competing services refused with 1/PROVIDER-001, no output.
-A1-04	PASS	Monotonic deadline shared; independently tested a real 30 s cooperative Reporter timeout (2/LIMIT-001), explicit interruption 130, joined worker.
-AB-01	PASS	Injected Reader saw the frozen FULL/SOLO bytes from directories; ordinary opaque bytes not sniffed or executed.
-AB-02	PASS	ZIP (STORED/DEFLATED), loose MCPACK, MCADDON with wrapped MCPACK, and directory of MCPACKs preserve original virtual spelling/bytes.
-AB-03	PASS	Frozen invalid member path: 2/PATH-001 before Reader/Reporter and no output. Folded aliases and file/dir collisions rejected.
-AB-04	PASS	No-follow anchored roots/children, file hardlinks, inert links and stale archive/directory substitutions refused.
-AB-05	PASS	Mounted ordinary synthetic subdirectory and distinct bind alias rejected; actual Linux mount IDs checked, no publication.
-AB-06	PASS	CRC, local spelling, format/size/flags and descriptor disagreements, truncated EOCD, inert special/link attributes rejected.
-AB-07	PASS	Joint ledger thresholds checked at N/N+1, including counts and bytes across layers; normal memory corpus and sparse over-cap archive separately tested.
-AB-08	PASS	Forbidden container nesting, mixed loose/nested and empty inner packs fail before callbacks. Unknown file bytes remain opaque.
-AB-09	PASS	Unsupported capability guard ran before operator content reads. Denied native access and simulated unsupported ABI produce HOST-001; not a Windows execution.
-AB-10	PASS	Absent selected origin or ancestor: 1/IO-001. Unsafe members/stale identity remain 2/PATH-001; no partial output.
-BC-01	PASS	Schema/layout/exact path set/file sizes/SHA-256 agree with captured View. Each null, missing entry, path, size, digest and schema mutation stops before Reporter.
-BC-02	PASS	Reader content Fault → 2 without report; operational or bad receipt → 1 without publication. Input bytes intact.
-CA-01	PASS	Golden COMPLETE/ISSUES → 0/2 and exactly three byte-identical fixed-name reports, both in-process and via installed launcher.
-CA-02	PASS	Invalid echoed inventory, edge count/order, candidate, status/issue inconsistency rejected.
-CA-03	PASS	Strict typed JSON and bounded scalar encoding: duplicates, extra/missing fields, string/float for integer, BOM, malformed Unicode or trailing data rejected.
-CA-04	PASS	Exact escaped static HTML/log pairing required; modified markup, loss of unambiguous dependency evidence or remedy rejected. Different legal wording/key order accepted.
-CA-05	PASS	Late provider failure, receipt faults and interruption leave no final destination. No arbitrary destination selected by provider.
-CA-06	PASS	Two independent processes at an anchored barrier produced exactly one complete output plus one OUTPUT-001; occupied destination preserved.
-REG-01	PASS	Full selected offline delivery: 119 passed, 2 conditional skips, no failures/errors; historical E01 section suite remained intact.
-RUN-01	PASS	Separately installed Linux CLI, no checkout/profile/route; observer ports only in test copies. Two fresh private installations matched all 12 delivered files.
-RUN-02	PASS	Non-author R3/R4: 32 standalone observations plus repeated installed cases and deadline, actual kernel/corpus scope only.
-ENV-01	BLOCKED	No native Windows environment to qualify; the Windows-specific test was skipped.
-ENV-02	BLOCKED	No Btrfs deployment for qualification; unsupported-store policy retained.
-NEXT-01	UNTESTED	Complete installed crossings with production B/C, semantic dependency resolution and a real add-on are outside E02-A.
-NEXT-02	UNTESTED	Conversion product rebuild, gameplay, game server and director acceptance are outside E02-A.
-NEXT-03	UNTESTED	General hostile-platform certification, arbitrary noncooperating Java providers, exploits and full-corpus peak-memory bounds are not claimed.
+id	before_bc4fe5b	after_R1	baseline_basis	criterion and evidence
+I0	PASS	PASS	remote read	Same origin, frozen stage/02, existing section history and open draft #21; no matching push/PR workflow.
+V-BLUE	FAIL	PASS	prior code inspection	No global borrowing for FULL blue index 0 MATCH; omission with consistent HTML/log gives 1/CONTRACT-001.
+V-RED	FAIL	PASS	prior code inspection	No global borrowing for FULL red index 0 MATCH; omission with consistent HTML/log gives 1/CONTRACT-001.
+V-SOLO	FAIL	PASS	prior code inspection	No global borrowing for SOLO MISSING with its independent DEP-MISSING issue retained; omission with consistent HTML/log gives 1/CONTRACT-001.
+V-TWO	PASS	PASS	prior positive replay	Identical declarations accepted when independently visible; exact output triplet.
+V-ONE	FAIL	PASS	prior code inspection	One mention cannot satisfy two identical declared needs; no output.
+V-INDEX	FAIL	PASS	prior code inspection	Two references to the same explicit index do not cover two slots; no output.
+V-NO-POINTER	PASS	PASS	prior positive replay	Pointer-free relation wording accepted without translating or parsing prose.
+V-CANDIDATES	PASS	PASS	prior positive replay	Declaring source, optional/detached index, selector, requested version and resolution on a line; candidates may be printed separately.
+V-CLAUSES	UNTESTED	PASS	not measured on frozen predecessor	Distinct mentions on a single line with a later detached pointer. Early R1 3/4 legal layouts, refined candidate 4/4.
+V-BUDGET	UNTESTED	PASS	different sizes tested before; not this stress	2048 slots (32 x 64), repeated selector/version/resolution, 147136 chars, 82975 polls, 22 ms on writer final test JVM; not total CLI latency.
+V-CANCEL	UNTESTED	PASS	not measured for this old matcher	Explicit interruption while validating repeats stops at checkpoint 1024; non-author interrupted the actual command in its matcher, exit 130, no residue.
+B-MATCH	FAIL	PASS	prior code inspection	Typed MATCH requires exactly one; zero and two rejected. No UUID, version or connectivity resolution by A.
+B-VERSION	FAIL	PASS	prior code inspection	Typed VERSION requires exactly one; zero and two rejected, one accepted with its issue. No UUID, version or connectivity resolution by A.
+B-AMBIGUOUS	FAIL	PASS	prior code inspection	Typed AMBIGUOUS requires two or more; zero and one rejected; positive duplicate-pack case accepted. No UUID, version or connectivity resolution by A.
+B-MISSING	FAIL	PASS	prior code inspection	Typed MISSING requires no candidates; candidate rejected, SOLO accepted. No UUID, version or connectivity resolution by A.
+B-EXTERNAL	FAIL	PASS	prior code inspection	Typed EXTERNAL requires no candidates; candidate rejected, positive name-based declaration accepted. No UUID, version or connectivity resolution by A.
+B-SELECTOR	FAIL	PASS	prior code inspection	Only name-based needs may be EXTERNAL and every name-based need must be EXTERNAL; both wrong directions rejected.
+B-ISSUE-ABSENT	FAIL	PASS	prior code inspection	Reject absent per-edge issue; real Command, zero partial publication and previous output preserved.
+B-ISSUE-DUPLICATE	FAIL	PASS	prior code inspection	Reject second issue for one dependency; real Command, zero partial publication and previous output preserved.
+B-ISSUE-CODE	FAIL	PASS	prior code inspection	Reject wrong DEP code; real Command, zero partial publication and previous output preserved.
+B-ISSUE-SOURCE	FAIL	PASS	prior code inspection	Reject wrong declaring manifest; real Command, zero partial publication and previous output preserved.
+B-ISSUE-INDEX	FAIL	PASS	prior code inspection	Reject wrong dependency index; real Command, zero partial publication and previous output preserved.
+B-ISSUE-ORDER	FAIL	PASS	prior code inspection	Reject out-of-order dependency issues; real Command, zero partial publication and previous output preserved.
+B-ISSUE-MATCH-EXTRA	FAIL	PASS	prior code inspection	Reject extra DEP issue for MATCH; real Command, zero partial publication and previous output preserved.
+B-ISSUE-EXTERNAL-EXTRA	FAIL	PASS	prior code inspection	Reject extra DEP issue for EXTERNAL; real Command, zero partial publication and previous output preserved.
+B-ISSUE-PACK-FIRST	FAIL	PASS	prior code inspection	Reject package issue before a required dependency issue; real Command, zero partial publication and previous output preserved.
+B-PACK-DUPLICATE	UNTESTED	PASS	not separately replayed before	Typed AMBIGUOUS with two known candidates and valid ordered PACK-DUPLICATE diagnostics accepted without graph recalculation.
+B-PACK-SEPARATE	UNTESTED	PASS	not separately replayed before	Valid final PACK-SEPARATE and nonblank text containing NBSP accepted.
+B-NBSP	FAIL	PASS	prior predicate inspection	A remedy or detail consisting solely of U+00A0 is blank; unchanged safe Unicode text is not normalized.
+AB-DIR-64	PASS	PASS	prior Command replay	directory: legal 64-character component (57 letters + .mcpack for inner); both callbacks once and FULL exit 0.
+AB-DIR-65	FAIL	PASS	prior Command replay	directory: sole excess at 65 (58 + .mcpack for inner); before 2/PATH-001, after 2/LIMIT-001; 0/0 callbacks, no publication or staging residue.
+AB-ZIP-64	PASS	PASS	prior Command replay	ZIP: legal 64-character component (57 letters + .mcpack for inner); both callbacks once and FULL exit 0.
+AB-ZIP-65	FAIL	PASS	prior Command replay	ZIP: sole excess at 65 (58 + .mcpack for inner); before 2/PATH-001, after 2/LIMIT-001; 0/0 callbacks, no publication or staging residue.
+AB-INNER-64	PASS	PASS	prior Command replay	MCADDON inner .mcpack: legal 64-character component (57 letters + .mcpack for inner); both callbacks once and FULL exit 0.
+AB-INNER-65	FAIL	PASS	prior Command replay	MCADDON inner .mcpack: sole excess at 65 (58 + .mcpack for inner); before 2/PATH-001, after 2/LIMIT-001; 0/0 callbacks, no publication or staging residue.
+AB-LEN	UNTESTED	PASS	specific pair not run before	Nested virtual path length 240 accepted, 241 rejected LIMIT-001, including generated ! and slashes.
+AB-DEPTH	UNTESTED	PASS	specific pair not run before	Virtual depth 12 accepted and 13 rejected LIMIT-001; same byte source and prior destination after failure.
+AB-UNSAFE	PASS	PASS	original delivery evidence	Unchanged frozen invalid member is PATH-001 before callbacks; cumulative byte/member and identity gates remain active.
+INFRA	PASS	PASS	prior original base gate	Offline :app:inspectBase on unmodified predecessor: 7 PASS, 1 conditional skip; does not credit live provider.
+DELIVERY	PASS	PASS	prior section gate	Prior 119 PASS/2 conditional, now 169 PASS/2 conditional; explicit delivery rerun with no failures or errors.
+INSTALL	PASS	PASS	prior installed baseline	12-file A-only private installation; two independent current builds identical, test SPIs separate.
+FULL	PASS	PASS	prior installed baseline	FULL exits 0/COMPLETE and publishes exactly the unchanged golden HTML, JSON and log.
+SOLO	PASS	PASS	prior installed baseline	SOLO exits 2/ISSUES and publishes exactly the unchanged golden HTML, JSON and log.
+LATE	PASS	PASS	prior command tests	Late Reporter failure on the real Command prevents publication; independent installed copy with a test Reporter also refused.
+INTERRUPT	PASS	PASS	prior command tests	Interrupted callback joined and no publication; independent installed CLI SIGINT returned 130.
+RACE	PASS	PASS	prior real worker barrier	Two independent installed processes: exactly one complete result, one OUTPUT-001; occupied target remains intact.
+E01	PASS	PASS	prior section gate	E01 section tests, detached installed conversion controls with separate synthetic providers; no real mod/build/game.
+R4	PASS	PASS	prior non-author review	R3/R4 independent build, legitimate alternate layouts, repeated-values cancellation and installed doubles.
+PREV-INVALID	UNTESTED	UNTESTED	excluded baseline execution	Deliberately invalid reporter bundles were not run against the old validation boundary. All corresponding negative Command tests were forward-only.
+ENV-WINDOWS	BLOCKED	BLOCKED	existing qualification blocker	No native Windows qualification on this Linux host.
+ENV-BTRFS	BLOCKED	BLOCKED	existing qualification blocker	No Btrfs qualification; host policy remains fail closed.
+NEXT-INTEGRATION	UNTESTED	UNTESTED	outside scope	Actual sibling providers, stage integration, noncooperative providers and general adversarial certification.
+NEXT-PRODUCT	UNTESTED	UNTESTED	outside scope	Product campaign, real mod compilation, gameplay, servers or director acceptance.

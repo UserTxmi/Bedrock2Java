@@ -38,12 +38,13 @@ final class InspectBudget {
         if (size > MAX_ARCHIVE) throw HostFailure.limit();
         bytes(size);
     }
-    private static final Pattern CHARS = Pattern.compile("[a-zA-Z0-9_. -]{1,64}");
+    private static final Pattern CHARS = Pattern.compile("[a-zA-Z0-9_. -]+");
     private static final Pattern DEVICE = Pattern.compile("(?i:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])");
 
     static void component(String name) throws HostFailure {
         if (!CHARS.matcher(name).matches() || name.startsWith(" ") || name.endsWith(" ") || name.endsWith("."))
             throw HostFailure.path();
+        if (name.length() > 64) throw HostFailure.limit();
         int dot = name.indexOf('.');
         String stem = (dot < 0 ? name : name.substring(0, dot)).stripTrailing();
         if (DEVICE.matcher(stem).matches()) throw HostFailure.path();
