@@ -3,6 +3,10 @@ package org.bedrock2java.e01.app.testing;
 import static org.bedrock2java.e01.Ports.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.security.*;
 import java.util.*;
 
@@ -31,10 +35,17 @@ public final class ControlAnalyzer implements Analyzer {
 
     private static Finding exact(Plan plan, String code, String pointer) {
         return new Finding(code, Severity.INFO, plan.item().id(), ITEM_SOURCE, pointer, Fidelity.EXACT,
-                "Valor de prueba.", "Conservado.", "Convertir.", "Ninguno.");
+                "Valor de prueba.", "Conservado.", "Convertir.", "No hace falta corregir nada.");
     }
 
     @Override public Analysis analyze(Snapshot input, Mode mode) {
+        // Opt-in call counter in the private test harness only, even for a rejected analysis.
+        String marker = System.getenv("E01_ANALYZER_MARKER");
+        if (marker != null) {
+            try {
+                Files.writeString(Path.of(marker), "analysis\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            } catch (IOException error) { throw new UncheckedIOException(error); }
+        }
         String scenario = Objects.toString(System.getenv("E01_CONTROL_CASE"), "");
         if (scenario.equals("timeout")) {
             try { Thread.sleep(60000); } catch (InterruptedException done) { Thread.currentThread().interrupt(); }
@@ -42,7 +53,7 @@ public final class ControlAnalyzer implements Analyzer {
         var icon = input.files().get(ICON_SOURCE);
         if (icon == null) return new Rejected(List.of(new Finding("TEXTURE-001", Severity.ERROR,
                 "b2j_test:missing", "RP/textures/items/missing.png", ICON, Fidelity.INVALID,
-                "Falta el icono.", "No hay textura.", "Detener.", "Restaurar PNG.")));
+                "Falta el icono.", "No hay textura.", "Detener.", "Restaurá el PNG indicado por el atlas.")));
         String id = itemId(input);
         if (scenario.equals("formatted-name")) return new Rejected(List.of(new Finding("ITEM-001", Severity.ERROR,
                 id, ITEM_SOURCE, NAME, Fidelity.INVALID, "Nombre con formato.", "Elemento inválido.",
@@ -58,7 +69,8 @@ public final class ControlAnalyzer implements Analyzer {
             boolean strict = mode == Mode.STRICT;
             var loss = new Finding("LOSS-001", strict ? Severity.ERROR : Severity.WARNING, id, ITEM_SOURCE,
                     COMPONENT + "glint", strict ? Fidelity.UNSUPPORTED : Fidelity.PARTIAL,
-                    "Brillo presente.", "Sin brillo.", "Omitir brillo.", "Revisar.");
+                    "Brillo presente.", strict ? "No se generará ningún objeto." : "El objeto convertido no tendrá brillo.",
+                    strict ? "Detener." : "Omitir brillo.", "Revisar el componente de brillo.");
             if (strict) return new Rejected(List.of(loss));
             findings.add(loss);
         }

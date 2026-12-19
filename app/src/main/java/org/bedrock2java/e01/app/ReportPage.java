@@ -47,7 +47,7 @@ final class ReportPage {
 
     private static List<Line> details(JsonNode f, String phase, boolean offline) {
         List<Line> lines = new ArrayList<>();
-        if ("LOSS-001".equals(f.path("code").asText())) {
+        if ("LOSS-001".equals(f.path("code").asText()) && "PARTIAL".equals(f.path("fidelity").asText())) {
             lines.add(new Line("Pérdida", "El brillo del objeto no se conserva."));
         }
         for (int i = 0; i < FIELDS.size(); i++) {
@@ -73,7 +73,9 @@ final class ReportPage {
                     : "Sin --offline, revisá los permisos y la integridad de la caché privada; verificá las versiones fijadas "
                         + "y el acceso al repositorio aprobado. Reconectar por sí solo no corrige una caché inválida.";
             case "OUTPUT-001" -> "Elegí otro destino nuevo; no borres ni reemplaces la salida anterior.";
-            case "HOST-001", "PATH-001" -> "Comprobá las capacidades del host y usá directorios compatibles. No omitas los controles.";
+            case "PATH-001" -> "Revisá los nombres y las extensiones de archivo permitidas (.json y .png). "
+                    + "Comprobá si hay archivos o directorios inesperados o enlaces, y si la entrada y la salida están en directorios separados.";
+            case "HOST-001" -> "Comprobá las capacidades del host y usá directorios compatibles. No omitas los controles.";
             case "BUILD-001" -> "Falló la compilación. Revisá la configuración y las dependencias fijadas antes de reintentar.";
             case "JAR-001" -> "No se pudo verificar el recibo o sus archivos. Comprobá la estructura y las huellas antes de reintentar.";
             case "LIMIT-001" -> switch (phase) {

@@ -25,7 +25,10 @@ public final class ControlBackend implements Backend {
         String marker=System.getenv("E01_CONTROL_MARKER");
         if(marker!=null) Files.writeString(Path.of(marker),"backend\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);
         if(key.equals("cache-failure"))
-            return new Failed("CACHE-001","Control de prueba.","Control de prueba.",false);
+            return new Failed("CACHE-001","Falta la caché verificada o no es válida.",
+                    "Comprobá la integridad de la caché privada y las versiones fijadas.",true);
+        if(key.equals("cache-opaque"))
+            return new Failed("CACHE-001","Synthetic cache detail.","Verify the local fixture.",true);
         if(key.equals("late")) {
             Files.writeString(w.root().resolve("partial"),"not publishable");
             return new Failed("BUILD-001","Fallo sintético tardío.","Reintentar.",true);

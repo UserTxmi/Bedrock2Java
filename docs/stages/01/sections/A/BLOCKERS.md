@@ -21,3 +21,7 @@ R1 removes the typed-trace, editable-receipt, Linux-reserved-spelling and phase-
 ## R2 · current limits
 
 On the predecessor, the completeness defect is confirmed statically; runtime reproduction of five modified, otherwise-valid older receipts is **UNTESTED**, not a measured before-pass. On the corrected candidate, all five incomplete **new synthetic** projects were refused and every prior output byte was preserved. Neither an offline flag nor omission of it proves physical network state. Windows and Btrfs qualification remains **BLOCKED** and native tests **UNTESTED**; integration, real sibling providers, the game and manual acceptance are **UNTESTED**. There is no open R3/R4 finding about the corrected cloud-Linux section. Issue #13 remains open. [Evidence and next action](R2.md).
+
+## R3 · disposition
+
+Resolved in A: a correct early capture rejection previously offered only a host-capability hint, and a strict loss rejection carried a redundant human loss line meant for partial conversion. The separate ES-1 test fixture now exercises the specified language and cache evidence; production does not translate provider prose. No open R3 or reinforced privacy finding in the qualified Linux section. Native host and external-provider limits above still apply; leave issue #13 open for direction. [Reproduction and next action](R3.md).

@@ -71,3 +71,7 @@ The R1 correction supersedes the initial section report for the corrected behavi
 ## R2 · current evidence for issue #13
 
 [R2 report: post-fix, predecessor and limits](R2.md) · [D108 per case](R2-CHECKS.tsv) · [SHA-256 fingerprints](R2-FINGERPRINTS.tsv). This supersedes the earlier optional/subset property policy. Five current, independently generated incomplete projects return JAR-001/1 without publication or changing a previous destination; an ordinary complete and a reordered complete project pass. Exact findings, strict and permissive loss, formatted-name rejection, cache guidance and phase/connection privacy have been checked against the installed section, using a completely separate synthetic test SPI. No product integration or stage acceptance.
+
+## R3 · capture guidance and ES-1 projection controls
+
+The current [R3 report](R3.md) and [before/after D108 register](R3-CHECKS.tsv) supersede the R2 guidance evidence for PATH-001 and distinguish application behavior from test-provider wording. The capture guard, ReportPrivacy and host implementation did not change. Section-only draft, not integration or acceptance.

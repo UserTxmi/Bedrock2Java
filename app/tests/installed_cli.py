@@ -25,7 +25,8 @@ def main():
         folder=root/'working'; folder.mkdir(); shutil.copytree(examples,folder/'inputs')
         marker=root/'backend-calls'
         clean=os.environ.copy()
-        for k in ('E01_CONTROL_MARKER','E01_CONTROL_CASE','JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','CLASSPATH'):
+        for k in ('E01_CONTROL_MARKER','E01_ANALYZER_MARKER','E01_CONTROL_CASE',
+                  'JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS','CLASSPATH'):
             clean.pop(k,None)
         clean['E01_CONTROL_MARKER']=str(marker)
         def args(inp='lima',out='out',mode='strict'):

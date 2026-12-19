@@ -18,3 +18,7 @@ R1 implementation and independent review completed within section A; use the cur
 ## R2 · current section status
 
 The R1 policy on optional editable properties is superseded. R2 checked the complete required four-entry policy, corrected the installed test doubles and made the Spanish CACHE-001 guidance mode-specific. **Section checks only:** normal 77 passed / 3 conditional skips; delivery 78 / 2; private installed controls 46/46 plus 11/11. The independent reviewer replayed the candidate. No shared files, host policy or sibling implementations changed. [Current report](R2.md) · [D108 by check](R2-CHECKS.tsv) · [fingerprints](R2-FINGERPRINTS.tsv). Stage acceptance is not commissioned.
+
+## R3 · A3 operator guidance
+
+The installed A application now gives actionable, non-causal PATH-001 guidance across all four available surfaces while keeping HOST-001 distinct. Independently rebuilt R3: 80 delivery tests passed; safe supplier fields survive all report projections and a deliberately divergent field is rejected. Section-only results with separate test doubles; see [R3 evidence](R3.md) and [D108 by criterion](R3-CHECKS.tsv).
