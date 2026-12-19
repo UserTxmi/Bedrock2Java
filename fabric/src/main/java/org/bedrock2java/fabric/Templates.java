@@ -14,8 +14,11 @@ final class Templates {
     private static final String SETTINGS = """
             pluginManagement {
                 repositories {
-                    maven { name = 'Fabric'; url = uri('https://maven.fabricmc.net/') }
-                    gradlePluginPortal()
+                    maven {
+                        name = 'E01VerifiedPlugins'
+                        url = new File(settingsDir, '../repository').toURI()
+                        metadataSources { gradleMetadata(); mavenPom() }
+                    }
                 }
             }
             rootProject.name = 'converted-item'
@@ -42,11 +45,13 @@ final class Templates {
             runtime observation or gameplay test. Edit the common Java initializer and assets under src/main.
             Use a private compatible host, verified JDK 25 and dedicated trusted Gradle cache. Gradle 9.8.2,
             Loom 1.19.6, Minecraft Java 26.3, Loader 0.20.1 and Fabric API 0.169.0+26.3 are pinned.
-            After independently authorizing a trusted isolated build, run ./gradlew --no-daemon clean build
-            (Windows: gradlew.bat --no-daemon clean build) from this directory. The initial resolution may
-            require official repositories. For offline replay, pre-provision the verified wrapper ZIP and
-            dependencies, enforce network isolation at the host, then add --offline. The flag alone is not
-            network isolation. A successful Loom build writes its production JAR in build/libs.
+            Plugin resolution is local-only: the pinned plugin and its metadata must be present in the
+            verified read-only Maven repository mounted as ../repository next to the private project copy.
+            The checkout does not supply a game cache. Prepare the wrapper distribution and verified inputs
+            first. Only on an authorized host with a new private home, a real network-isolated build, and
+            the reviewed Loom inputs and repository prepared, use ./gradlew --no-daemon --offline clean build
+            (Windows wrapper: gradlew.bat; no Windows containment is claimed). --offline alone does not
+            isolate the process. A successful Loom build writes its production JAR in build/libs.
             No game files are bundled. Nothing here installs the mod, launches the game or accepts a license.
             """;
 

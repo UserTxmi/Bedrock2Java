@@ -23,12 +23,13 @@ final class LinuxCapsule {
         catch (IOException e) { throw BuildStop.host(); }
     }
 
-    static CapsuleProcess.Outcome build(Path project, Path home, Path jdk, Budget budget)
+    static CapsuleProcess.Outcome build(Path project, OriginalLayout.Original originals, Path jdk, Budget budget)
             throws IOException, InterruptedException {
         var cmd = base();
         cmd.addAll(LinuxLibraries.bindings());
         cmd.addAll(List.of("--ro-bind", jdk.toString(), "/jdk",
-                "--bind", project.toString(), "/work", "--bind", home.toString(), "/gradle",
+                "--ro-bind", originals.repository().toString(), "/repository",
+                "--bind", project.toString(), "/work", "--bind", originals.home().toString(), "/gradle",
                 "--dir", "/home/build", "--chdir", "/work", "--setenv", "HOME", "/home/build",
                 "--setenv", "GRADLE_USER_HOME", "/gradle", "--setenv", "JAVA_HOME", "/jdk",
                 "--setenv", "PATH", "/jdk/bin", "--setenv", "LANG", "C.UTF-8", "--",

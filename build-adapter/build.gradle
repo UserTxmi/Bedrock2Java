@@ -29,3 +29,22 @@ tasks.register('cResolutionEvidence', JavaExec) {
     mainClass = 'org.bedrock2java.e01.adapter.ResolutionEvidence'
     systemProperty 'e01.root', rootDir.absolutePath
 }
+
+// Test classpath utilities; none is a public Backend build mode. Do not use control without host authorization.
+[cPrepareOriginals: 'prepare', cPrepareOriginalsOffline: 'prepareOffline', cControlOffline: 'controlOffline',
+ cPlanEvidenceOffline: 'plansOffline'].each { taskName, mode ->
+    tasks.register(taskName, JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
+        args mode
+        systemProperty 'e01.root', rootDir.absolutePath
+    }
+}
+
+tasks.register('cOriginalIntegrityEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.OriginalIntegrityEvidence'
+    systemProperty 'e01.root', rootDir.absolutePath
+}

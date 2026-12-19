@@ -33,6 +33,11 @@ final class BuildStop extends IOException {
                 "Use a release with a reviewed complete runtime catalog and offline cache projection.");
     }
 
+    static BuildStop unqualified() {
+        return new BuildStop("CACHE-001", "Verified originals prepared; isolated Loom control is not qualified.",
+                "Validate the fixed test-only control on an authorized compatible host before release qualification.");
+    }
+
     static BuildStop limit() {
         return new BuildStop("LIMIT-001", "The isolated build exceeded a resource budget.",
                 "Inspect the trusted project and resource budget on an authorized host.");

@@ -68,6 +68,13 @@ final class PrivatePaths {
 
     static void removeOwnTemporary(Path root) throws IOException {
         Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override public FileVisitResult preVisitDirectory(Path p, BasicFileAttributes attrs) throws IOException {
+                // Thaw only sealed directories in the caller-owned temporary tree for deletion (no link following).
+                if (Files.getPosixFilePermissions(p,LinkOption.NOFOLLOW_LINKS)
+                        .equals(PosixFilePermissions.fromString("r-x------")))
+                    Files.setAttribute(p,"posix:permissions",PosixFilePermissions.fromString("rwx------"),LinkOption.NOFOLLOW_LINKS);
+                return FileVisitResult.CONTINUE;
+            }
             @Override public FileVisitResult visitFile(Path file, BasicFileAttributes ignored) throws IOException {
                 Files.delete(file); return FileVisitResult.CONTINUE;
             }
