@@ -1,5 +1,7 @@
 # E01-B status · section only
 
+**R1 / issue #14:** See [correction, tests and independent review](R1.md). The draft PR remains the section handoff, not stage or director acceptance.
+
 Branch `section/01-b` targets `stage/01`. The authorized base is `047789f07fec1e801d27ca622004c34acd553138`. No shared edits; no stage integration, director acceptance, binary distribution or game run.
 
 | Task | State | Task worktree commit (local evidence) | Repro / UTC, 2026-12-19 |

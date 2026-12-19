@@ -1,5 +1,7 @@
 # E01-B section report · DOT 02 · 2026-12-19 UTC
 
+**Current correction:** [E01-B R1 / issue #14](R1.md) and its [individual before/after checks](R1-CHECKS.tsv) supersede the original display-formatting result. The initial research and measurements below are retained as history.
+
 ## Deliverable and scope
 
 An `Analyzer` loaded by `ServiceLoader` accepts `Ports.Snapshot` and a mode, and returns an immutable typed plan with per-property evidence or a rejection with no plan. Production B has no path/stream input, test-vector or Fabric dependency. Its data sources are the values already in the snapshot. No sibling section was inspected or consumed. No cache, binary, credentials, main/stage update, license acceptance, game, CI or inter-section integration is part of this delivery.

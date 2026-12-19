@@ -1,5 +1,7 @@
 # E01-B blockers and limits
 
+**R1:** The display-name fix does not change Snapshot capture, size budgets, deadline, shared DTOs or the isolated test launcher. B-LIMIT-01 remains BLOCKED before copying an arbitrary prebuilt value; B-TIME-01 still has no hard-preemption proof. See [R1](R1.md).
+
 | ID / D108 | Impact and evidence | Owner / recovery |
 |---|---|---|
 | B-LIMIT-01 · **BLOCKED**: reject an arbitrarily large, already-created `Ports.Bytes` **before** any defensive copy | The frozen value has a private array, a copying constructor, and a copying `data()`; no size API. Section B cannot inspect its length non-allocating, even though valid upstream captures must already bound each member. Never pass an arbitrary unbounded prebuilt snapshot on the assumption that B can enforce pre-copy safety. Scope: *before* the copy, not the independently measured post-copy limits. No reflection, alternate contract or weakening was used. | Shared-contract owner/director can consider a constant-time `size()` or bounded accessor in a future revision. A's host-side capture and safe reads are not B evidence. |
