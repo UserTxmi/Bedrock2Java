@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "pack": "cf13b2b6-13e2-5cf6-8a75-4a799c1c4826",
+  "modId": "b2j_cf13b2b613e25cf68a754a799c1c4826",
+  "id": "b2j_test:azure",
+  "name": "Test Azure",
+  "stack": 8,
+  "pngSha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+  "itemSource": "BP/items/probe.json",
+  "iconSource": "RP/textures/items/azure.png",
+  "textureKey": "icon_azure"
+}

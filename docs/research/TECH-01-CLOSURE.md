@@ -1,0 +1,7 @@
+# TECH-01 · Accepted under D129 on 2026-12-19 UTC
+
+With ENV-01 this closes H00, not a product release. Base `341a36ad1bb246c83429bcca4e02ef14f1eb56ef` plus experimental sections #8 `f1f3bd81569df217b52a86488924b0d6a15c6ed9`, #6 `fa116df7fdfb2ef325357de69bac20e0cb05573a`, #7 `f4da03d517f14aa7b281793851d9c8a78de83f92`; harness #9 `33964a17c4c73fdba5ab0fa2d9fbb7ec9e90379f`. Temporary composition tree `1a220b3d2ca80bf37dee084a8a568dd168ff7a05`. No merge implied.
+
+The [control](https://github.com/UserTxmi/Bedrock2Java/actions/runs/50413374054) passed. The [first integration](https://github.com/UserTxmi/Bedrock2Java/actions/runs/50421188307) was blocked by host isolation policy. The [second integration](https://github.com/UserTxmi/Bedrock2Java/actions/runs/50422340901) built and inspected 15/15 JARs. All 15 matched a private Linux reconstruction byte-for-byte. A missing texture prevented generation and preserved previous output. Cold, warm and Gradle offline replay were distinct checks.
+
+The director verified Ruby 16+1, Azure 8+1 and modified Ruby 5+1 on Java Edition 26.3, singleplayer and dedicated server with one client, including persistence. Not demonstrated: native Windows, two simultaneous players exchanging items, original execution in Bedrock or builds with physical network disconnection. No claim about arbitrary packs. Retain Linux and Windows as product targets. Reassess components individually under D118; do not ship research binaries or private game data.

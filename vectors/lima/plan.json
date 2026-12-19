@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "pack": "01eea15b-7e62-55b0-b0ba-3c867aaf677a",
+  "modId": "b2j_01eea15b7e6255b0b0ba3c867aaf677a",
+  "id": "b2j_demo:lima",
+  "name": "Test Lima",
+  "stack": 12,
+  "pngSha256": "9293abc155802a0b33ff691cb34363f53f631c176faef89c9cee82b79cb5632b",
+  "itemSource": "BP/items/lima.json",
+  "iconSource": "RP/textures/items/lima.png",
+  "textureKey": "icon_lima"
+}

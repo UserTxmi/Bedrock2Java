@@ -1,6 +1,6 @@
 # Research register
 
-ENV-01 is next. TECH-01 follows assessment. All experiments are pending. Review the legacy toolkit by family before implementation, recording the inspected commit. Its internal audit remains partial.
+ENV-01 and [TECH-01](research/TECH-01-CLOSURE.md) closed H00. This register lists research questions, not automatic execution authority. See the [E01 selection record](stages/01/TOOLS.md). Review the legacy toolkit by family before implementation, recording the inspected commit. Its internal audit remains partial.
 
 | ID | Question and evidence |
 |---|---|

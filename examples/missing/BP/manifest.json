@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Missing Icon BP",
+    "description": "Bedrock2Java TECH-01 synthetic fixture",
+    "uuid": "c9e2c540-6fc3-5a9f-93ba-b64a19b2c0fe",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "832aac24-8305-519b-93e6-57bd10147bac",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "624b2e6f-b1a1-5924-86ca-2338201063e4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

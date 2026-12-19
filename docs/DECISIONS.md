@@ -1,4 +1,4 @@
-# Director decisions · 2026-12-18
+# Director decisions · through 2026-12-19 UTC
 
 All entries approved. A dash identifies direct instructions. Preserve the original IDs when superseding a decision. Approval of scope does not imply implementation or publication.
 
@@ -113,6 +113,27 @@ All entries approved. A dash identifies direct instructions. Preserve the origin
 | D107 | - | Investigate outstanding ENV-01 capabilities during TECH-01. |
 | D108 | - | Apply consistent evidence criteria to future investigations. |
 | D109 | - | Integrate the three reports into research/env-01 and prepare a PR to main. |
+| D110 | - | Use Minecraft Java 26.3 as the experimental target. |
+| D111 | - | Validate JDK 25, Gradle 9.8.2, Loom 1.19.6, Fabric Loader 0.20.1 and Fabric API 0.169.0+26.3 together. |
+| D112 | - | Approve TECH-01 sections A, B and C with six tasks each. |
+| D113 | - | Freeze the shared TECH-01 v1 contracts for this experiment. |
+| D114 | - | Use the synthetic Ruby, Azure and Missing cases. |
+| D115 | - | Authorize isolated tool installations in cloud workspaces. |
+| D116 | - | Test multi-file and binary GitHub API publication on a dedicated A task branch. |
+| D117 | - | Designate DOT 01 to coordinate research integration after separate authorization. |
+| D118 | - | Allow later reuse of individually reviewed experimental components. |
+| D119 | - | Approve the [experiment plan](https://github.com/UserTxmi/Bedrock2Java/blob/341a36ad1bb246c83429bcca4e02ef14f1eb56ef/docs/research/TECH-01/README.md) and its acceptance criteria. |
+| D120 | - | Prepare the common GitHub base and authorize execution of the three experimental sections under their respective assignments. |
+| D121 | - | Retain A, correct B and C independently against v1, investigate a Linux runner and re-audit. |
+| D122 | - | Prepare a Loom control procedure for review, without activation. |
+| D123 | - | Authorize one isolated Loom control run. Consumed. |
+| D124 | - | Authorize isolated experimental integration coordinated by DOT 01 without merging. |
+| D125 | - | Authorize one isolated integration run on Ubuntu 24.04. Consumed. |
+| D126 | - | Authorize one distinct Ubuntu 22.04 run with separate probes and isolation retained. Consumed. |
+| D127 | - | Authorize one private isolated reconstruction, up to 15 builds, comparison, missing-texture regression and private handoff. Consumed. |
+| D128 | - | Prepare three private authenticated loopback servers for director testing. No automatic launch or acceptance of agreements. |
+| D129 | - | Close and accept [TECH-01](research/TECH-01-CLOSURE.md) within its experimental Linux scope, retaining the listed limitations. |
+| D130 | - | Start [E01](stages/01/STAGE.md): prepare and publish the common base and four branches, three manual assignments, twelve tasks by the DOT teams, progress and draft section PRs, audit and corrections. |
 
 ## ENV-01 acceptance · 2026-12-18
 
@@ -128,4 +149,4 @@ The director accepted the assessment. Original observations remain in [A](env/A.
 
 Define one observable criterion per check before execution. PASS requires direct evidence of the complete criterion. FAIL records an observed unmet criterion. BLOCKED records an attempted check prevented by a missing prerequisite or permission. UNTESTED means the check has not run. Record narrower successes and fallback paths separately. Retain timestamps, sanitized evidence, impact and next action.
 
-TECH-01 execution requires a separate assignment.
+The earlier D120 gate is historical. D130 does not authorize merging, changing main, new CI runs, local execution of PR code by direction, spending, license acceptance, game launch by direction, distributing binaries, tagging, release or automatic acceptance. Integration and acceptance remain separate decisions.

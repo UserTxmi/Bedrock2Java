@@ -1,6 +1,6 @@
 # Dependency register
 
-No versions installed or validated by this kit. Adopt a central version catalog, lock resolved versions, verify integrity and review attribution before redistribution. Separate converter dependencies from generated-mod dependencies.
+See [E01 development locks and target review](stages/01/TOOLS.md). The following list is a candidate pool, not approval. Keep converter and generated-mod dependencies separate.
 
 | Scope | Candidates to evaluate |
 |---|---|
@@ -11,4 +11,4 @@ No versions installed or validated by this kit. Adopt a central version catalog,
 | Testing | JUnit, ArchUnit, JaCoCo, GameTest |
 | Auxiliary | Python when justified |
 
-For each adoption record version, upstream, maintenance, integrity evidence, license, redistribution scope, alternatives, target matrix and responsible review. No external code is bundled here.
+For each adoption record version, upstream, maintenance, integrity evidence, license, redistribution scope, alternatives, target matrix and responsible review. The generated Gradle launcher scripts retain their notices; no dependency JARs are tracked.

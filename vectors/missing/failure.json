@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "status": "REJECTED",
+  "code": "TEXTURE-001",
+  "id": "b2j_test:missing",
+  "source": "RP/textures/items/missing.png"
+}

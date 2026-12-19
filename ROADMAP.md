@@ -1,6 +1,6 @@
 # Bedrock2Java roadmap
 
-Approved scope · 2026-12-18 · D91–D100. All stages pending. Plan only the next stage after director acceptance. H00 precedes implementation.
+Approved scope · 2026-12-18 · D91–D100. H00 accepted (D101, D129); [E01](docs/stages/01/STAGE.md) authorized (D130), not accepted. Plan only the next stage after director acceptance.
 
 
 ## H00 · Foundations

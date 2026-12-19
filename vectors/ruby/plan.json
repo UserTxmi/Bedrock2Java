@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "pack": "0533aae8-2d38-5f47-ba02-b0dd9d1dc070",
+  "modId": "b2j_0533aae82d385f47ba02b0dd9d1dc070",
+  "id": "b2j_test:ruby",
+  "name": "Test Ruby",
+  "stack": 16,
+  "pngSha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+  "itemSource": "BP/items/probe.json",
+  "iconSource": "RP/textures/items/ruby.png",
+  "textureKey": "icon_ruby"
+}
