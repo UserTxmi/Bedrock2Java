@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.lang.classfile.ClassFile;
 import java.lang.classfile.ClassHierarchyResolver;
 import java.lang.classfile.MethodModel;
+import java.lang.constant.ClassDesc;
 import java.lang.reflect.AccessFlag;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -32,9 +33,13 @@ public final class ProductionJarInspector {
             .streamReadConstraints(StreamReadConstraints.builder()
                     .maxNestingDepth(12).maxStringLength(4096).maxNumberLength(64).build()).build())
             .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
-    // Resolve only platform resources for structural verification. Never load the archive, Fabric or Minecraft.
-    private static final ClassFile CLASS_FILE = ClassFile.of(ClassFile.ClassHierarchyResolverOption.of(
-            ClassHierarchyResolver.ofResourceParsing(ClassLoader.getPlatformClassLoader())));
+    // Minecraft 26.3 (D134): the register call's first parameter is precisely this interface.
+    // Re-review against the pinned original on a target change (INSPECTION.md). All other types
+    // retain platform-resource lookup only. Never consult the inspected archive or application classpath.
+    private static final ClassHierarchyResolver TARGET_HIERARCHY = ClassHierarchyResolver
+            .of(Set.of(ClassDesc.of("net.minecraft.core.Registry")), Map.of())
+            .orElse(ClassHierarchyResolver.ofResourceParsing(ClassLoader.getPlatformClassLoader()));
+    private static final ClassFile CLASS_FILE = ClassFile.of(ClassFile.ClassHierarchyResolverOption.of(TARGET_HIERARCHY));
     private static final Set<String> META_KEYS = Set.of("schemaVersion", "id", "version", "name", "description",
             "license", "environment", "entrypoints", "depends");
     private static final Set<String> FORBIDDEN_MANIFEST_FIELDS = Set.of("Class-Path", "Main-Class", "Premain-Class",
