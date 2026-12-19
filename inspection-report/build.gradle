@@ -1,1 +1,4 @@
-// E02-C. Shared dependencies and verification are wired in the root build.
+// E02-C. Shared dependencies and conformance wiring remain in the root build.
+tasks.withType(Test).configureEach {
+    maxHeapSize = '256m'
+}
