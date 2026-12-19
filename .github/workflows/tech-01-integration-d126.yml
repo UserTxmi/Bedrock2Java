@@ -1,0 +1,283 @@
+name: TECH-01 D126 generated Fabric projects on Jammy
+
+on:
+  push:
+    branches: ['ci/tech-01-integration-d126']
+
+permissions: {}
+
+jobs:
+  integration:
+    if: >-
+      github.repository == 'UserTxmi/Bedrock2Java' &&
+      github.actor == 'UserTxmi' && github.event.created &&
+      !github.event.deleted && github.run_attempt == 1
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      BASE: 341a36ad1bb246c83429bcca4e02ef14f1eb56ef
+      SOURCE_A: f1f3bd81569df217b52a86488924b0d6a15c6ed9
+      SOURCE_B: fa116df7fdfb2ef325357de69bac20e0cb05573a
+      SOURCE_C: f4da03d517f14aa7b281793851d9c8a78de83f92
+      TRIAL: 33964a17c4c73fdba5ab0fa2d9fbb7ec9e90379f
+    steps:
+      - name: Verify public Git objects, harness and frozen inputs
+        id: sources
+        run: |
+          set -euo pipefail
+          umask 077
+          LAB="${RUNNER_TEMP:?}/d126"
+          mkdir "$LAB"
+          cd "$LAB"
+          test "$(pwd -P)" = "$LAB"
+          test "$(uname -sm)" = 'Linux x86_64'
+          grep -Fxq 'VERSION_ID="22.04"' /etc/os-release
+          test "$(id -u)" -ne 0
+          date -u +%FT%TZ
+          printf 'workflow=%s base=%s A=%s B=%s C=%s trial=%s\n' "$GITHUB_SHA" "$BASE" "$SOURCE_A" "$SOURCE_B" "$SOURCE_C" "$TRIAL"
+          free -m
+          df -Pm .
+          mkdir home tmp tools
+          pybin="${RUNNER_TOOL_CACHE:?}/Python/3.12.16/x64/bin"
+          test -x "$pybin/python3"
+          env -i PATH=/usr/bin:/bin "$pybin/python3" -I -c 'import sys,hashlib,tarfile,ssl,zlib; assert sys.version_info[:3]==(3,12,16) and hasattr(tarfile,"data_filter"); print("Python 3.12.16; zlib",zlib.ZLIB_RUNTIME_VERSION)'
+          export HOME="$LAB/home" PATH=/usr/bin:/bin GIT_TERMINAL_PROMPT=0
+          git init -q objects
+          git -C objects fetch --quiet --no-tags https://github.com/UserTxmi/Bedrock2Java.git \
+            "$BASE" "$SOURCE_A" "$SOURCE_B" "$SOURCE_C" "$TRIAL"
+          test "$(git -C objects rev-parse "$BASE^{tree}")" = d1784007214412655f493694eed457d51e6a54ac
+          test "$(git -C objects rev-parse "$TRIAL^{tree}")" = 2be509d01ba31ce69c5319d76da591d6833e09aa
+          test "$(git -C objects rev-parse "$TRIAL~2")" = "$BASE"
+          for rev in "$SOURCE_A" "$SOURCE_B" "$SOURCE_C"; do
+            git -C objects merge-base --is-ancestor "$BASE" "$rev"
+          done
+          git -C objects worktree add -q --detach "$LAB/trial" "$TRIAL"
+          harness="$LAB/trial/experiments/tech-01/integration"
+          (cd "$harness"; echo '355b1aff3fc2650961ab6354cf8b4da933bc937a85bf80cbf32abc8350ae8482  SHA256SUMS' | sha256sum -c -; sha256sum --quiet -c SHA256SUMS)
+          env -i PATH=/usr/bin:/bin HOME="$LAB/home" TMPDIR="$LAB/tmp" LANG=C.UTF-8 \
+            "$pybin/python3" -I -B "$harness/assemble.py" "$LAB/objects" "$LAB/composition" >assembly.log 2>&1 || { echo 'Assembly or pin check failed'; exit 1; }
+          grep -Fxq 'PASS 120 files; experiments/tech-01 tree aae5e5196819d1ad07f48adfdd61e82e2b96fb73 full tree 1a220b3d2ca80bf37dee084a8a568dd168ff7a05' assembly.log
+          (cd composition/experiments/tech-01/a; sha256sum --quiet -c SHA256SUMS)
+          (cd composition/experiments/tech-01/c/control; sha256sum --quiet -c ../emitter/template.sha256)
+          echo 'D126 verified: harness 18 checksums, frozen inputs, 120 files, A and C templates'
+
+      - name: Check Linux isolation prerequisites without changing host policy
+        id: isolation
+        run: |
+          set -euo pipefail
+          umask 077
+          LAB="${RUNNER_TEMP:?}/d126"
+          cd "$LAB"
+          export PATH=/usr/bin:/bin HOME="$LAB/home"
+          "${RUNNER_TOOL_CACHE:?}/Python/3.12.16/x64/bin/python3" -I -c 'import ctypes,ctypes.util; lib=ctypes.util.find_library("seccomp"); assert lib; ctypes.CDLL(lib); print("libseccomp available")'
+          # Extract only the verified executable in private scratch, without package installation.
+          curl -q -fsSL --proto '=https' --proto-redir '=https' --max-time 90 -o bwrap.deb \
+            'https://archive.ubuntu.com/ubuntu/pool/main/b/bubblewrap/bubblewrap_0.6.1-1ubuntu0.3_amd64.deb'
+          echo '706763714e5d19fc7ab2572a6418506e3a4a5d5960e99309707b58117e6b40cb  bwrap.deb' | sha256sum -c -
+          dpkg-deb --fsys-tarfile bwrap.deb | tar -xOf - ./usr/bin/bwrap > tools/bwrap
+          echo 'bf6cf3d4456665f5d80c14eb79a76e0ce87b39a0883e614a161658b4ec33492c  tools/bwrap' | sha256sum -c -
+          chmod 700 tools/bwrap
+          export PATH="$LAB/tools:/usr/bin:/bin"
+          bwrap --version
+          if [[ -r /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]]; then
+            printf 'host_userns_restriction=%s\n' "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)"
+          fi
+          if ! env -i PATH=/usr/bin:/bin "$(command -v bwrap)" --unshare-user --unshare-pid --unshare-uts --unshare-ipc \
+            --die-with-parent --new-session --cap-drop ALL --ro-bind /usr /usr --ro-bind /lib /lib --ro-bind /lib64 /lib64 \
+            --chdir / -- /usr/bin/true 2>namespace.log; then
+            echo 'BLOCKED: user namespace preflight; no converter fallback'
+            if grep -Eqi 'not permitted|permission denied|disabled' namespace.log; then echo 'Namespace permission denied'; fi
+            exit 1
+          fi
+          echo 'D126 user namespace preflight OK'
+
+      - name: Probe Java UNIX channel independently of the namespace result
+        id: unix
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          LAB="${RUNNER_TEMP:?}/d126"
+          cd "$LAB"
+          export PATH=/usr/bin:/bin HOME="$LAB/home"
+          mkdir b-cache jdk
+          curl -q -fsSL --proto '=https' --proto-redir '=https' --max-time 300 -o b-cache/temurin.tar.gz \
+            'https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz'
+          echo '760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0  b-cache/temurin.tar.gz' | sha256sum -c -
+          tar -xzf b-cache/temurin.tar.gz --strip-components=1 --no-same-owner -C jdk
+          jdk/bin/java -version
+          jdk/bin/javac -version
+          cat > UnixProbe.java <<'JAVA'
+          class UnixProbe {
+              public static void main(String[] args) throws Exception {
+                  try (var channel = java.nio.channels.SocketChannel.open(java.net.StandardProtocolFamily.UNIX)) {
+                      if (!channel.isOpen()) throw new IllegalStateException();
+                      System.out.println("D126 AF_UNIX open OK; no bind or listener");
+                  }
+              }
+          }
+          JAVA
+          env -i HOME="$LAB/home" PATH=/usr/bin:/bin "$LAB/jdk/bin/java" UnixProbe.java
+
+      - name: Rebuild pinned tools and run five conversions and two rejections
+        id: generation
+        if: ${{ success() && steps.isolation.outcome == 'success' && steps.unix.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          LAB="${RUNNER_TEMP:?}/d126"
+          cd "$LAB"
+          pybin="${RUNNER_TOOL_CACHE:?}/Python/3.12.16/x64/bin"
+          harness="$LAB/trial/experiments/tech-01/integration"
+          root="$LAB/composition/experiments/tech-01"
+          clean=(env -i HOME="$LAB/home" LANG=C.UTF-8 TMPDIR="$LAB/tmp" JAVA_HOME="$LAB/jdk" PATH="$LAB/tools:$pybin:$LAB/jdk/bin:/usr/bin:/bin" PYTHONDONTWRITEBYTECODE=1)
+          private_run() {
+            local task=$1 rc=0 hint=unclassified
+            shift
+            "${clean[@]}" "$@" >"$task.log" 2>&1 || rc=$?
+            if (( rc != 0 )); then
+              if grep -Eqi 'IsolationUnavailable|seccomp|bwrap|namespace|socket unexpectedly allowed' "$task.log"; then hint=isolation
+              elif grep -Eqi 'checksum|hash|mismatch|unexpected tool' "$task.log"; then hint=integrity
+              elif grep -Eqi 'HTTPError|URLError|timed out|network' "$task.log"; then hint=dependency
+              elif grep -Eqi 'permission denied|operation not permitted' "$task.log"; then hint=permission
+              elif grep -Eqi 'no space left' "$task.log"; then hint=storage
+              elif grep -Eqi 'unexpected B exit|unexpected successful conversion' "$task.log"; then hint=converter_exit
+              elif grep -Eqi 'emission failed' "$task.log"; then hint=emitter_exit
+              elif grep -Eqi 'ModuleNotFoundError|ImportError' "$task.log"; then hint=python_modules
+              elif grep -Eqi 'compilation failed|compileJava FAILED|cannot find symbol' "$task.log"; then hint=compile_java
+              fi
+              printf 'task=%s exit=%d hint=%s log_sha256=%s\n' "$task" "$rc" "$hint" "$(sha256sum "$task.log" | cut -d' ' -f1)"
+              exit "$rc"
+            fi
+          }
+          private_run converter python3 -I -B "$root/b/build.py" --cache "$LAB/b-cache"
+          private_run emitter sh "$root/c/emitter/build.sh" "$root/c/control" "$LAB/emitter.jar"
+          converter=composition/experiments/tech-01/b/build/libs/converter.jar
+          sha256sum "$converter" emitter.jar
+          echo "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb  $converter" | sha256sum -c -
+          echo 'a3a91872138e463ea3446aa488af08369ff60676a98b9b1a801e11e2926335a8  emitter.jar' | sha256sum -c -
+          private_run crossing python3 -B "$harness/cases.py" --composition "$LAB/composition" --java-home "$LAB/jdk" \
+            --converter "$LAB/$converter" --emitter "$LAB/emitter.jar" --out "$LAB/generation"
+          "$pybin/python3" -I - "$harness" <<'PY'
+          import json, sys
+          from pathlib import Path
+          def read(p):
+              return json.loads(Path(p).read_bytes())
+          ref = read(Path(sys.argv[1]) / 'evidence/cases.json')
+          got = read('generation/generation.json')
+          admitted = read('generation/admissions.json')
+          valid = {'ruby-1','ruby-2','azure-1','azure-2','ruby-stack5'}
+          assert set(ref) == set(got) == valid | {'missing-empty','missing-prior'}
+          assert len(admitted) == 5 and {r['label'] for r in admitted} == valid
+          for key in sorted(ref):
+              row, expected = got[key], ref[key]
+              for obj in (row, expected):
+                  for event in obj['events']:
+                      event.pop('elapsed_s')
+              assert json.dumps(row,sort_keys=True) == json.dumps(expected,sort_keys=True), 'D124 receipt mismatch: ' + key
+              if key in valid:
+                  record = next(r for r in admitted if r['label'] == key)
+                  assert record['project_files_sha256'] == row['project_files_sha256']
+                  print('D126', key, 'B=0 C=0 stack=',row['payload']['maxStackSize'],'project_sha256=',row['project_files_sha256'])
+              else:
+                  print('D126',key,'B=2 TEXTURE-001 C=0_calls Gradle=0_calls unchanged=',row['output_after_sha256'])
+          print('D126 isolated child checks and seven D124 receipts match')
+          PY
+
+      - name: Run audited Loom dispatcher and enforce all build and inspection results
+        if: ${{ success() && steps.generation.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          LAB="${RUNNER_TEMP:?}/d126"
+          cd "$LAB"
+          pybin="${RUNNER_TOOL_CACHE:?}/Python/3.12.16/x64/bin"
+          harness="$LAB/trial/experiments/tech-01/integration"
+          rc=0
+          env -i PATH=/usr/bin:/bin HOME="$LAB/home" TMPDIR="$LAB/tmp" LANG=C.UTF-8 \
+            "$pybin/python3" -I -B "$harness/build_projects.py" --composition "$LAB/composition" \
+            --admissions "$LAB/generation/admissions.json" --jdk "$LAB/jdk" --cache "$LAB/loom-cache" \
+            --work "$LAB/measurements" --evidence "$LAB/results.json" >dispatcher.log 2>&1 || rc=$?
+          printf 'dispatcher_exit=%d log_sha256=%s\n' "$rc" "$(sha256sum dispatcher.log | cut -d' ' -f1)"
+          df -Pm .
+          "$pybin/python3" -I - "$rc" <<'PY'
+          import hashlib, json, re, sys, zipfile
+          from pathlib import Path
+          def digest(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          def hint(path):
+              if not path.is_file():
+                  return 'not_recorded'
+              log = path.read_bytes()
+              for pattern, label in [(b'UnixDomainSocketsSupported|Operation not permitted','host_permissions'),
+                                     (b'No space left|OutOfMemoryError','resources'),
+                                     (b'Could not resolve|Could not download|UnknownHostException|timed out|offline mode','dependency'),
+                                     (b'cannot find symbol','missing_symbol'),(b'incompatible types','incompatible_types'),
+                                     (b'compileJava FAILED|compilation failed','compilation'),
+                                     (b'Wrong, extra or duplicate','jar_entries'),(b'bytecode','bytecode'),
+                                     (b'Texture mismatch|Wrong JSON','assets'),(b'metadata|Dependency mismatch','metadata'),
+                                     (b'guard|template|project content|prior output','guard')]:
+                  if re.search(pattern,log,re.I):
+                      return label
+              return 'unclassified'
+          if sys.argv[1] != '0':
+              print('dispatcher_hint=',hint(Path('dispatcher.log')))
+          def load(p):
+              return json.loads(Path(p).read_bytes())
+          labels = ('ruby-1','azure-1','ruby-stack5','ruby-2','azure-2')
+          phases = ('cold','warm','offline')
+          gen = load('generation/generation.json')
+          rows = load('results.json')['cases']
+          passed = 0
+          groups = {'ruby':set(),'azure':set(),'stack5':set()}
+          for row in rows:
+              key = row['case']
+              assert key in labels and row['template']=='PASS' and set(row['phases'])==set(phases)
+              assert row['project_manifest_sha256']==gen[key]['project_files_sha256']
+              work = Path('measurements') / key
+              for phase in phases:
+                  rec = row['phases'][phase]
+                  check, m = rec['inspection'], rec.get('measurement',{})
+                  status, result = rec['status'], check['status']
+                  assert {status,result} <= {'PASS','FAIL','BLOCKED','UNTESTED'}
+                  print('D126',key,phase,'build='+status,'inspect='+result,end=' ')
+                  if m:
+                      assert m['label']==phase and m==load(work/(phase+'-measure.json'))
+                      assert rec['private_log_sha256']==digest(work/(phase+'-raw.log'))
+                      assert (m['cache_before']['whole_home']['regular_files']==0)==(phase=='cold')
+                      assert ('--offline' in rec['command'].split())==(phase=='offline')
+                      print('exit=%d seconds=%.3f rss_kib=%d' % (m['exit'],m['elapsed_s'],m['sampled_tree_peak_rss_kib'] or 0),end=' ')
+                  if status!='PASS' or result!='PASS':
+                      print('hint='+hint(work/(phase+('-inspection.log' if status=='PASS' else '-raw.log'))))
+                      retained = work/(phase+'-b2j_probe-0.0.1.jar')
+                      if status=='PASS' and retained.is_file() and not retained.is_symlink():
+                          print('D126 retained',key,phase,'bytes=',retained.stat().st_size,'sha256=',digest(retained))
+                          if zipfile.is_zipfile(retained):
+                              with zipfile.ZipFile(retained) as z:
+                                  files = [n for n in z.namelist() if not n.endswith('/')]
+                                  print('D126 inventory',key,phase,'files=',len(files),'unique=',len(set(files)),
+                                        'classes=',sum(n.endswith('.class') for n in files),'metadata=',files.count('fabric.mod.json'),
+                                        'nested=',sum(n.endswith('.jar') for n in files),'assets=',sum(n.startswith('assets/') for n in files))
+                      continue
+                  jar = work/(phase+'-b2j_probe-0.0.1.jar')
+                  assert m['exit']==check['exit']==0 and check['complete_crc_ok'] is True
+                  assert not jar.is_symlink() and jar.is_file() and jar.stat().st_size==check['jar_bytes']>0
+                  sha = digest(jar)
+                  assert sha==check['jar_sha256']
+                  item = gen[key]['payload']
+                  expected = f"{item['id']} stack={item['maxStackSize']} entries=7 bytecode=69 PNG={item['sha256']} JAR={sha} PASS (static)"
+                  assert expected in (work/(phase+'-inspection.log')).read_text().splitlines()
+                  groups['stack5' if key=='ruby-stack5' else key.split('-')[0]].add(sha)
+                  passed += 1
+                  print('bytes=%d jar_sha256=%s' % (jar.stat().st_size,sha))
+          print('D126 verified inspections=%d/15' % passed)
+          if sys.argv[1]!='0' or [r['case'] for r in rows]!=list(labels) or passed!=15:
+              raise SystemExit('Incomplete build/inspection evidence')
+          if any(len(s)!=1 for s in groups.values()) or len(set.union(*groups.values()))!=3:
+              raise SystemExit('Unexpected JAR reproducibility or identity')
+          print('D126 PASS: three distinct reproducible mod hashes; no game launched')
+          PY
+          date -u +%FT%TZ
