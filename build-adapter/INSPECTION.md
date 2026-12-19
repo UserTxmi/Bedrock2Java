@@ -16,7 +16,7 @@ The output constructor knows the expected project paths and must compare its inv
 Inspection compares ZIP32 central records with local record names, extents, methods, lengths and CRC;
 local members are read under actual expansion bounds. Caps: 2 MiB archive, 64 records, 128 KiB/member,
 512 KiB expanded total. The sole permitted class is at most 16 KiB with at most 16 methods and 32 fields.
-Class parsing and static verification use platform resources only, never an archive class loader.
+JDK 25 ClassFile.verify uses platform resources and **one** fixed destination-interface fact: Minecraft 26.3 `net/minecraft/core/Registry`. No archive, game, network or application class loader supplies type metadata. An unknown required destination or invalid stack still fails inspection. See the [D134 provenance, release-review trigger and isolated reversal](../docs/stages/01/sections/C/R4.md).
 JSON uses strict UTF-8, duplicate-key detection, bounded documents and no trailing tokens.
 No nested dependencies, source JAR, services, additional classes, alternate entrypoints or external paths.
 The controlled inventory caps at 64 files, 64 directories, depth 16, 4 MiB/file and 16 MiB total.

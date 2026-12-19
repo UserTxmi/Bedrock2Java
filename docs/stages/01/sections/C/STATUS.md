@@ -1,6 +1,8 @@
 # E01-C status · 2026-12-19 UTC
 
-**Current R3 status:** the installed Backend recognizes only the D132 catalog/layout/recipe attestation. It still checks its own host, pins and containment. Section verification and external-project preparation are not product builds. The five real products, a byte-identical external rebuild and the edited-stack build await a separately authorized capable host. [R3 evidence](R3.md).
+**Current R4 status:** D134 identified a false rejection after a real offline Lima compilation on the preceding revision. The inspector now uses the single reviewed 26.3 interface fact. Synthetic inspectors and receipt-boundary tests prove the correction and its reversal; there is no corrected-revision product receipt yet. [R4 evidence and reviewer results](R4.md).
+
+**Prior R3 status:** the installed Backend recognizes only the D132 catalog/layout/recipe attestation. It still checks its own host, pins and containment. Section verification and external-project preparation are not product builds. The five real products, a byte-identical external rebuild and the edited-stack build await a separately authorized capable host. [R3 evidence](R3.md).
 
 **Historical R2 status:** BC-01/CA-01 and verified original-input preparation are tested. The offline control and product builds remain unexecuted on this host; E01-C is not accepted. See the [R2 evidence matrix and host runbook](R2.md).
 
