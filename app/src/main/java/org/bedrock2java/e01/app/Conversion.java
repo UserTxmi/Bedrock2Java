@@ -77,11 +77,12 @@ final class Conversion {
             reports.write(workspace.root(), report);
             checkCancellation();
             session.publish();
+            err.println("Bedrock2Java: " + status + ". Informe: report.html; datos: report.json; registro: conversion.log.");
             return 0;
         } catch (InterruptedException cancelled) {
             // No final tree may be visible. Keep the interrupt set for the caller.
-            stopped(session, command, "FAILED", findings, evidence, "CANCELLED", 130);
-            throw cancelled;
+            Thread.currentThread().interrupt();
+            return stopped(session, command, "FAILED", findings, evidence, "CANCELLED", 130);
         } catch (IOException | RuntimeException failure) {
             return stopped(session, command, "FAILED", findings, evidence, code(failure), 1);
         }
@@ -117,6 +118,7 @@ final class Conversion {
             for (var f : ready.findings()) {
                 if (f.item() == null || !f.item().equals(plan.item().id()) || f.source() == null ||
                         f.property() == null || !f.property().startsWith("/")) throw new Failure("ANALYSIS-001");
+                if (loss(f) && !f.source().equals(plan.origin().itemSource())) throw new Failure("ANALYSIS-001");
                 if (f.source().equals(plan.origin().itemSource())) traces.add(f.property());
             }
             if (!traces.contains("/minecraft:item/description/identifier") ||
@@ -153,7 +155,13 @@ final class Conversion {
     private int stopped(Session s, Command cmd, String status, List<Finding> findings,
                         List<Evidence> evidence, String code, int exit) {
         String safe = safeCode(code);
-        try { reports.write(s.failureDirectory(), new RunReport(status, cmd.mode(), evidence, findings, Map.of(), Map.of(), null, safe, cmd.offline())); }
+        try {
+            var directory = s.failureDirectory();
+            reports.write(directory, new RunReport(status, cmd.mode(), evidence, findings, Map.of(), Map.of(), null, safe, cmd.offline()));
+            String name = directory.getFileName().toString();
+            if (name.matches("[.]b2j-failure-[a-f0-9-]{36}"))
+                err.println("Informe privado junto al destino solicitado: " + name + "/report.html");
+        }
         catch (IOException | RuntimeException reportUnavailable) { err.println("Informe privado no disponible."); }
         return diagnostic(safe, exit);
     }
