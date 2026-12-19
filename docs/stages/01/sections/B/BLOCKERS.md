@@ -1,4 +1,10 @@
-# BLOCKERS
+# E01-B blockers and limits
 
-| ID | Impact | Attempts | Alternative | Owner | Unblock condition |
-|---|---|---|---|---|---|
+| ID / D108 | Impact and evidence | Owner / recovery |
+|---|---|---|
+| B-LIMIT-01 · **BLOCKED**: reject an arbitrarily large, already-created `Ports.Bytes` **before** any defensive copy | The frozen value has a private array, a copying constructor, and a copying `data()`; no size API. Section B cannot inspect its length non-allocating, even though valid upstream captures must already bound each member. Never pass an arbitrary unbounded prebuilt snapshot on the assumption that B can enforce pre-copy safety. Scope: *before* the copy, not the independently measured post-copy limits. No reflection, alternate contract or weakening was used. | Shared-contract owner/director can consider a constant-time `size()` or bounded accessor in a future revision. A's host-side capture and safe reads are not B evidence. |
+| B-TIME-01 · **UNTESTED**: external wall-time preemption during a blocked JVM, GC pause or prior host capture | B checks a monotonic 30 s deadline and interruption at boundaries; accepted stages have bounded data. A synthetic advancing clock directly exercises the rejecting path. No watchdog/termination, OS guarantee or shared start timestamp is claimed. | Future integrated owner only if commissioned; measure joint capture/analysis deadlines on target systems. |
+| B-ENV-01 · **BLOCKED** on the initial direct Java wrapper fetch; verified fallback **PASS** | The wrapper could not reach the distribution directly in this environment. An allowed HTTPS client downloaded the same official ZIP; SHA-256 matched the frozen properties before seeding the private wrapper cache. Normal, delivery and offline wrapper execution were tested. | None for this scoped run. A fresh disconnected cache cannot provide missing dependencies. |
+| Scope · **UNTESTED** | Windows, arbitrary packs, hostile host manipulation, physical network-disconnection proof, coverage %, full application/renderer/build, game/servers and director acceptance. No Actions or integration run. | Separate scope and director authorization where appropriate. |
+
+The file/directory count, depth, syntax, alias checks run before member extraction. Only bounded declared member families are processed. A checked local copy is made once per member via the public accessor, compared immediately to 64 KiB and counted to 1 MiB; over-budget inputs return no plan. Conditions `65,537` bytes and `17 × 65,536` were exercised without dangerous allocations. No unlimited-input guarantee follows.
