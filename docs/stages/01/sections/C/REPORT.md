@@ -1,5 +1,10 @@
 # E01-C · DOT 03 · editable Fabric generation and production JAR boundary
 
+**Correction round R1 (2026-12-19):** see [current R1 status, D108 matrix and reproduction](R1.md). The real Backend now prepares its bundled, verified raw-input catalog on first connected use, with no seed property. An executable offline Loom image is **not** complete. The prior manual seed instructions below are historical and are not supported on this revision.
+
+## Archived initial E01-C record (prior head `534704a2ac10a1cc4b67d6fb08a09406767621c3`)
+
+
 **Decision:** usable, verified section generation and independent inspection controls; **no E01 installable mod or positive build receipt was produced**. The production backend stops before starting Loom when containment is unavailable. No substituted `javac` build, TECH-01 artifact, fake tool success, source-pack read by the generator, or runtime claim.
 
 ## Frozen scope and reproducible code
