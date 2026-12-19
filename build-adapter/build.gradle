@@ -1,1 +1,30 @@
 // Section-owned. Common wiring is fixed in the root build.
+
+dependencies { implementation project(':fabric') }
+
+tasks.register('cControl', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
+    args 'control'
+    systemProperty 'e01.root', rootDir.absolutePath
+}
+tasks.register('cPlanEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
+    args 'plans'
+    systemProperty 'e01.root', rootDir.absolutePath
+}
+tasks.register('cJdkEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
+    args 'jdk'
+}
+['cControl','cPlanEvidence'].each { task ->
+    tasks.named(task) {
+        def approved = providers.systemProperty('org.bedrock2java.e01.loomSeedSha256')
+        if (approved.isPresent()) systemProperty 'org.bedrock2java.e01.loomSeedSha256', approved.get()
+    }
+}
