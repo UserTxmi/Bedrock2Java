@@ -1,5 +1,8 @@
 # E02-B · Reader evidence
 
+**Current revision:** [R1 – #23 fault classification, before/after, independent review, commands and hashes](R1.md).
+The original section handoff and its measured counts are retained below as historical evidence.
+
 **Scope.** Source inventory only. This section consumes immutable `inspect/v1` Views and emits Inventories; receipt validation, dependency resolution, CLI/report rendering, archive capture and acceptance are not B claims. No source lookup by pack name, no external resolver, no input execution, no new dependency. Frozen base: `e00c435e4c8c9ac47fd0d2ef1002af607599a1b4` (tree `c176b7978f2f1cbd2acf674ad26dc804fc3365d1`). The stage and existing section refs both pointed there before work; no prior section delta or draft.
 
 ## P01 and contract gate
