@@ -51,4 +51,7 @@ if __name__ == "__main__":
         "--select-class", "org.bedrock2java.inspect.ProviderEvidenceTest",
         "--select-class", "org.bedrock2java.inspect.report.IndependentGraphOracleTest",
         "--select-class", "org.bedrock2java.inspect.report.InspectionPortReviewTest",
+        "--select-class", "org.bedrock2java.inspect.ReporterInputBoundaryTest",
+        "--select-class", "org.bedrock2java.inspect.report.ReportRendererTest",
+        "--select-class", "org.bedrock2java.inspect.report.DeclarationMutationTest",
         "--disable-ansi-colors", "--details=summary"])

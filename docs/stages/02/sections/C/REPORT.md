@@ -97,3 +97,72 @@ From the real Reporter on synthesized/known inventories, not from a mocked produ
 | VERSION | 2242/2503/2642 | `5ee87998b2dc46186dbe44da76a7be6e70ffc9453fd79a66014028a7acdc9d18` / `be72c5ae5fd8e40ee467c3f0e768f62cec0271c66da5d02533451fab2e9dbdb9` / `afaf8686fcb9ba709d4210e9930715d2d24cdf7f4b844782387cece88aba330c` |
 | ID-MUTATION | 1909/2241/2376 | `fd7dcbedf9e1eabab99bb8bc9d3229f9f605caab6e2bfe750c572af14660920d` / `904e6083d09be10419d26206359b32fb25d4b7015d2fe7432655b3b7307dd7c7` / `87f5f61930eaf21e8261e297e4e3057ce3cec03dedbc595c01675463bed4fd01` |
 | WRAPPED | 2063/2395/2530 | `59841fc6f3bef1d84b63e75c38b212e3cb5cdaae5fec24ab9e3d3dd85c2b7054` / `b1ece3b41c2c82dd55121175fc4bc16d9bf75dd65adec88d3bec928dbdf41924` / `de574e16666a7121358ee644305c64b3d2be2aabc1c853ebdaed6ffcfe62a9a3` |
+
+## R1 · declaration witnesses and input boundaries
+
+**Scope.** [Verification issue #22](https://github.com/UserTxmi/Bedrock2Java/issues/22), C-side contrast with [#23](https://github.com/UserTxmi/Bedrock2Java/issues/23), same [draft PR #19](https://github.com/UserTxmi/Bedrock2Java/pull/19). On 2026-12-19 from 22:06 UTC the native remote and authenticated repository / PR agreed: push permission, existing `section/02-c` `868bfa31cc993772144c3a8fd3440241a3b9eb35` (tree `d42f2b7d03eef34c0c93ce73dc4b46d1f35f8dd0`), open draft targeting `stage/02` `e00c435e4c8c9ac47fd0d2ef1002af607599a1b4` (tree `c176b7978f2f1cbd2acf674ad26dc804fc3365d1`). The section descended from the frozen base. No workflow files, push/pull-request runs at the starting head, conflicting issue/PR event or unincorporated section progress was found. The second native ref check at 22:13:08Z returned both original SHAs. Only that section ref can advance, non-force against the observed head. The PR identifies the final published commit and tree; this section does not claim acceptance.
+
+**P01 and scope of the oracle.** Reused the real `ServiceLoader` Reporter, immutable inspect/v1 DTOs, `Samples.golden`, independent escape helper and pinned JUnit; no dependency or renderer change. Existing tests checked source/index, resolution and candidate as unrelated substrings. A DEP-MISSING finding alone could satisfy those checks. The strengthened test matches each declaring manifest and numeric index to **one** row, consumes its complete selector, requested version/requirement and resolution, and checks exactly the ordered candidates belonging to that row. It rejects missing/extra/duplicate declarations and orphaned or reassigned candidates. Free text elsewhere is not evidence of that relationship. Both compact common examples with inline candidates, and the actual renderer with following candidate records, pass. No global exact-log template is used; this is a C-side test of the two exercised formats, not a new parser or constraint on consumers. No sibling provider or implementation was consulted.
+
+**Before/after (D108).** In each mutation the Report, machine JSON and diagnostic were retained. Only the human log changed; the fixed HTML envelope was regenerated from that log with the independent contract escape. A rejection below means the test oracle rejected a corrupted representation; the real Reporter emitted the original, not the mutation.
+
+| Criterion tested on the installed Reporter output | Starting oracle | Revised oracle |
+|---|---|---|
+| Intact SOLO/FULL, distinct same-value needs and both shared COMPLETE/ISSUES examples | PASS | PASS |
+| SOLO: remove only the MISSING relation; issue code `DEP-MISSING`, source plus `/dependencies/0`, detail, remedy and JSON stay intact | **FAIL**: mutant accepted; a red test expected AssertionError but none was thrown | **PASS**: mutant rejected; the unmodified original still passes |
+| FULL: separately remove forward MATCH, reverse MATCH, EXTERNAL; remove either of two identical declarations by index | PASS on individual losses probed (already rejected); do not count as newly found gaps | PASS; duplicate the first index in place of another as a same-count control |
+| Drop a candidate; leave its path elsewhere; switch candidates across reciprocal edges | FAIL on the independent before probes | PASS; candidates belong to that declaration, not to the inventory at large |
+| Change UUID/module selector, required version or resolution in both human views only; prefix extensions must not suffice | FAIL on the independent before probes | PASS; unchanged evidence in other rows cannot satisfy the changed field |
+| Real I-BC: 64 ASCII letters in an ordinary component pass / 65 alone exceed the limit; 57/58 letters + `.mcpack!/manifest.json` | PASS; the virtual marker is excluded from the component length, not from the virtual path | PASS; each one-over case raised `LIMIT-001` without a Bundle, then the unchanged valid input still succeeded |
+| Real I-BC: 160/161 Unicode scalars, including 🍋, in pack name, definition ID, module name and requirement | PASS, no changed production behavior needed | PASS in all four separate pairs; valid data echoed identically and isolated excess produced no receipt |
+| `moduleAsHeader()` → CONTRACT-001; RP version 2.0.0 → VERSION; duplicate red/rose → AMBIGUOUS + two PACK-DUPLICATE; disjoint groups | Existing coverage preserved | PASS on real port, including independent graph comparisons |
+
+The I-BC tests hash actual, inert in-memory JSON bytes to construct plausible Inventory receipts. No B was used. The check concerns observable DTO invariants, not parsing source files. Production `inspection-report/src/main` tree `b7a75132a9f013bc4bc4b0326f58329f87069f57` and common `conformance/inspect` tree `a461fcc8399b0e8eb5c408212001c59c6583c5ca` are unchanged from the R1 start. The tested code checkpoint [`b9993e30db00d2d8910393ebc248fbd7ec200c1a`](https://github.com/UserTxmi/Bedrock2Java/commit/b9993e30db00d2d8910393ebc248fbd7ec200c1a) has tree `0813765efec06aa4bc05b72ac6aac7c4122315e2` and section module subtree `ea8951459003b8d9c59aad64877c7f6a309f9ade`. The implementation, limits, diagnostics and exchanges did not change.
+
+### Reproduction and UTC receipts
+
+Linux x64 6.18.64, private tmpfs checkout and cache, 9 visible CPUs, Temurin 25.0.5.1+2, Gradle 9.8.2. JDK archive SHA-256 `760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0`; Gradle distribution `21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607`; wrapper `3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98`. Bootstrap verified all 11 pins cold and offline; this preparation fetched trusted development inputs, **not** evidence of offline delivery by itself. Verify the receipts only after provisioning as in [TOOLS](../../TOOLS.md):
+
+```sh
+python3 gradle/bootstrap.py
+java gradle/HostProbe.java
+./gradlew --no-daemon --version
+python3 gradle/bootstrap.py --offline
+
+./gradlew --offline --no-daemon -Psection=C :inspection-report:inspectBase
+./gradlew --offline --no-daemon -Psection=C -Pdelivery=true --rerun-tasks check
+# Wait for Gradle to exit before using its compiled classes.
+CP="inspection-report/build/classes/java/main:inspection-report/build/classes/java/test:inspection-report/build/resources/main:contracts/build/classes/java/main:$GRADLE_USER_HOME/b2j/*"
+python3 -I docs/stages/02/sections/C/socket_guard.py "$JAVA_HOME/bin/java" "$CP"
+```
+
+To reproduce the red check, use a **disposable detached worktree of the revised tree**, provision its verified ignored wrapper as above, and replace only the test harness there; do not edit the branch or production:
+```sh
+f=inspection-report/src/test/java/org/bedrock2java/inspect/report/ReportRendererTest.java
+git show 868bfa31cc993772144c3a8fd3440241a3b9eb35:"$f" |
+  sed 's/private static void assertProjection/static void assertProjection/' >"$f"
+./gradlew --offline --no-daemon -Psection=C :inspection-report:test --tests '*DeclarationMutationTest.soloMissingDeclarationMustSurviveBesideItsUnchangedIssue'
+```
+The visibility difference exposes the identical old logic to the new same-package test. It must fail because nothing rejected the mutant; the same command on the intact R1 revision must pass.
+
+| UTC on 2026-12-19 | Check | D108 / result |
+|---|---|---|
+| 22:09:21–22:09:22 | HostProbe and pinned wrapper version | PASS; Linux secure directory stream and expected JDK / Gradle |
+| 22:10:33–22:10:40 | Historical oracle, red assertion | FAIL expected: one test, one failure for wrong acceptance, not for a crash or infrastructure issue |
+| 22:10:40–22:10:45 | Frozen base `inspectBase`, separate clean worktree, no C implementation | PASS 7; 1 shared provider-delivery test intentionally skipped |
+| 22:11:25–22:11:31 | Revised mutation + renderer classes | PASS 17/17, including the same SOLO test and both untouched common examples |
+| 22:12:13.953–22:12:20.738 | Section-head `inspectBase`, not the original base probe | PASS 49; 4 intentionally skipped (shared delivery, delivery-only graph and two port-review tests); no failures |
+| 22:12:20.755–22:12:26.823 | Offline forced `-Pdelivery=true --rerun-tasks check` | PASS 54/54 (53 C incl. shared conformance + 1 contracts), zero failures/errors/skips; measured Gradle child peak RSS 533,676 KiB |
+| 22:12:26.853–22:12:28.161 | Post-Gradle filtered JVM `-Xmx256m` | PASS 31/31, zero skips; AF_INET/AF_INET6 creation denied with EACCES, filter inherited; peak RSS 275,108 KiB. Includes 96 seeded graph inputs, escaping, interruption, limits and five unchanged output-fingerprint triples |
+| 22:12:44–22:12:47 | R4's separately compiled independent replay / socket-denied C + shared suite | PASS 53/53, zero skips, same five triples. Separate run, not added to the delivery count |
+
+### Independent reviews and integrity
+
+Three direct workers (configured `gpt-6.2-astra`, reasoning `max`; no recursive or sibling delegation) ran in separate worktrees. Coordinator-observed starts: author/consolidator 22:06:02Z, I-BC author / non-author I-CA R3 reviewer 22:06:21Z, reinforced R4 reviewer 22:06:35Z, with all three observed running at 22:06:36Z. Only the consolidator published. R4 independently checked the I-BC test, controls, real provider and absence of production/contract changes. These are technical reviews, **not GitHub approvals or director acceptance**.
+
+* R3: same independent source and real Reporter before (22:10:09.790–22:10:10.065Z) and after (22:11:41.571–22:11:43.514Z). Five intact controls passed both. Detection improved from 4/12 to 12/12 corruptions. The old checker already detected the three individual FULL losses and an indexed identical-need loss. Log SHA-256 before `d2c4e10a12686214d4e982faacbdf776e4550e0543ae4e93853545313ebeebab`; after `3122aaaea46d52d10a3320233f733547592b81e757351b2c252f85c1a3ebc114`. Independent exact-payload I-BC replay 6/6 at 22:11:03.041–22:11:04.177Z; SHA-256 `166201925219999b7b660dd9408807740ebdc45191d3e0247c8aef3c360fdcd3`.
+* R4: historical probe 22:09:53–55Z and final probe 22:12:44–47Z. Three intact product controls accepted; 13/13 human-view mutations rejected in final. Independently exercised eight I-BC boundary values and four positive literal/index checks (separator punctuation, supplementary Unicode, indices >9). Historical log `cfa6f1819f3d31a3a66627f4920d06494a8e5ea74ef4cd8fc20ac71d78c4b23f`, final `4df864a2839f9c33af115f1c9854c9efa8b6ffaa705b7c7253d8504ba64ae9d7`, post-Gradle 53-test log `b598448c0f00928e6487d0f650fb7027def9b9c82f7bc196e71206017323819b` (all SHA-256).
+* The SOLO omission retained JSON `b9deb460496f836e67e7179695b2d5cb7b01a4de594401e4a386f2fe56ce56d3`. Changed log `184bd96285d5abadc966b17e826103eb3f5e9901ba6cbbb932c4cc1122ea96f0`, escaped HTML `4943dd70e430a2f86fbe86bc7da6aa76fd60542b1faf73bb372d7d682a87ad81`. The unmodified FULL/SOLO/VERSION/ID-MUTATION/WRAPPED fingerprints match the preceding table byte for byte.
+* Historical red-test XML `3b917c4198d7851165d57aca5c3b565dbfebe3a2695e02a062b6b1302c8395c5`; head infrastructure log `50cacd8366c951dfd1409b21e695bf3efdc24fe2bef6faa4e556e2b4cfab9343`; forced delivery log `7d0515fd3525e39540f0c978820cd34071aaff10921651501e881dd64866552d`; targeted post-Gradle log `97140203f5b136d3973cfd886572a62e480d4e04d0d3afc6f5aaa51c06515150`. Logs include run-specific timing; output content fingerprints, not repeated raw log hashes, are the deterministic criterion.
+
+**Limits.** No producer defect, shared-contract discrepancy, or unresolved C blocker was observed. **UNTESTED and outside scope:** A, B, CLI publication or exit behavior, physical source ingestion, real add-ons, Windows and integration. A section-side oracle is not proof of consumer behavior or acceptance of the stage. Neither issue was changed or closed.

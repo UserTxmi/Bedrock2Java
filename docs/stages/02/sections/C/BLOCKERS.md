@@ -10,3 +10,10 @@ No unresolved C1–C4 blocker or shared-contract divergence on the frozen base. 
 | CLI exit/publication, archives, real external add-ons, native Windows and E01/game behavior | UNTESTED | Not C's port. Only direction can authorize the later end-to-end candidate; do not infer full acceptance, conversion or gameplay. |
 
 This module cannot certify source bytes, engine availability, global memory bounds on every JVM or the final installation. No pending workaround, silent fallback or inferred pack name.
+
+## R1 · verification-only
+
+There is no unresolved C-side blocker on [#22](https://github.com/UserTxmi/Bedrock2Java/issues/22). The failing historical criterion was **detection** of a dropped declaration, not loss of data by the producer. The section's production-source tree and shared conformance sources remain identical. No shared contract discrepancy, changed maxima, or B-side conclusion was found in this C-side exercise.
+
+* A first timing wrapper could not start because optional GNU `time` was absent; Gradle did not run in that attempt. Replaced only the external measurement with standard Python's monotonic clock / child resource accounting. Both requested commands then ran, followed by independent socket-denied replay. Nothing was installed globally.
+* Provider and mutations used synthetic, in-memory inventories. No physical read or CLI publication, external add-on, other provider, native Windows, conversion, product campaign or integration was tested or authorized. The filtered JVM proves the selected tests work under denied socket creation/connection/send, not that all environments are certified. Full system-call tracing is not claimed.
