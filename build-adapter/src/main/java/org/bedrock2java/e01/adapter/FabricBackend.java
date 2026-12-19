@@ -20,7 +20,7 @@ public final class FabricBackend implements Backend {
         // This operation is intentionally before platform, Workspace, cache, classpath resources and subprocess access.
         try { FabricProject.validate(plan); }
         catch (IllegalArgumentException e) {
-            return new Failed("PLAN-001","Invalid e01/v1 plan.","Provide a valid typed plan with its original icon.",false);
+            return FailureText.PLAN.failed(false);
         }
         boolean generated = false;
         try {
@@ -39,7 +39,7 @@ public final class FabricBackend implements Backend {
                 return receipt(plan,ws.root(),artifact,original,start,budget);
             } finally { PrivatePaths.removeOwnTemporary(scratch); }
         } catch (BuildStop e) {
-            return new Failed(e.code,e.getMessage(),e.remedy,generated);
+            return e.failed(generated);
         } catch (IOException | UnsupportedOperationException e) {
             // No raw tool output, data, directory names, or environmental values cross the public port.
             throw new IOException("Private E01 workspace or tool I/O failed.");
@@ -98,6 +98,5 @@ public final class FabricBackend implements Backend {
             }
         }
     }
-    static BuildStop jarStop() { return new BuildStop("JAR-001","Production artifact or inventory did not match.",
-            "Inspect the private pinned build output and regenerate the clean project."); }
+    static BuildStop jarStop() { return new BuildStop(FailureText.JAR); }
 }

@@ -1,50 +1,37 @@
 package org.bedrock2java.e01.adapter;
 
 import java.io.IOException;
+import org.bedrock2java.e01.Ports.Failed;
 
-/** Closed operational outcomes. Messages never contain paths, environment, URLs, or child output. */
+/** Internal control flow stays unchanged. Only reviewed, bounded diagnostics cross the public port. */
 final class BuildStop extends IOException {
     final String code;
-    final String remedy;
+    private final FailureText detail;
 
+    BuildStop(FailureText detail) {
+        this(detail.code, detail);
+    }
+
+    // Kept for the two frozen D132 producers. Never retain or expose their raw text.
     BuildStop(String code, String reason, String remedy) {
-        super(reason);
+        this(FailureText.reviewedCodeOrDefault(code), FailureText.fromFrozenProducer(code, reason, remedy));
+    }
+
+    private BuildStop(String code, FailureText detail) {
+        super(detail.reason);
         this.code = code;
-        this.remedy = remedy;
+        this.detail = detail;
     }
 
-    static BuildStop host() {
-        return new BuildStop("HOST-001", "Required private Linux build containment is unavailable.",
-                "Use an authorized Linux host with working user, PID, mount and network namespaces.");
+    Failed failed(boolean generated) {
+        return new Failed(code, detail.reason, detail.remedy, generated);
     }
 
-    static BuildStop cache() {
-        return new BuildStop("CACHE-001", "The verified offline build cache is missing or invalid.",
-                "Use a dedicated private cache and reconnect to provision its bundled verified catalog.");
-    }
-
-    static BuildStop download() {
-        return new BuildStop("CACHE-001", "An official pinned artifact could not be retrieved and verified.",
-                "Check connectivity to the fixed official release sources and retry connected preparation.");
-    }
-
-    static BuildStop incompleteCatalog() {
-        return new BuildStop("CACHE-001", "Verified bootstrap objects are present, but the Loom closure is incomplete.",
-                "Use a release with a reviewed complete runtime catalog and offline cache projection.");
-    }
-
-    static BuildStop unqualified() {
-        return new BuildStop("CACHE-001", "Verified originals prepared; isolated Loom control is not qualified.",
-                "Validate the fixed test-only control on an authorized compatible host before release qualification.");
-    }
-
-    static BuildStop limit() {
-        return new BuildStop("LIMIT-001", "The isolated build exceeded a resource budget.",
-                "Inspect the trusted project and resource budget on an authorized host.");
-    }
-
-    static BuildStop build() {
-        return new BuildStop("BUILD-001", "The pinned isolated build did not produce its expected output.",
-                "Verify the pinned target, reviewed dependency catalog and isolated build configuration.");
-    }
+    static BuildStop host() { return new BuildStop(FailureText.HOST); }
+    static BuildStop cache() { return new BuildStop(FailureText.CACHE); }
+    static BuildStop download() { return new BuildStop(FailureText.DOWNLOAD); }
+    static BuildStop incompleteCatalog() { return new BuildStop(FailureText.CATALOG); }
+    static BuildStop unqualified() { return new BuildStop(FailureText.CONTROL); }
+    static BuildStop limit() { return new BuildStop(FailureText.LIMIT); }
+    static BuildStop build() { return new BuildStop(FailureText.BUILD); }
 }
