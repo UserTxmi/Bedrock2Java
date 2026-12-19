@@ -1,0 +1,105 @@
+producer	branch	observation layer	synthetic witness	regression	example Spanish public field
+StrictJson	JSON_ABSENT	Reader/decoder directly	Call StrictJson.parse directly with null bytes.	ReaderPublicCauseTest.missingJsonAtReaderBoundary	Falta el archivo JSON requerido.
+StrictJson	JSON_SIZE	Reader/decoder directly	Call StrictJson.parse with 65,537 bytes.	ReaderPublicCauseTest.oversizedJsonAtReaderBoundary	El archivo JSON supera el límite de 64 KiB por archivo.
+StrictJson	JSON_BOM	ServiceLoader provider	Prefix the JSON document with U+FEFF.	SpanishFindingsTest/json-bom	El JSON empieza con una marca BOM, que no se admite en UTF-8.
+StrictJson	JSON_SCALARS	ServiceLoader provider	Supply an empty item JSON.	SpanishFindingsTest/json-empty	El JSON está vacío o contiene un sustituto Unicode sin su par.
+StrictJson	JSON_UTF8	ServiceLoader provider	Supply one invalid UTF-8 byte.	SpanishFindingsTest/json-utf8	El JSON contiene una secuencia de bytes que no es UTF-8 válida.
+StrictJson	JSON_SYNTAX	ServiceLoader provider	Supply an incomplete JSON object; also duplicate key and trailing value.	SpanishFindingsTest/json-syntax	El JSON tiene un error de sintaxis, claves repetidas, contenido después del valor principal o más de 32 niveles.
+JsonShape	EXPECTED_OBJECT	ServiceLoader provider	Use an array for minecraft:item.	SpanishFindingsTest/item-object	Se esperaba un objeto JSON en esta propiedad.
+JsonShape	UNKNOWN_PROPERTY	ServiceLoader provider	Add an unsupported component named unknown.	SpanishFindingsTest/item-unknown	e01/v1 no admite esta propiedad.
+JsonShape	MISSING_PROPERTY	ServiceLoader provider	Remove minecraft:display_name.	SpanishFindingsTest/item-required	Falta una propiedad obligatoria.
+JsonShape	EXPECTED_TEXT	ServiceLoader provider	Use a display name consisting of one space.	SpanishFindingsTest/item-blank	Se esperaba una cadena de texto JSON que no estuviera vacía ni contuviera solo espacios.
+JsonShape	EXPECTED_INTEGER	ServiceLoader provider	Set max_stack_size to 65; also exercise 0.	SpanishFindingsTest/item-stack	Se esperaba un número entero JSON dentro del intervalo admitido.
+ManifestReader	PACK_UUID_REPEAT	ServiceLoader provider	Repeat the BP header UUID in the RP header.	SpanishFindingsTest/pack-header-repeat	El UUID de la cabecera del paquete ya está en uso.
+ManifestReader	MODULE_UUID_REPEAT	ServiceLoader provider	Repeat a BP module UUID in the RP module.	SpanishFindingsTest/pack-module-repeat	El UUID del módulo ya está en uso.
+ManifestReader	PACK_DEPENDENCY	ServiceLoader provider	Set the dependency version to [3,0,0].	SpanishFindingsTest/pack-dependency	La dependencia no coincide con el UUID y la versión completa de la cabecera del paquete de recursos.
+ManifestReader	PACK_ABSENT	ServiceLoader provider	Remove the RP manifest.	SpanishFindingsTest/pack-absent	Falta el manifiesto del paquete.
+ManifestReader	MODULE_TYPE	ServiceLoader provider	Set the BP module type to other.	SpanishFindingsTest/pack-kind	El tipo de módulo no está admitido para este paquete.
+ManifestReader	ENGINE_VERSION	ServiceLoader provider	Set min_engine_version to [1,22,0].	SpanishFindingsTest/pack-engine	La versión mínima del motor supera la admitida (1.21.90).
+ManifestReader	ENTRY_COUNT	ServiceLoader provider	Set modules to an empty array.	SpanishFindingsTest/pack-count	La lista debe contener exactamente una entrada.
+ManifestReader	UUID_SHAPE	ServiceLoader provider	Replace the BP header UUID with non-UUID text.	SpanishFindingsTest/pack-uuid	Se esperaba un UUID canónico en minúsculas que no fuera el UUID nulo.
+ManifestReader	VERSION_TRIPLE	ServiceLoader provider	Use a two-element RP header version.	SpanishFindingsTest/pack-triple	La versión debe ser una lista de tres enteros.
+SourceReader	ITEM_COUNT	ServiceLoader provider	Remove the single BP/items/lima.json.	SpanishFindingsTest/item-count	Debe haber exactamente una definición de objeto.
+SourceReader	ITEM_FILENAME	Reader/decoder directly	Call SourceReader with BP/items/UPPER.json.	ReaderPublicCauseTest.invalidFilenameAtReaderBoundary	El nombre del archivo del objeto no está admitido.
+SourceReader	ITEM_VERSION	ServiceLoader provider	Use item format_version 0.	SpanishFindingsTest/item-version	Se esperaba la versión 1.21.90 del formato de objeto.
+SourceReader	ITEM_ID	ServiceLoader provider	Use the reserved namespace minecraft.	SpanishFindingsTest/item-id	El identificador del objeto no es válido o usa un espacio de nombres reservado.
+SourceReader	ITEM_NAME	ServiceLoader provider	Lima display name set to §CLima; run both modes.	SpanishFindingsTest/format-STRICT	El nombre visible no cumple los requisitos de texto sin formato.
+SourceReader	ITEM_ICON	ServiceLoader provider	Use the uppercase texture key UPPER.	SpanishFindingsTest/item-icon	La clave de textura del objeto no es válida.
+SourceReader	ITEM_GLINT	ServiceLoader provider	Set minecraft:glint to integer 44.	SpanishFindingsTest/item-glint-type	El brillo debe indicarse con un valor booleano JSON.
+Assets	ATLAS_ABSENT	ServiceLoader provider	Remove item_texture.json.	SpanishFindingsTest/atlas-absent	Falta el atlas de texturas requerido.
+Assets	ICON_MISSING	ServiceLoader provider	Missing vector: atlas points to an absent PNG (both modes).	SpanishFindingsTest/missing-STRICT	Falta el archivo PNG al que apunta la entrada del atlas.
+Assets	EXTRA_ASSET	ServiceLoader provider	Add a second, unreferenced PNG.	SpanishFindingsTest/asset-extra	El paquete contiene una textura que el objeto no utiliza; e01/v1 no la admite.
+Assets	ATLAS_PACK_NAME	ServiceLoader provider	Use an all-spaces resource_pack_name.	SpanishFindingsTest/atlas-pack-name	El nombre del paquete en el atlas debe ser un texto que no esté vacío ni contenga solo espacios.
+Assets	ATLAS_NAME_TYPE	ServiceLoader provider	Set texture_name to integer 0.	SpanishFindingsTest/atlas-name-type	El nombre del atlas debe ser una cadena de texto.
+Assets	ATLAS_KIND	ServiceLoader provider	Use terrain as texture_name.	SpanishFindingsTest/atlas-kind	Solo se admite el atlas de objetos (atlas.items).
+Assets	ATLAS_MAP	ServiceLoader provider	Use an array for texture_data.	SpanishFindingsTest/atlas-map	Se esperaba un objeto JSON con las entradas del atlas.
+Assets	ATLAS_KEY	ServiceLoader provider	Supply an empty texture_data object.	SpanishFindingsTest/atlas-key	El atlas no contiene la clave de textura que pide el objeto.
+Assets	ATLAS_COUNT	ServiceLoader provider	Add a second atlas entry.	SpanishFindingsTest/atlas-count	El atlas debe contener solo la entrada a la que se refiere el objeto.
+Assets	ATLAS_PATH	ServiceLoader provider	Set textures to invalid (no textures/items/ prefix).	SpanishFindingsTest/atlas-path	La ruta de la textura debe tener la forma textures/items/nombre, sin extensión.
+Assets	ATLAS_RESERVED	ServiceLoader provider	Use textures/items/aux as the reference.	SpanishFindingsTest/atlas-reserved	La referencia del atlas usa un nombre de archivo reservado.
+Assets	ATLAS_OBJECT	ServiceLoader provider	Use an array for the referenced atlas entry.	SpanishFindingsTest/atlas-object	Se esperaba un objeto JSON en el atlas.
+Assets	ATLAS_UNKNOWN	ServiceLoader provider	Add the extra property to the atlas.	SpanishFindingsTest/atlas-unknown	El atlas contiene una propiedad no admitida.
+Assets	ATLAS_FIELD	ServiceLoader provider	Remove the textures property of the referenced entry.	SpanishFindingsTest/atlas-required	Falta una propiedad obligatoria del atlas.
+PngProfile	PNG_SIZE	Reader/decoder directly	Call PngProfile.check directly with 65,537 bytes.	PngPublicCauseTest.oversizedPngAtDecoderBoundary	El PNG supera el límite de 64 KiB por archivo.
+PngProfile	PNG_SIGNATURE	ServiceLoader provider	Eight zero bytes in place of the PNG signature.	SpanishFindingsTest/png-signature	La firma del archivo no corresponde a un PNG.
+PngProfile	PNG_CHUNK_INCOMPLETE	ServiceLoader provider	Keep the signature plus one chunk byte.	SpanishFindingsTest/png-incomplete	Hay un bloque incompleto en el PNG.
+PngProfile	PNG_CHUNK_LENGTH	ServiceLoader provider	Set the first chunk length above available bytes.	SpanishFindingsTest/png-length	La longitud declarada de un bloque excede los bytes disponibles en el PNG.
+PngProfile	PNG_CRC	ServiceLoader provider	Flip a bit only in the IHDR CRC.	SpanishFindingsTest/png-crc	La suma de comprobación CRC de un bloque del PNG no coincide con su contenido.
+PngProfile	PNG_FIRST	ServiceLoader provider	Use IEND as the first chunk.	SpanishFindingsTest/png-first	El primer bloque del PNG debe ser un IHDR de 13 bytes.
+PngProfile	PNG_END	ServiceLoader provider	A valid IHDR and IEND but no IDAT.	SpanishFindingsTest/png-end	El final del PNG no es válido: el IEND tiene datos, falta IDAT o quedan bytes después de IEND.
+PngProfile	PNG_REPEATED_HEADER	ServiceLoader provider	Repeat IHDR immediately after IHDR.	SpanishFindingsTest/png-repeat	El PNG contiene más de un bloque IHDR.
+PngProfile	PNG_CHUNK_UNSUPPORTED	ServiceLoader provider	Add a syntactically valid tEXt chunk.	SpanishFindingsTest/png-unsupported	El PNG contiene un tipo de bloque no admitido por el perfil estático e01/v1.
+PngProfile	PNG_MISSING_END	ServiceLoader provider	Terminate the file after IHDR.	SpanishFindingsTest/png-missing-end	Al PNG le falta el bloque final IEND.
+PngProfile	PNG_HEADER	ServiceLoader provider	Set IHDR width to zero (correct CRC).	SpanishFindingsTest/png-invalid-header	Las dimensiones o la codificación de la cabecera IHDR no son válidas.
+PngProfile	PNG_PROFILE	ServiceLoader provider	Use a 15-pixel wide IHDR (correct CRC).	SpanishFindingsTest/png-profile	Se requiere un PNG estático de 16 × 16 píxeles, RGBA de 8 bits y sin entrelazado.
+PngProfile	PNG_CHUNK_NAME	ServiceLoader provider	Use a digit in the chunk name.	SpanishFindingsTest/png-name	El nombre de un bloque del PNG no es válido.
+PngProfile	PNG_RESERVED_BIT	ServiceLoader provider	Set the reserved bit of the third chunk-name byte.	SpanishFindingsTest/png-reserved-bit	El bit reservado de un nombre de bloque del PNG no es válido.
+PngProfile	PNG_ZLIB_INCOMPLETE	ServiceLoader provider	Remove the final zlib byte from IDAT.	SpanishFindingsTest/png-incomplete-zlib	El flujo de datos zlib del PNG está incompleto o no puede continuar.
+PngProfile	PNG_INFLATED_LENGTH	ServiceLoader provider	Supply three decoded bytes, not sixteen RGBA8 rows.	SpanishFindingsTest/png-rows-size	El tamaño descomprimido no es el esperado o sobran datos comprimidos en el PNG.
+PngProfile	PNG_ZLIB	ServiceLoader provider	Use three zero bytes as the zlib stream.	SpanishFindingsTest/png-zlib	La codificación zlib de los datos del PNG no es válida.
+PngProfile	PNG_FILTER	ServiceLoader provider	Set the first decoded row filter to 5.	SpanishFindingsTest/png-filter	Una fila del PNG indica un filtro no válido.
+SnapshotBoundary	SNAPSHOT_ABSENT	ServiceLoader provider	Supply a null Snapshot.	SpanishFindingsTest/snapshot-absent	No se recibió una captura del paquete.
+SnapshotBoundary	FILE_COUNT	ServiceLoader provider	Supply 33 entries.	SpanishFindingsTest/count	La captura contiene más de 32 archivos.
+SnapshotBoundary	PATH_LENGTH	ServiceLoader provider	Use a 395-character member name.	SpanishFindingsTest/length	Una ruta de entrada supera la longitud permitida para sus componentes y profundidad.
+SnapshotBoundary	EXTRA_FILE	ServiceLoader provider	Add other.json outside the allowed families.	SpanishFindingsTest/extra-file	Hay un archivo no previsto en un paquete de un solo objeto.
+SnapshotBoundary	FILE_SIZE	ServiceLoader provider	Supply a 65,537-byte item file.	SpanishFindingsTest/file-size	Un archivo supera el límite de 64 KiB.
+SnapshotBoundary	TOTAL_SIZE	ServiceLoader provider	Supply 17 supported 65,536-byte members.	SpanishFindingsTest/total	El tamaño total de los archivos supera 1 MiB.
+SnapshotBoundary	PATH_DEPTH	ServiceLoader provider	Supply seven path components.	SpanishFindingsTest/depth	Una ruta tiene más de seis componentes.
+SnapshotBoundary	AMBIGUOUS_NAME	ServiceLoader provider	Add a case-conflicting spelling of the Lima member.	SpanishFindingsTest/ambiguous	Dos nombres de archivo o directorio son ambiguos entre sí.
+SnapshotBoundary	DIRECTORY_COUNT	ServiceLoader provider	Supply 22 groups with three parent directories each.	SpanishFindingsTest/directories	Hay más de 64 directorios padre distintos.
+SnapshotBoundary	PATH_COMPONENT	ServiceLoader provider	Use a filename component containing a space.	SpanishFindingsTest/component	Una parte de la ruta relativa no es válida o tiene un nombre reservado.
+SnapshotBoundary	FILE_TYPE	ServiceLoader provider	Add notes.txt.	SpanishFindingsTest/file-type	El tipo de archivo no está admitido.
+SnapshotBoundary	FILE_EXTENSION	ServiceLoader provider	Use a space inside an unsupported extension.	SpanishFindingsTest/extension	El nombre o la extensión del archivo no son válidos.
+SnapshotBoundary	REPEATED_EXTENSION	ServiceLoader provider	Supply doc.a.json.	SpanishFindingsTest/repeated-extension	La extensión del archivo no es válida o aparece más de una vez.
+Deadline	DEADLINE	Provider (injected clock)	Inject a monotonic clock advancing by 30 s per call.	SpanishFindingsTest/deadline	Se agotó el plazo de análisis o se solicitó su cancelación.
+SectionAnalyzer	MODE_REQUIRED	ServiceLoader provider	Supply a null Mode to the Analyzer.	SpanishFindingsTest/snapshot-mode	No se indicó el modo de conversión.
+PlannerInput	typed-mode	Typed Planner.plan	Supply null Mode to Planner.plan.	SpanishFindingsTest/typed-mode	No se indicó el modo de conversión.
+PlannerInput	typed-missing	Typed Planner.plan	Supply null SourceItem.	SpanishFindingsTest/typed-missing	Falta el objeto en el modelo de origen.
+PlannerInput	typed-path	Typed Planner.plan	Use a non-relative/unrecognized source path.	SpanishFindingsTest/typed-path	La ruta de origen del objeto no es válida.
+PlannerInput	typed-uuid	Typed Planner.plan	Set source pack UUID to nil.	SpanishFindingsTest/typed-uuid	Falta el UUID de la cabecera del paquete de comportamiento o es el UUID nulo.
+PlannerInput	typed-id	Typed Planner.plan	Use an invalid uppercase namespace.	SpanishFindingsTest/typed-id	Falta el identificador del objeto o su formato no está admitido.
+PlannerInput	typed-format-STRICT	Typed Planner.plan	Use §CLima in the direct SourceItem.	SpanishFindingsTest/typed-format-STRICT	El nombre visible no cumple los requisitos de texto sin formato.
+PlannerInput	typed-stack	Typed Planner.plan	Set SourceItem.stack to 65.	SpanishFindingsTest/typed-stack	La cantidad máxima por pila está fuera del intervalo de 1 a 64.
+PlannerInput	typed-key	Typed Planner.plan	Set SourceItem.iconKey to UPPER.	SpanishFindingsTest/typed-key	La clave del icono del objeto no es válida.
+PlannerInput	typed-asset	Typed Planner.plan	Pass a null resolved Asset.	SpanishFindingsTest/typed-asset	El lector del atlas no proporcionó un icono con una ruta válida.
+PlannerInput	typed-no-bytes	Typed Planner.plan	Pass null PNG bytes in the Asset.	SpanishFindingsTest/typed-no-bytes	No se recibieron los bytes del icono.
+PlannerInput	typed-oversize	Typed Planner.plan	Pass 65,537 bytes to the typed asset boundary.	SpanishFindingsTest/typed-oversize	El icono supera el límite de entrada de 64 KiB.
+PlannerInput	typed-digest	Typed Planner.plan	Set the expected SHA-256 to 64 zero digits.	SpanishFindingsTest/typed-digest	El icono está vacío o su huella SHA-256 no coincide con los bytes.
+Planner	EXACT-ID	Provider and typed	Lima, stack 12, no glint (also permissive).	SpanishFindingsTest/lima-STRICT; typed-valid-STRICT	Se conservó el identificador original.
+Planner	EXACT-NAME	Provider and typed	Lima, stack 12, no glint (also permissive).	SpanishFindingsTest/lima-STRICT; typed-valid-STRICT	Se conservó el nombre visible tal como está escrito.
+Planner	EXACT-STACK	Provider and typed	Lima, stack 12, no glint (also permissive).	SpanishFindingsTest/lima-STRICT; typed-valid-STRICT	Se conservó la cantidad máxima por pila.
+Planner	EXACT-ICON	Provider and typed	Lima, stack 12, no glint (also permissive).	SpanishFindingsTest/lima-STRICT; typed-valid-STRICT	Se conservaron sin cambios los bytes del PNG al que apunta el atlas.
+Planner	LOSS-001/STRICT	Provider and typed	Lima with minecraft:glint=true in STRICT.	SpanishFindingsTest/glint-STRICT; typed-glint-STRICT	El objeto no se puede convertir sin perder el brillo.
+Planner	LOSS-001/PERMISSIVE	Provider and typed	Lima with minecraft:glint=true in PERMISSIVE.	SpanishFindingsTest/glint-PERMISSIVE; typed-glint-PERMISSIVE	El objeto convertido no tendrá brillo.
+SectionAnalyzer	remedy/name	Provider	Lima display name set to §CLima; run both modes.	SpanishFindingsTest/format-STRICT	Escribí un nombre en texto sin formato: hasta 80 valores escalares Unicode, no solo espacios y sin controles ni códigos de formato.
+SectionAnalyzer	remedy/stack	Provider	Set max_stack_size to 65; also exercise 0.	SpanishFindingsTest/item-stack	Indicá una cantidad máxima por pila entera, entre 1 y 64.
+SectionAnalyzer	remedy/deadline	Provider (injected clock)	Inject a monotonic clock advancing by 30 s per call.	SpanishFindingsTest/deadline	Volvé a intentar el análisis sin cancelarlo y dentro del plazo de 30 segundos.
+SectionAnalyzer	remedy/no-mode	Provider	Supply a null Mode to the Analyzer.	SpanishFindingsTest/snapshot-mode	Elegí el modo STRICT o PERMISSIVE.
+SectionAnalyzer	remedy/LIMIT-001	Provider	Supply 33 entries.	SpanishFindingsTest/count	Revisá el límite indicado y volvé a intentar el análisis con una entrada que lo respete.
+SectionAnalyzer	remedy/PATH-001	Provider	Use a filename component containing a space.	SpanishFindingsTest/component	Usá nombres relativos válidos y distintos para los archivos y directorios del paquete.
+SectionAnalyzer	remedy/PACK-001	Provider	Replace the BP header UUID with non-UUID text.	SpanishFindingsTest/pack-uuid	Revisá los manifiestos y corregí el campo indicado o la dependencia entre los paquetes.
+SectionAnalyzer	remedy/JSON-001	Provider	Supply an incomplete JSON object; also duplicate key and trailing value.	SpanishFindingsTest/json-syntax	Proporcioná un único valor JSON en UTF-8, sin claves repetidas ni contenido adicional.
+SectionAnalyzer	remedy/TEXTURE-001	Provider	Missing vector: atlas points to an absent PNG (both modes).	SpanishFindingsTest/missing-STRICT	Restaurá el PNG indicado por el atlas.
+SectionAnalyzer	remedy/TEXTURE-002	Provider	Flip a bit only in the IHDR CRC.	SpanishFindingsTest/png-crc	Reemplazá la imagen por un PNG válido que cumpla el perfil e01/v1.
+SectionAnalyzer	remedy/UNSUPPORTED-001	Provider	Use a 15-pixel wide IHDR (correct CRC).	SpanishFindingsTest/png-profile	Retirá o reemplazá la característica no admitida solo si podés prescindir de ella.
+SectionAnalyzer	remedy/default	Provider	Use item format_version 0.	SpanishFindingsTest/item-version	Corregí la propiedad de origen indicada y volvé a intentar la conversión.

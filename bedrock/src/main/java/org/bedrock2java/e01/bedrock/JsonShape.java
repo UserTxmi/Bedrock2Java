@@ -1,0 +1,37 @@
+package org.bedrock2java.e01.bedrock;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.Set;
+
+/** Exact keys: unknown features must not be silently normalized or dropped. */
+record JsonShape(String code, String file, String id) {
+    InputProblem invalid(String pointer, InputCause reason) {
+        return new InputProblem(code, id, file, pointer, reason);
+    }
+    InputProblem unsupported(String pointer, InputCause reason) {
+        return new InputProblem("UNSUPPORTED-001", id, file, pointer, reason);
+    }
+    void object(JsonNode node, String pointer, Set<String> required, Set<String> optional) throws InputProblem {
+        if (!node.isObject()) throw invalid(pointer, InputCause.EXPECTED_OBJECT);
+        for (var entry : node.properties()) {
+            String key = entry.getKey();
+            if (!required.contains(key) && !optional.contains(key)) {
+                throw unsupported(pointer + "/" + escape(key), InputCause.UNKNOWN_PROPERTY);
+            }
+        }
+        for (String key : required.stream().sorted().toList()) {
+            if (!node.has(key)) throw invalid(pointer + "/" + escape(key), InputCause.MISSING_PROPERTY);
+        }
+    }
+    String string(JsonNode node, String pointer) throws InputProblem {
+        if (!node.isTextual() || node.textValue().isBlank()) throw invalid(pointer, InputCause.EXPECTED_TEXT);
+        return node.textValue();
+    }
+    int integer(JsonNode node, String pointer, int min, int max) throws InputProblem {
+        if (!node.isIntegralNumber() || !node.canConvertToInt() || node.intValue()<min || node.intValue()>max) {
+            throw invalid(pointer, InputCause.EXPECTED_INTEGER);
+        }
+        return node.intValue();
+    }
+    static String escape(String value) { return value.replace("~", "~0").replace("/", "~1"); }
+}
