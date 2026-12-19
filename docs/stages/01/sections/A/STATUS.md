@@ -10,3 +10,7 @@ Only the draft [section/01-a → stage/01 (#10)](https://github.com/UserTxmi/Bed
 | A4 · assembly | PASS (section controls) | `b0984537334e3e6fa6bb4bd498281e3867dcd976`, assembled `099d15478d204d95860f4ef9b03037d820516c89` | Application SPI; private installation outside the checkout, synthetic receipts, real launchers/exit codes on Linux, output preservation; two independent reviewers. | No integration action by this section. |
 
 See [REPORT](REPORT.md), [individual evidence](CHECKS.tsv), [fingerprints](FINGERPRINTS.tsv) and [remaining limits](BLOCKERS.md). The reviewed-source and documentation heads have different trees; app and host object IDs in the report identify the actual code.
+
+## R1 · issue #13 (2026-12-19 UTC)
+
+R1 implementation and independent review completed within section A; use the current evidence rather than the historical initial figures above. See [R1: before/after, commands and reviews](R1.md), [individual D108 checks](CHECKS.tsv) and [fingerprints](FINGERPRINTS.tsv). No stage acceptance or integration.

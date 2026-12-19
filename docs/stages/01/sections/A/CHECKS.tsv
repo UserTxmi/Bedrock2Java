@@ -174,3 +174,231 @@ Full production B/C ports	UNTESTED	02:58–03:14	Siblings unavailable by design;
 Game, server and manual acceptance	UNTESTED	02:58–03:14	Not authorized, no run, no release.
 Power-loss / reboot durability	UNTESTED	02:58–03:14	No crash or power manipulation.
 PGP/software signing and system-wide vulnerability audit	UNTESTED	02:58–03:14	Pinned content checks and reviewed-advisory metadata only.
+R1/normal/app/BoundaryTest > goldenPairsAndNegative()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/BoundaryTest > independentPorts()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/BoundaryTest > delivery(Path)	UNTESTED	03:46:29–03:46:45Z	Final frozen section source; conditional skip, not a passed test.
+R1/normal/app/ConversionTest > forwardsModeOfflineAndCoversLossAndLateFailure()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ConversionTest > strictLossAndInterruptNeverPublish()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ConversionTest > usageAndHelpNeverOpenHost()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ConversionTest > missingCallsAnalyzerOnceAndNeverBackend()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ConversionTest > incompleteProviderCannotClaimSuccessfulAnalysis()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ExactFindingsTest > permissiveLossAndStrictRejectionKeepTheirExactTraces()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ExactFindingsTest > rejectsInventedCodeWrongPointerSeverityAndFidelityBeforeBuild()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ExactFindingsTest > swappedCodesDoNotSufficeEvenWhenAllFourPointersArePresent()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ExactFindingsTest > strictSuccessPreservesExactTuplesInThreeReports()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ExactFindingsTest > reportBoundaryDoesNotPromoteMalformedExactTuples()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ExactFindingsTest > renderBoundaryPreservesTheFourLiteralCodesWithoutOrchestration()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/GuidanceR1Test > unavailableLocalInspectionStorageIsNotACorruptedJar()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [1] ANALYSIS, LIMIT-001, análisis	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [2] BUILD, LIMIT-001, compilación	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [3] VERIFICATION, LIMIT-001, verificación	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [4] BUILD, BUILD-001, compilación	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [5] VERIFICATION, JAR-001, recibo	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ProductionApplicationTest > noProductionDoubleIsDiscoverable()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ProductionApplicationTest > validSyntheticReceiptPublishesAndExistingDestinationSurvives()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ReportsTest > rendersStaticLossWithAllMachineFieldsAndMatchingTraces()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ReportsTest > redactLabelledPathsAndExplicitCredentialMarkersInValidStructuredFields()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ReportsTest > protectsPrivacyInEveryProjectionAndNeverPromotesRuntimeEvidence()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ReportsTest > healthySuccessIsDeterministicAndRefusesAnOccupiedReport()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/app/ReportsTest > rejectedMissingAndLateFailureNeverClaimCompilation()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/contracts/PortsTest > snapshotsHaveValueSemantics()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/BoundaryTest > goldenPairsAndNegative()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/BoundaryTest > independentPorts()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/BoundaryTest > delivery(Path)	UNTESTED	03:46:29–03:46:45Z	Final frozen section source; conditional skip, not a passed test.
+R1/normal/host/HostSessionTest > captureRegularsAndPublishPrivately()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > receiptRejectsUnreportedDirectoryAndFileAlias()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > generatedResourceNamesAreNotPortableIntakeNames(String) > [1] other:aux	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > generatedResourceNamesAreNotPortableIntakeNames(String) > [2] aux:marble	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > generatedResourceNamesAreNotPortableIntakeNames(String) > [3] nul:com1	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > outputParentIdentityChangeDoesNotPublish()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsuitableCacheIsNeverFixedOrReused()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > specialFileNotRead()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > verifiedReceiptMustStayUnchanged()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > rootIdentityChangeIsNotAccepted()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > twoWritersExactlyOneCompleteWinner()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > duplicateCaseRejected()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > depthLimit()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > overlapAndExistingDestPreemptUse()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > softAndHardAliasesRejected()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > verificationBudgetsAreNotCorruptReceipts(String) > [1] depth	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > verificationBudgetsAreNotCorruptReceipts(String) > [2] entries	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > verificationBudgetsAreNotCorruptReceipts(String) > [3] total	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > failedAttemptLeavesSeparatePrivateReport()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > fileCountAndDirCount()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > receiptRejectsGrowthInTreeAndBudget()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > deadlineAndInterruption()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [1] CON.json	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [2] nul.PNG	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [3] aux.png	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [4] bad.name.json	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [5] item.json.	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [6] item.json 	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [7] x:y.json	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [8] a\b.png	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [9] evil.js	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > unsupportedNamesRejected(String) > [10] unicode-ñ.json	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/HostSessionTest > byteBudgetInclusiveAndBounded()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/ProcessProbeTest > virtualInputStoreIsNotAuthorized()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/ProcessProbeTest > nativeWindowsFailsBeforeOperatorPaths()	UNTESTED	03:46:29–03:46:45Z	Final frozen section source; conditional skip, not a passed test.
+R1/normal/host/ProcessProbeTest > realIndependentWriters()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/ProcessProbeTest > deniedNativeAccessDoesNotDegrade()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/normal/host/ProcessProbeTest > unsupportedPlatformPrecedesPathChecks_simulatedOnly()	PASS	03:46:29–03:46:45Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/BoundaryTest > goldenPairsAndNegative()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/BoundaryTest > independentPorts()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/BoundaryTest > delivery(Path)	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ConversionTest > forwardsModeOfflineAndCoversLossAndLateFailure()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ConversionTest > strictLossAndInterruptNeverPublish()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ConversionTest > usageAndHelpNeverOpenHost()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ConversionTest > missingCallsAnalyzerOnceAndNeverBackend()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ConversionTest > incompleteProviderCannotClaimSuccessfulAnalysis()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ExactFindingsTest > permissiveLossAndStrictRejectionKeepTheirExactTraces()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ExactFindingsTest > rejectsInventedCodeWrongPointerSeverityAndFidelityBeforeBuild()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ExactFindingsTest > swappedCodesDoNotSufficeEvenWhenAllFourPointersArePresent()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ExactFindingsTest > strictSuccessPreservesExactTuplesInThreeReports()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ExactFindingsTest > reportBoundaryDoesNotPromoteMalformedExactTuples()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ExactFindingsTest > renderBoundaryPreservesTheFourLiteralCodesWithoutOrchestration()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/GuidanceR1Test > unavailableLocalInspectionStorageIsNotACorruptedJar()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [1] ANALYSIS, LIMIT-001, análisis	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [2] BUILD, LIMIT-001, compilación	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [3] VERIFICATION, LIMIT-001, verificación	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [4] BUILD, BUILD-001, compilación	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [5] VERIFICATION, JAR-001, recibo	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ProductionApplicationTest > noProductionDoubleIsDiscoverable()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ProductionApplicationTest > validSyntheticReceiptPublishesAndExistingDestinationSurvives()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ReportsTest > rendersStaticLossWithAllMachineFieldsAndMatchingTraces()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ReportsTest > redactLabelledPathsAndExplicitCredentialMarkersInValidStructuredFields()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ReportsTest > protectsPrivacyInEveryProjectionAndNeverPromotesRuntimeEvidence()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ReportsTest > healthySuccessIsDeterministicAndRefusesAnOccupiedReport()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/app/ReportsTest > rejectedMissingAndLateFailureNeverClaimCompilation()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/contracts/PortsTest > snapshotsHaveValueSemantics()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/BoundaryTest > goldenPairsAndNegative()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/BoundaryTest > independentPorts()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/BoundaryTest > delivery(Path)	UNTESTED	03:46:45–03:47:01Z	Final frozen section source; conditional skip, not a passed test.
+R1/delivery/host/HostSessionTest > captureRegularsAndPublishPrivately()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > receiptRejectsUnreportedDirectoryAndFileAlias()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > generatedResourceNamesAreNotPortableIntakeNames(String) > [1] other:aux	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > generatedResourceNamesAreNotPortableIntakeNames(String) > [2] aux:marble	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > generatedResourceNamesAreNotPortableIntakeNames(String) > [3] nul:com1	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > outputParentIdentityChangeDoesNotPublish()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsuitableCacheIsNeverFixedOrReused()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > specialFileNotRead()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > verifiedReceiptMustStayUnchanged()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > rootIdentityChangeIsNotAccepted()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > twoWritersExactlyOneCompleteWinner()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > duplicateCaseRejected()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > depthLimit()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > overlapAndExistingDestPreemptUse()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > softAndHardAliasesRejected()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > verificationBudgetsAreNotCorruptReceipts(String) > [1] depth	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > verificationBudgetsAreNotCorruptReceipts(String) > [2] entries	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > verificationBudgetsAreNotCorruptReceipts(String) > [3] total	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > failedAttemptLeavesSeparatePrivateReport()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > fileCountAndDirCount()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > receiptRejectsGrowthInTreeAndBudget()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > deadlineAndInterruption()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [1] CON.json	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [2] nul.PNG	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [3] aux.png	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [4] bad.name.json	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [5] item.json.	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [6] item.json 	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [7] x:y.json	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [8] a\b.png	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [9] evil.js	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > unsupportedNamesRejected(String) > [10] unicode-ñ.json	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/HostSessionTest > byteBudgetInclusiveAndBounded()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/ProcessProbeTest > virtualInputStoreIsNotAuthorized()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/ProcessProbeTest > nativeWindowsFailsBeforeOperatorPaths()	UNTESTED	03:46:45–03:47:01Z	Final frozen section source; conditional skip, not a passed test.
+R1/delivery/host/ProcessProbeTest > realIndependentWriters()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/ProcessProbeTest > deniedNativeAccessDoesNotDegrade()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/delivery/host/ProcessProbeTest > unsupportedPlatformPrecedesPathChecks_simulatedOnly()	PASS	03:46:45–03:47:01Z	Final frozen section source; Gradle test actually executed.
+R1/installed/01	PASS	03:47:08Z	production classpath has no fixtures, sibling providers or JUnit
+R1/installed/02	PASS	03:47:09Z	real launcher: help 0, argfile/usage 64, missing providers 1, Java injection variables cleared
+R1/installed/02b	PASS	03:47:09Z	ambiguous trusted providers are not selected
+R1/installed/03	PASS	03:47:10Z	Missing in both modes exits 2, no backend, no destination; private reports
+R1/installed/04	PASS	03:47:11Z	fresh installed conversion verifies every synthetic receipt byte and three reports
+R1/installed/04b	PASS	03:47:11Z	editable project: all four exact properties, mod ID and verified receipt hash
+R1/installed/04c	PASS	03:47:11Z	ordinary input names and real Linux output: other:aux unchanged in project, JAR and report
+R1/installed/05	PASS	03:47:12Z	occupied destination preserves the complete byte manifest, zero additional backend calls
+R1/installed/06	PASS	03:47:13Z	partial backend failure leaves no destination and clean retry succeeds
+R1/installed/07-bad-hash	PASS	03:47:14Z	receipt fails closed
+R1/installed/07-short-receipt	PASS	03:47:14Z	receipt fails closed
+R1/installed/07-unexpected	PASS	03:47:15Z	receipt fails closed
+R1/installed/07-version	PASS	03:47:16Z	receipt fails closed
+R1/installed/07-truncated-jar	PASS	03:47:16Z	receipt fails closed
+R1/installed/07-no-class	PASS	03:47:17Z	receipt fails closed
+R1/installed/07-jar-icon	PASS	03:47:18Z	receipt fails closed
+R1/installed/07-wrapper	PASS	03:47:18Z	receipt fails closed
+R1/installed/07-properties	PASS	03:47:20Z	receipt fails closed
+R1/installed/07-invalid-model	PASS	03:47:20Z	receipt fails closed
+R1/installed/07-empty-jar-dir	PASS	03:47:21Z	receipt fails closed
+R1/installed/07-near-key	PASS	03:47:22Z	receipt fails closed
+R1/installed/07-wrong-id	PASS	03:47:22Z	receipt fails closed
+R1/installed/07-auto-true	PASS	03:47:23Z	receipt fails closed
+R1/installed/07-daemon-true	PASS	03:47:23Z	receipt fails closed
+R1/installed/07-jvmargs-extra	PASS	03:47:24Z	receipt fails closed
+R1/installed/07-duplicate-key	PASS	03:47:25Z	receipt fails closed
+R1/installed/07-decoded-duplicate	PASS	03:47:25Z	receipt fails closed
+R1/installed/07-conflicting-key	PASS	03:47:26Z	receipt fails closed
+R1/installed/07-wrapper-duplicate	PASS	03:47:27Z	receipt fails closed
+R1/installed/07-build-limit	PASS	03:47:28Z	uses actual phase, correct Spanish guidance, no publication
+R1/installed/07-build-limit-early	PASS	03:47:28Z	uses actual phase, correct Spanish guidance, no publication
+R1/installed/07-verification-limit	PASS	03:47:29Z	uses actual phase, correct Spanish guidance, no publication
+R1/installed/07-receipt-property-budget	PASS	03:47:30Z	uses actual phase, correct Spanish guidance, no publication
+R1/installed/07-archive-count-limit	PASS	03:47:30Z	uses actual phase, correct Spanish guidance, no publication
+R1/installed/08	PASS	03:47:31Z	strict loss stops; permissive loss is visible and partial
+R1/installed/09	PASS	03:47:32Z	interrupted backend exits 130; final destination absent
+R1/installed/10	PASS	03:47:35Z	operating-system SIGINT of a live backend exits 130 without publication
+R1/installed/11	PASS	03:47:36Z	two installed writer processes: one complete winner, one OUTPUT-001
+R1/installed/11b	PASS	03:48:06Z	actual 30-second analysis deadline (30.46s), zero backend calls
+R1/installed/12	PASS	03:48:06Z	original distribution unchanged, no incomplete private run directories
+R1/tools	PASS	03:46:28–03:46:28Z	All seven pinned development artifacts verified.
+R1/hostprobe	PASS	03:46:28–03:46:29Z	JDK 25 Linux SecureDirectoryStream observed; not containment by itself.
+R1/offline	PASS	03:47:01–03:47:01Z	Offline bootstrap revalidated the private cache.
+R1/install	PASS	03:47:01–03:47:08Z	Fresh install outside the checkout, before attaching test providers to a disposable copy.
+R1/baseline/receipt-four-properties	FAIL	03:43:08–03:43:22Z	0e05b50: valid synthetic editable receipt rejected, exit 1 JAR-001.
+R1/before/unknown-numbered-code-orchestration	FAIL	03:45:48–03:45:59Z	Intermediate d819446: negative assertion for invented FUTURE-999 failed; subsequently fixed.
+R1/before/unknown-numbered-code-privacy	FAIL	03:45:48–03:45:59Z	Intermediate d819446: direct negative report assertion for invented numbered code failed; subsequently fixed.
+R1/remote-preflight	PASS	03:40:03–03:41:18Z	Connector plus fresh native Git clone: base, exact predecessor, four existing A commits, 41 section-only paths. Draft open, issue #13 open, pull/push reported. Push/PR workflow run counts at predecessor: zero.
+R1/frozen-fixtures	PASS	03:42Z	From repository root: sha256sum -c vectors/SHA256SUMS verified 26/26 example/vector records.
+R1/live-delegation	PASS	03:40:24Z	Coordinator observed three direct workers running; accepted requested gpt-6.2-astra/max, no children. Not independent backend attestation.
+R1/ext4-host-suite	PASS	03:44:14–03:44:16Z	37 host-specific tests passed; one Windows-only skip.
+R1/tmpfs-host-suite	PASS	03:44:11–03:44:14Z	37 host-specific tests passed; one Windows-only skip.
+R1/independent-host-replay	PASS	03:44:49–03:44:59Z	Separate consolidator reran HostSessionTest/ProcessProbeTest; 37 passed and one native Windows skip.
+R1/independent-app-final	PASS	03:46:50–03:46:54Z	Host reviewer on assembled d9776ce: 12/12 independent typed-finding and diagnostic tests passed.
+R1/independent-receipt-variants	PASS	03:47:05–03:47:06Z	Host reviewer: reordered/alternative separators and comment accepted; identical, conflicting and unknown properties rejected, no replacement.
+R1/independent-exact-final-install	PASS	03:47:52–03:48:47Z	Exact reviewer: 40/40 installed controls on d9776ce; 30.50 s analysis without backend; same installation, independent synthetic manifest recorded.
+R1/independent-final-install	PASS	03:47:36–03:48:18Z	Host reviewer: 67 pass / 2 conditional skips; 39 installed controls; installation/output digests identical to consolidator.
+R1/real-capture-deadline	PASS	03:48:35Z	Host reviewer: 30.350 s output-capture budget; LIMIT-001 followed by successful fresh capture with unchanged bytes.
+R1/unsupported-procfs-destination	PASS	03:48:35Z	Host reviewer: safely classified HOST-001, before either provider or output creation.
+R1/btrfs-qualification	BLOCKED	03:44:10Z; 03:47:01Z	No Btrfs mount or kernel filesystem entry, no mount or privilege change. Existing allowlist not expanded.
+R1/btrfs-real-conversion	UNTESTED	03:47:01Z	A real supported Btrfs store is absent; detached fixtures/probing other filesystems are not a Btrfs test.
+R1/windows-qualification	BLOCKED	03:40–03:48Z	Only Linux cloud was authorized and available here; no qualified native Windows adapter.
+R1/windows-native	UNTESTED	03:40–03:48Z	No Windows process, native guard execution, NTFS guarantee or Windows conversion.
+R1/full-game-and-sibling-product	UNTESTED	03:40–03:48Z	No real sibling plugins, Minecraft build/game, license acceptance or integration; all providers used in controls are synthetic.
+R1/power-loss	UNTESTED	03:40–03:48Z	No reboot/power loss or new durability claim.
+R1/baseline/exact/ExactFindingsTest > permissiveLossAndStrictRejectionKeepTheirExactTraces()	FAIL	03:43:37–03:43:48Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/exact/ExactFindingsTest > rejectsInventedCodeWrongPointerSeverityAndFidelityBeforeBuild()	PASS	03:43:37–03:43:48Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/exact/ExactFindingsTest > swappedCodesDoNotSufficeEvenWhenAllFourPointersArePresent()	PASS	03:43:37–03:43:48Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/exact/ExactFindingsTest > strictSuccessPreservesExactTuplesInThreeReports()	FAIL	03:43:37–03:43:48Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/exact/ExactFindingsTest > reportBoundaryDoesNotPromoteMalformedExactTuples()	PASS	03:43:37–03:43:48Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/exact/ExactFindingsTest > renderBoundaryPreservesTheFourLiteralCodesWithoutOrchestration()	FAIL	03:43:37–03:43:48Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/guidance/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [1] ANALYSIS, LIMIT-001, análisis	FAIL	03:43:49–03:43:57Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/guidance/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [2] BUILD, LIMIT-001, compilación	FAIL	03:43:49–03:43:57Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/guidance/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [3] VERIFICATION, LIMIT-001, verificación	FAIL	03:43:49–03:43:57Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/guidance/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [4] BUILD, BUILD-001, compilación	FAIL	03:43:49–03:43:57Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/guidance/GuidanceR1Test > usesActualCallPhaseEvenWithTheSameBudgetCode(String, String, String) > [5] VERIFICATION, JAR-001, recibo	FAIL	03:43:49–03:43:57Z	Original 0e05b50 production with new synthetic controls; historical only.
+R1/baseline/host-id/other:aux	FAIL	03:43:02–03:43:05Z	Ordinary Linux resource name reported JAR-001 at 0e05b50.
+R1/baseline/host-id/aux:marble	FAIL	03:43:02–03:43:05Z	Ordinary Linux resource name reported JAR-001 at 0e05b50.
+R1/baseline/host-id/nul:com1	FAIL	03:43:02–03:43:05Z	Ordinary Linux resource name reported JAR-001 at 0e05b50.
+R1/baseline/host-budget/depth	FAIL	03:43:27–03:43:28Z	Verification budget misreported JAR-001 at 0e05b50.
+R1/baseline/host-budget/entries	FAIL	03:43:27–03:43:28Z	Verification budget misreported JAR-001 at 0e05b50.
+R1/baseline/host-budget/total-bytes	FAIL	03:43:27–03:43:28Z	Verification budget misreported JAR-001 at 0e05b50.
+R1/baseline/host-budget/file-bytes	FAIL	03:43:27–03:43:28Z	Verification budget misreported JAR-001 at 0e05b50.
+R1/timezone-A	PASS	03:50:45Z	Identical install, test control, input and arguments at UTC reproduced primary synthetic manifest.
+R1/timezone-B	PASS	03:50:46Z	Only child timezone changed; America/Argentina/Buenos_Aires reproduced second independent manifest.
+R1/synthetic-cross-timezone-byte-identity	FAIL	03:50:45–03:50:46Z	Synthetic JAR and reports recording its digest differ, 14 of 18 files identical; same-zone comparisons only. Not a production or receipt integrity failure.
+R1/direct-before-strict-ready	FAIL	03:48:16–03:48:27Z	At 0e05b50, strict Ready exited 1/FAILED ANALYSIS-001, no backend; expected SUCCESS.
+R1/direct-before-permissive-ready	FAIL	03:48:16–03:48:27Z	At 0e05b50, permissive Ready with loss exited 1/FAILED ANALYSIS-001, no backend; expected PARTIAL.
+R1/direct-before-strict-rejected	FAIL	03:48:16–03:48:27Z	At 0e05b50, Rejected strict with accompanying exacts exited 1/FAILED ANALYSIS-001, no backend; expected rejection exit 2.
+R1/direct-before-renderer	FAIL	03:48:16–03:48:27Z	All four valid typed codes projected to IO-001 without any backend. Fixed on delivered source.

@@ -63,3 +63,7 @@ P01: reviewed the frozen MIT [Bedrock-Port-Toolkit](https://github.com/UserTxmi/
 A1 remote milestone `038654a19860c77de8d6c761f6be5334a61467ad`; A2/A3 checkpoint `654cad76f9142c6a3e8cb99a8ec8eebe422cec2d`. One writer used authenticated object publication and expected-parent, non-force updates on the existing section branch. Remote Git and the draft PR are independently read back at delivery. The final full SHA/tree are supplied externally because embedding a commit's own ID in its content is circular. Verify at any time: `git ls-remote origin refs/heads/section/01-a refs/heads/stage/01`, then in a fresh clone `git rev-parse HEAD HEAD^{tree} HEAD:app HEAD:host` and `git diff --name-only 047789f..HEAD`. No runtime logs, compiled archives, profiles, credentials or secrets are included in this PR.
 
 [Per-check D108 register](CHECKS.tsv) · [Measured hashes](FINGERPRINTS.tsv) · [Limitations and recovery](BLOCKERS.md). No merge or stage acceptance is requested.
+
+## R1 · issue #13 (2026-12-19 UTC)
+
+The R1 correction supersedes the initial section report for the corrected behaviors and counts; the earlier record is retained for audit. See [R1: before/after, commands and reviews](R1.md), [individual D108 checks](CHECKS.tsv) and [fingerprints](FINGERPRINTS.tsv). No stage acceptance or integration.

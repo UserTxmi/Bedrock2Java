@@ -11,3 +11,9 @@
 | R4-REVIEW | PASS | Reinforced checks added for bounded ZIP iteration, local/central-directory agreement, compiled-class/source correspondence, semantic model/icon links, wrapper properties and final receipt seal. | Rerun the section tests when layout, ZIP metadata, resource schema, filesystem, toolchain or trust assumptions change. |
 
 No outstanding blocker for a **draft section PR**. The rows above preclude unqualified platform, product, or stage acceptance claims.
+
+## R1 · issue #13 (2026-12-19 UTC)
+
+R1 removes the typed-trace, editable-receipt, Linux-reserved-spelling and phase-diagnostic blockers under the tested profile. Native Btrfs and Windows are still not qualified. The issue remains open for its owner. See [R1: before/after, commands and reviews](R1.md), [individual D108 checks](CHECKS.tsv) and [fingerprints](FINGERPRINTS.tsv). No stage acceptance or integration.
+
+**Synthetic hash comparability:** cross-timezone output byte identity FAILS. The private install is unchanged; pin TZ=UTC to compare this test JAR and its digest-bearing reports. Receipt verification still covers the actual bytes. See the two-zone control in [R1](R1.md).
