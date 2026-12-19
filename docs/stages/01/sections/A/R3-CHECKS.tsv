@@ -1,0 +1,26 @@
+criterion	before_R2	after_R3	observation
+ES-A1 inert extra file resource outcome	PASS	PASS	Real strict offline capture: exit 1 / PATH-001 / FAILED, empty evidence and findings, null JAR, no receipt and no publication.
+ES-A2 specific, non-causal PATH-001 operator advice	FAIL	PASS	Old advice discussed host capabilities only. Current advice covers names, .json/.png, unexpected files/directories, links and disjoint roots.
+ES-A3 console/JSON/HTML/log guidance parity	PASS	PASS	All four surfaces fan out one identical message; shared old message was inadequate.
+ES-A4 no operator path, private name or inert contents disclosed	PASS	PASS	No absolute temporary root, private input/output name, fixture filename or file contents appeared in the four projections.
+ES-A5 no Analyzer or Backend after capture failure	PASS	PASS	Positive-control counters record each port entry; plain.txt run added zero and zero.
+ES-A6 input and earlier output preserved	PASS	PASS	Copied input manifest, including plain.txt, and all files of earlier successful destination unchanged; new destination absent.
+ES-A7 ordinary Lima 12 unaffected	PASS	PASS	Strict/--offline exit 0, four exact findings, synthetic verified output. Both port counters advanced once.
+ES-A8 distinct pre-session PATH/HOST advice	FAIL	PASS	Precompiled predecessor failed the new harmless two-code test. Corrected host-specific advice is unchanged; no path names or file-type advice on HOST-001.
+ES-1a secure provider field projection independent of fixture wording	PASS	PASS	Identical new SPI on both production installations: 12 real CLI scenarios compare ten fields per finding against test-only expected values and across reports. Added opaque safe English prose.
+ES-1b representative Lima remedy in the section test fixture	FAIL	PASS	Stock R2 fixture emitted Ninguno.; new test-only fixture emits No hace falta corregir nada. on four INFO/EXACT entries. Both Lima modes exit 0 and call the backend once.
+ES-1c representative Missing remedy in both modes	FAIL	PASS	Old fixture emitted Restaurar PNG.; new fixture emits Restaurá el PNG indicado por el atlas. Correct TEXTURE-001/ERROR/INVALID source and default-icon pointer, exit 2 and zero backend calls in both modes.
+ES-1d strict glint has rejection-only meaning	FAIL	PASS	Old detail view added a loss-of-shine statement on strict rejection. New measured code/fidelity gate: only LOSS-001/ERROR/UNSUPPORTED; 2/REJECTED, no backend and no produced-object loss line.
+ES-1e permissive glint impact from the fixture	FAIL	PASS	Old fixture said Sin brillo. New 0/PARTIAL has four exact findings and LOSS-001/WARNING/PARTIAL; El objeto convertido no tendrá brillo. appears once per projection as impact only. One backend call.
+ES-1f representative offline Failed input and provenance	FAIL	PASS	Old double emitted generic placeholder prose and generated=false; new specified cause/remedy and generated=true yield CACHE-001/1, FAILED with ANALYZED and GENERATED, no mod, one backend call. No invitation to reconnect.
+ES-1g no phrase translation or guidance selection by language	PASS	PASS	Replayed old SPI on both apps: six JSON results byte-identical. English/French controls preserved safe text. Offline/cache advice changes by CLI mode only.
+ES-1h reject deliberately divergent projection	PASS	PASS	The new comparator rejects exactly one altered safe remedy in memory in a copied log on both installs. Independent reader separately changed one HTML field and observed rejection.
+ES-1i pre-existing formatted-name / swapped-pointer controls	PASS	PASS	Both formatted-name modes exit 2/ITEM-001; swapped ID/name exits 1/ANALYSIS-001. No backend in all three.
+SAFE1 privacy and escaping	PASS	PASS	Existing privacy/string escaping/structured marker tests and independent renderer review; ReportPrivacy unchanged.
+SAFE2 receipts, atomicity, timeouts and cancellation	PASS	PASS	Existing 46 installed controls incl. five incomplete receipts, previous output, two writers, real SIGINT 130 and actual 30-second deadline. No security policy changes.
+BUILD1 normal checks	PASS	PASS	Predecessor result recorded in R2 report. R3: 79 passed, 3 conditional skips, 0 failed/error, all 12 requested and transitive tasks executed.
+BUILD2 delivery checks	PASS	PASS	Predecessor result recorded in R2 report. R3: 80 passed, 2 conditional skips, 0 failed/error, all 12 tasks executed; independent rebuild reproduced.
+BUILD3 trusted external install, stock classpath excludes controls	PASS	PASS	Private application/launcher installed outside checkout. Test providers added only to disposable copies. Production manifest checked before/after and reproduced independently.
+ENV1 Windows/Btrfs qualification	BLOCKED	BLOCKED	No qualified native platform/filesystem in this cloud assignment; existing fail-closed policy retained.
+ENV2 native Windows and Btrfs runs	UNTESTED	UNTESTED	No Windows launcher/qualification or native Btrfs conversion executed.
+EXT1 sibling providers, game and release/acceptance	UNTESTED	UNTESTED	Outside this section. Synthetic provider/receipt results are not product or game executions.

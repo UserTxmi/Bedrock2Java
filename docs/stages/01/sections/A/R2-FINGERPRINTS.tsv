@@ -1,0 +1,39 @@
+object	SHA-256	scope
+R2 private bootstrap log	ac8415475a643a5a26f4f8805f9306d529c855525544e4f8ad14982118f4d868	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private vectors log	ae6d0a1711ab25fc3b146194f80c491d62cce3ddac0ae6cd47fe9c909b5bb7c5	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private hostprobe log	351855d836ed3678b25612a082a7d2a976f219a689f1b82c68b09286cfab21fa	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private normal log	2a7fcf330a55c1a7c4059de2952518fb3ac3a4823d996efb2ac5948a9a9effc9	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private delivery log	a35270df4eb37204424bef4c54e2e89cb8f785c8688794434658e0b1c214c940	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private offline-bootstrap log	ac8415475a643a5a26f4f8805f9306d529c855525544e4f8ad14982118f4d868	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private install log	d866c1a1631e3e06be40321c9eb259e593b5576c6b72148190ef0195794563dc	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private help log	07531e1aeabc870fa46d8a65ccd2459825b983116137663bcbc5d5ad133ffc7a	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private findings log	8522c77d0c34e58e81173799896603d01304f22b39fab93a354c2ed423891216	Raw private command output, including UTC/Gradle measurements where emitted.
+R2 private installed log	4d42c7bf8eaa38654b70c8826a83c2bade20274bb986d1e6cb5edb3ca43f1485	Raw private command output, including UTC/Gradle measurements where emitted.
+install/bin/bedrock2java	bdff5032736630fa881a26fd0f63afb455bc241e01e8e15fff56727950d4664a	Original private production installation. No binary distributed.
+install/bin/bedrock2java.ps1	f25e1a6277686adb14a0080206234b3be2c05f7ef5df681a9ac8307c582bc2de	Original private production installation. No binary distributed.
+install/lib/app.jar	3bad3f79b528674a543033ba0e71caff65926ed6ebec1233f7178920e7549190	Original private production installation. No binary distributed.
+install/lib/contracts.jar	268e0a4cafe21beb25eca755b765449e8daa42737ab4fbe14fcf3983d205cfc4	Original private production installation. No binary distributed.
+install/lib/host.jar	7acc42ebe6420f802e7be566c45475accb4b4955b90de1f84867d774f7379aa7	Original private production installation. No binary distributed.
+install/lib/jackson-annotations-2.23.jar	e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c	Original private production installation. No binary distributed.
+install/lib/jackson-core-2.23.1.jar	1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2	Original private production installation. No binary distributed.
+install/lib/jackson-databind-2.23.1.jar	cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14	Original private production installation. No binary distributed.
+install/manifest	3f0122ac16b48d78fce9ddb6659c01d272151a00b527e5801c481b288d8b73dd	SHA-256 of sorted UTF-8 SHA256, two spaces, slash-relative path and LF.
+separate test SPI	588b19b89bf3d58b7dd3b39c1a5d0c14405a8aae14cb352d0a73311b5428199b	Test fixture only, never added to the original install.
+synthetic Lima complete output	f37f27d0ef6a6c64d06139a95d918f9ca2e4978078d71040f187611738ad3e9d	Fresh private successful output; pinned TZ=UTC, see manifest definition above.
+earlier installed doubles matrix	ce2a9c2a1ab67acda82a37c81957fbcebe2c143e981d84aa4522577fbd55d8eb	Benign issued-contract comparisons on ea7e624; failures due to old missing fixture branches are not production outcomes.
+Temurin 25.0.5.1+2 Linux x64	760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0	Official isolated archive downloaded and checked.
+Gradle 9.8.2 bin ZIP	21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607	Wrapper verifies the pinned official distribution.
+R2 independent final delivery log	d72e76d41ae24343c9588e76063641f8033bf71d460e1f556611e7b53bba7b91	Independent all-tasks rerun.
+R2 independent 17-case observations	8014d05530af3dbecb974bae424331e1a2acabc50fb9b721acceccd9956ff1c4	Separate reader-only output oracle.
+R2 independent findings matrix	372e5a6fb8b782ddebfd6128988cfd8b79dd046c308918c76793200184c663ba	11 installed contract checks on final tree.
+R2 third-reader installed matrix	20f4ca400dde80dc8c8e5e5df606a0446d6088fbcbf51efb5863290eb6a22c6b	Independent final installation, 11 scenario CLI replay.
+R2 third-reader CA inventory isolation	3aef1d5118657463da8768f990f2a877244be1904da7bcf9d497fc69cf3bc864	Independent private source of the observations.
+R2 third-reader CA observation	04ab082390c7130752213f43e14cc3ebd06b2380b0099c5761ba9a49806bb877	Independent corrected installed receipt/retention checks.
+Prior app with new, otherwise identical fixture SPI	a35cc8099d37ad2ed88fb89a220d1f262848eddd409a822e03b9b2b20bcc89d8	Nine projection cases pass; both cache-guidance cases fail. No old receipt-missing case was run.
+Prior cache diagnostic comparison	075d506ad0bda082ed61f90226021ea1bcd5c470c83b93d75a8be499af3ddd78	Both flags on the earlier app.
+prior Receipts.java	645ce28ce22e742c3da0e4ac59743c81374e13dd4ab7d9e975a74e10c9e0062e	Static source bytes on ea7e624.
+R3 private intermediate observer	e86e14edda4316fb93b8e5b49c86b572b8e4b10b6c8c887f0d0150242a9dcb4b	Independent read-only observer for scratch installed controls, CA intermediate.
+R3 intermediate observation evidence	d8d8024dbe094b138e49347f461c356cbd8a6ef4ba6bf8d9c389b774e151ef11	Separate private run.
+R4 decoded-properties oracle	367f3d9c378739df6bf0462223931c0c5265e6b0ecbc366a825551db98217c00	Independent scratch validation on the corrected code.
+R2 independent final 46-control installed log	9d912bc0ae8cd19b8fda5bd18a850d82712a31ed508d64f249c3877e5d9313b3	Normal foreground signals, deadline and recovery, ruling out ignored inherited shell signals.
+R2 final five rejected report.json	619ff72cb727f09eca0fa4d0bd633bfac6541cb489bedf8d4a20301138b08ddc	Same sanitized failure report in five independent readbacks.
