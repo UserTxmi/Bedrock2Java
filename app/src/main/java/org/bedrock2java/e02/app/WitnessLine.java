@@ -15,8 +15,14 @@ final class WitnessLine {
     private final int first, end;
     private final DependencyWitnesses.Checkpoint time;
     private final BitSet reserved;
+    private final Span[] displays;
 
     WitnessLine(String text, int first, int end, BitSet reserved, DependencyWitnesses.Checkpoint time) {
+        this(text, first, end, reserved, null, time);
+    }
+
+    WitnessLine(String text, int first, int end, BitSet reserved, Span[] displays, DependencyWitnesses.Checkpoint time) {
+        this.displays = displays;
         this.text = text;
         this.first = first;
         this.end = end;
@@ -31,7 +37,9 @@ final class WitnessLine {
 
     boolean available(Span s) {
         int p = reserved.nextSetBit(s.from);
-        return p < 0 || p >= s.to;
+        if (p >= 0 && p < s.to) return false;
+        if (displays != null) for (var display : displays) if (s.overlaps(display)) return false;
+        return true;
     }
 
     private boolean withinLiteral(Span s, String literal) {
@@ -92,6 +100,13 @@ final class WitnessLine {
         if (independent != null) return independent;
         if (contextual == null || withinLiteral(new Span(contextFrom, contextTo), name)) return slots.group();
         return contextual;
+    }
+
+    /** A detached address before the four mandatory roles may belong to this observation.
+     * Keep it with its window rather than donating it to a preceding mention. */
+    int supportStart(int start, int firstRole) {
+        int p = text.indexOf(POINTER, start, firstRole);
+        return p < 0 ? firstRole : p;
     }
 
     record SourceSlots(int offset, int count, BitSet group) {

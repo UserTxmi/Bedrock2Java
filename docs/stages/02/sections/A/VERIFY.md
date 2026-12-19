@@ -1,3 +1,43 @@
+# Reproduce the A4 R3 checks
+
+Use the private non-root Linux capsule in the runbook below. Start from the frozen baseline for the comparison or from the reviewed R3 section for the final gates. Use a new clean source export, a verified private development cache and an empty external installation parent. Do not mount profiles or credentials. Do not enable network for tested code. Before both gates confirm that examples and the JVM temporary root are on qualified stores.
+
+```sh
+python3 gradle/bootstrap.py --offline
+java gradle/HostProbe.java
+./gradlew --offline --no-daemon --version
+./gradlew --offline --no-daemon -Psection=A :app:inspectBase
+./gradlew --offline --no-daemon -Psection=A -Pdelivery=true --rerun-tasks check
+./gradlew --offline --no-daemon -Psection=A :app:installPrivate :app:packageInspectTestProviders \
+    :app:packageTestProviders "-PinstallDir=$NEW_PARENT/tool"
+```
+
+The full gate includes `R3NameBindingTest` (11 intact, 12 independently incomplete visible projections) and `R3AssignmentBudgetTest` (six positive, cancellation, expiry and assignment controls). They reuse R2RoleSamples and Samples; the expected bytes are made *before* Command is invoked. To replay only these classes on **corrected** code:
+
+```sh
+./gradlew --offline --no-daemon -Psection=A -Pdelivery=true :app:test --rerun-tasks \
+    --tests '*R3NameBindingTest' --tests '*R3AssignmentBudgetTest'
+```
+
+For the historical comparison, overlay only the R3 test controls in a fresh, pinned R2 checkout, never R3 production classes. Run only `R3NameBindingTest.intact` or the default two intact launcher cases. Do not run the incomplete-input controls on the preceding implementation.
+
+**Detached stock launcher.** Package just the temporary synthetic ports and the two fixture families outside the distribution. Use the detached, no-route, unprivileged bwrap invocation below with the read-only production destination at `/tool`. The private control directory at `/controls` contains *only* the script and its separate synthetic JAR. Its `run` makes a disposable copy of the installation for the injected ports, snapshots all inputs, and invokes `/tmp/.../tool/bin/bedrock2java inspect --input INPUT --output NEW` from outside the checkout. There is one Reader and one Reporter marker per case.
+
+```sh
+# Build namespace only (after the full gate); private staging outside the production destination:
+cp app/tests/inspect_r3_names.py "$CONTROLS/"
+python3 -B app/tests/inspect_r3_names.py pack app/build/classes/java/test "$CONTROLS/roles.jar"
+# In the detached capsule, first line for the legitimate baseline; second on the corrected tree only:
+python3 -B /controls/inspect_r3_names.py run /tool /controls/roles.jar
+python3 -B /controls/inspect_r3_names.py run /tool /controls/roles.jar --corrected
+```
+
+Verify the exact 12 production entries against [INSTALLED.SHA256](INSTALLED.SHA256) before and after. Keep fixture binaries separate. For independent process controls and the frozen E01/inspect suite, use the four section commands in the historical runbook below; use a foreground shell so real SIGINT is observable. [Measurements](REPORT.md) · [hashes](R3-FINGERPRINTS.tsv).
+
+---
+
+## Historical R2 and earlier section records
+
 # E02-A · reproduce A4 R2
 
 Use the private non-root Linux x64 setup below. Provision the exact pinned tools, then disconnect external routes. Keep the wrapper and Gradle cache outside the published changes; use a new exported source and a new external installation each time.

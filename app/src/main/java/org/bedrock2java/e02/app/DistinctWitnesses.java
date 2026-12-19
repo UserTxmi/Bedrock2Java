@@ -23,6 +23,7 @@ final class DistinctWitnesses {
         queue = new int[count];
     }
 
+    int capacity() { return owners.length; }
     boolean complete() { return assigned == owners.length; }
 
     void offer(BitSet options, DependencyWitnesses.Checkpoint time) throws Fault, InterruptedException {

@@ -3,6 +3,8 @@ package org.bedrock2java.e02.app;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 import static org.bedrock2java.e02.app.InventoryReceipt.require;
@@ -16,10 +18,15 @@ final class DependencyWitnesses {
     record Key(String selector, String version, Resolution label) {
         String field(int role) { return role == 0 ? selector : role == 1 ? version : label.name(); }
     }
-    private record Source(String path, String name, int offset, int count, Map<Key, BitSet> needs) {}
+    private record Source(Pack pack, int offset, int count, Map<Key, BitSet> needs) {
+        String path() { return pack.manifest(); }
+        String name() { return pack.name(); }
+    }
     private static final int[][] ORDERS = {{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
     private final List<Source> sources = new ArrayList<>();
     private final List<Issue> issues;
+    private final Set<String> candidates = new LinkedHashSet<>();
+    private final Set<DisplayWitnesses.Literal> markers = new LinkedHashSet<>();
     @FunctionalInterface
     interface Checkpoint { void check() throws InterruptedException, Fault; }
     private final Checkpoint time;
@@ -39,34 +46,53 @@ final class DependencyWitnesses {
             Map<Key, BitSet> needs = new LinkedHashMap<>();
             for (var n : pack.dependencies()) {
                 var e = report.edges().get(offset++);
+                candidates.addAll(e.candidates());
                 var k = n.version() == null ? new Key(n.module(), n.requirement(), e.resolution())
                         : new Key(n.uuid(), VisibleReceipt.version(n.version()), e.resolution());
                 shortest = Math.min(shortest, Math.max(pack.manifest().length(), k.selector().length()));
                 needs.computeIfAbsent(k, unused -> new BitSet()).set(offset - 1);
             }
             int count = pack.dependencies().size();
-            if (count != 0) sources.add(new Source(pack.manifest(), pack.name(), offset - count, count, needs));
+            sources.add(new Source(pack, offset - count, count, needs));
+            if (count == 0) continue;
+            markers.add(new DisplayWitnesses.Literal(pack.manifest(), Kind.PATH));
+            for (var k : needs.keySet()) for (int i = 0; i < 3; i++)
+                markers.add(new DisplayWitnesses.Literal(k.field(i), i == 2 ? Kind.LABEL : Kind.VALUE));
         }
         witnesses = new DistinctWitnesses(offset);
     }
 
     void verify(String log) throws InterruptedException, Fault {
-        var diagnostics = DiagnosticSpans.reserve(issues, log, time);
+        var layouts = new DisplayLayouts();
+        var occupied = DiagnosticSpans.reserve(issues, log, time);
+        for (var src : sources) {
+            time.check();
+            // A display owned by one pack can also contain evidence for a different pack.
+            if (markers.stream().anyMatch(m -> src.name().contains(m.value()))) {
+                var display = new DisplayWitnesses(src.pack(), candidates.contains(src.path()), markers, time);
+                display.reserve(log, occupied, layouts, (line, lo, hi) -> {
+                    var proof = new Choices(hi);
+                    locate(line, lo, src, proof);
+                    return !proof.options.isEmpty();
+                });
+            }
+        }
         for (int first = 0; !witnesses.complete() && first < log.length();) {
             time.check();
-            int end = log.indexOf('\n', first); // The enclosing receipt already checked the LF terminator.
+            int end = log.indexOf('\n', first);
             require(end >= 0);
             if (end - first >= shortest) {
-                var line = new WitnessLine(log, first, end, diagnostics, time);
-                for (int start = first; start < end && !witnesses.complete();) {
-                    var next = new Choices();
-                    for (var source : sources) {
-                        time.check();
-                        locate(line, start, source, next);
+                var alternatives = layouts.forRow(first);
+                if (alternatives.isEmpty())
+                    assign(new WitnessLine(log, first, end, occupied, time), first, end, null);
+                else {
+                    List<BitSet> plan = new ArrayList<>();
+                    for (var held : alternatives) {
+                        List<BitSet> attempt = new ArrayList<>();
+                        assign(new WitnessLine(log, first, end, occupied, held, time), first, end, attempt);
+                        plan = DisplayLayouts.combine(plan, attempt);
                     }
-                    if (next.options.isEmpty()) break;
-                    witnesses.offer(next.options, time);
-                    start = next.end; // A second declaration cannot reuse these characters.
+                    for (var observation : plan) witnesses.offer(observation, time);
                 }
             }
             first = end + 1;
@@ -74,15 +100,46 @@ final class DependencyWitnesses {
         require(witnesses.complete());
     }
 
-    /** Try each occurrence that could still finish an earliest witness; neither first nor last
-     * appearance identifies provenance. An index belongs to its own source occurrence. */
+    /** Every feasible slot in an independent observation goes to the augmenting matcher.
+     * The earliest finish helps find a *second disjoint observation*, not select a slot.
+     * When there really are two mentions on a physical line, enlarge the first window
+     * up to the second one's support and recompute its alternatives inside that window. */
+    private void assign(WitnessLine line, int start, int end, List<BitSet> plan) throws InterruptedException, Fault {
+        while (start < end && !witnesses.complete() && (plan == null || plan.size() < witnesses.capacity())) {
+            var all = choices(line, start, end);
+            if (all.options.isEmpty()) return;
+            if (end - all.earliestEnd < shortest) { offer(all.options, plan); return; }
+            var suffix = choices(line, all.earliestEnd, end);
+            if (suffix.options.isEmpty()) { offer(all.options, plan); return; }
+            int split = suffix.supportStart;
+            var first = choices(line, start, split);
+            offer(first.options, plan);
+            start = split;
+        }
+    }
+
+    private void offer(BitSet observation, List<BitSet> plan) throws Fault, InterruptedException {
+        if (plan == null) witnesses.offer(observation, time); else plan.add(observation);
+    }
+
+    private Choices choices(WitnessLine line, int start, int end) throws InterruptedException, Fault {
+        var any = new Choices(end);
+        for (var src : sources) {
+            time.check();
+            locate(line, start, src, any);
+        }
+        return any;
+    }
+
     private void locate(WitnessLine line, int start, Source src, Choices next) throws InterruptedException, Fault {
-        for (int at = start; at < next.end;) {
-            var path = line.find(src.path, at, Kind.PATH);
-            if (path == null || path.from() >= next.end) break;
+        if (src.count == 0) return;
+        for (int at = start; at < next.limit;) {
+            var path = line.find(src.path(), at, Kind.PATH);
+            if (path == null || path.to() > next.limit) break;
             at = path.from() + 1;
             var location = line.location(path);
-            if (location.index() >= src.count || !line.available(location.span())) continue;
+            if (location.index() >= src.count || location.span().to() > next.limit
+                    || !line.available(location.span())) continue;
             bind(line, start, src, location, next);
         }
     }
@@ -97,12 +154,17 @@ final class DependencyWitnesses {
     }
 
     private static final class Choices {
-        int end = Integer.MAX_VALUE;
+        final int limit;
         final BitSet options = new BitSet();
-        void grant(int finish, int slot, BitSet group) {
-            if (finish > end) return;
-            if (finish < end) { options.clear(); end = finish; }
+        int earliestEnd = Integer.MAX_VALUE;
+        int supportStart;
+        Choices(int limit) { this.limit = limit; }
+        void grant(int begin, int finish, int slot, BitSet group) {
             if (slot < 0) options.or(group); else options.set(slot);
+            if (finish < earliestEnd || finish == earliestEnd && begin > supportStart) {
+                earliestEnd = finish;
+                supportStart = begin;
+            }
         }
     }
 
@@ -133,9 +195,9 @@ final class DependencyWitnesses {
 
         private Span find(int role, int pos) throws Fault, InterruptedException {
             String value = key.field(role);
-            while (pos < next.end) {
+            while (pos < next.limit) {
                 var s = line.find(value, pos, role == 2 ? Kind.LABEL : Kind.VALUE);
-                if (s == null || s.to() > next.end) return null;
+                if (s == null || s.to() > next.limit) return null;
                 if (!s.overlaps(origin.span())) return s;
                 pos = s.from() + 1;
             }
@@ -143,15 +205,15 @@ final class DependencyWitnesses {
         }
 
         private void complete(Span[] fields) throws Fault, InterruptedException {
-            int finish = origin.span().to();
-            for (var s : fields) finish = Math.max(finish, s.to());
+            int begin = origin.span().from(), finish = origin.span().to();
+            for (var s : fields) { begin = Math.min(begin, s.from()); finish = Math.max(finish, s.to()); }
             int index = origin.index();
             if (index >= 0) {
-                next.grant(finish, src.offset + index, group);
+                next.grant(begin, finish, src.offset + index, group);
             } else {
                 var slots = new SourceSlots(src.offset, src.count, group);
-                var eligible = line.detached(start, finish, slots, src.name, fields);
-                if (!eligible.isEmpty()) next.grant(finish, -1, eligible);
+                var eligible = line.detached(start, finish, slots, src.name(), fields);
+                if (!eligible.isEmpty()) next.grant(line.supportStart(start, begin), finish, -1, eligible);
             }
         }
     }

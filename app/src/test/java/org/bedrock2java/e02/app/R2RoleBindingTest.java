@@ -91,6 +91,10 @@ class R2RoleBindingTest {
     }
 
     private void command(R2RoleSamples.Sample fixture, Bundle answer, int exit) throws Exception {
+        commandAt(root, fixture, answer, exit);
+    }
+
+    static void commandAt(Path root, R2RoleSamples.Sample fixture, Bundle answer, int exit) throws Exception {
         Path input = root.resolve("input"), output = root.resolve("result");
         copy(fixture.source(), input);
         Files.writeString(Files.createDirectory(root.resolve("previous")).resolve("keep"), "old result\n");

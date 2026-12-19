@@ -78,17 +78,17 @@ final class R2RoleSamples {
                 "Incluí el paquete con el UUID de cabecera y la versión indicados y repetí la inspección."))
                 : List.<Issue>of();
         var report = new Report(expected, base.report().status(), base.report().edges(), issues);
-        return written(v, new View(inv.schema(), inv.layout(), payloads), report);
+        return written(v.solo, v.separator, v.field == Field.NAME ? 0 : 1,
+                new View(inv.schema(), inv.layout(), payloads), report);
     }
 
-    private static Sample written(Vector v, View view, Report report) throws Exception {
+    static Sample written(boolean solo, String sep, int focusIndex, View view, Report report) throws Exception {
         var inv = report.inventory();
         int definitions = inv.files().stream().mapToInt(f -> f.definitions().size()).sum();
         var s = new StringBuilder("Inspección Bedrock · inspect/v1 · DIRECTORY · ").append(report.status())
                 .append("\nInventario, no conversión. Paquetes: ").append(inv.packs().size())
                 .append(", archivos: ").append(inv.files().size()).append(", definiciones: ").append(definitions)
                 .append('\n');
-        String sep = v.separator;
         for (var i : report.issues()) s.append("  ").append(String.join(sep, i.code(), i.source() + i.pointer(),
                 i.detail() + " Acción: " + i.remedy())).append('\n');
         String focus = "";
@@ -107,7 +107,7 @@ final class R2RoleSamples {
                         n.version() == null ? "requisito " + n.requirement() : "versión requerida " + version(n.version()),
                         label(edge.resolution()));
                 s.append(line).append('\n');
-                if (BLUE.equals(pack.manifest()) && edge.index() == (v.field == Field.NAME ? 0 : 1)) focus = line;
+                if (BLUE.equals(pack.manifest()) && edge.index() == focusIndex) focus = line;
                 for (String path : edge.candidates()) {
                     var target = inv.packs().stream().filter(x -> path.equals(x.manifest())).findFirst().orElseThrow();
                     s.append("  Candidato: ").append(String.join(sep, path, target.name(),
@@ -121,7 +121,7 @@ final class R2RoleSamples {
             for (var d : f.definitions()) s.append("Definición ").append(d.id()).append(sep).append(d.pointer()).append('\n');
         }
         s.append("Por familia (archivos/definiciones): ")
-                .append(v.solo ? "MANIFEST 1/0\n" : "MANIFEST 2/0 GEOMETRY 1/2\n");
+                .append(solo ? "MANIFEST 1/0\n" : "MANIFEST 2/0 GEOMETRY 1/2\n");
         if (focus.isEmpty()) throw new AssertionError("No target declaration in fixture");
         return new Sample(view, human(report, JSON.writeValueAsString(report) + "\n", s.toString()), focus, suffix);
     }

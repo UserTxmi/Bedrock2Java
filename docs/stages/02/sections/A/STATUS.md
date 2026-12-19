@@ -1,3 +1,20 @@
+# E02-A · A4 / I-CA, R3 (D150)
+
+**Section-only result on Linux:** the installed inspector accepts the complete N1 and N2 exchanges and rejects the three independently incomplete visible exchanges before publication. Source and prior output remain unchanged. This used the actual A Command and launcher with two separate, synthetic service ports. It is not a stage acceptance or a claim about real sibling providers.
+
+| Criterion | Result |
+|---|---|
+| N1 (452 bytes) | Complete: 0 and the exact three files. Omit either blue declaration separately: 1/CONTRACT-001, no output or residue. |
+| N2 (400 bytes) | Complete: 0 and the exact three files. Omit only the independently printed resolution: 1/CONTRACT-001. |
+| Assignment and controls | 23/23 real-Command cases, six assignment/budget checks, including both 2,048-declaration inputs. Gates: inspectBase 7 passed/1 conditional; delivery 226 passed/2 conditional. |
+| Boundary | A single untagged occurrence can have two different intended roles. No producer intent, new grammar, sibling result, Windows or Btrfs qualification is asserted. |
+
+[Draft #21](https://github.com/UserTxmi/Bedrock2Java/pull/21) · [open finding #22](https://github.com/UserTxmi/Bedrock2Java/issues/22#issuecomment-7876415976) · [D108 checks](CHECKS.tsv) · [report](REPORT.md) · [commands](VERIFY.md) · [limits](BLOCKERS.md) · [fingerprints](R3-FINGERPRINTS.tsv).
+
+---
+
+## Historical R2 and earlier section records
+
 # E02-A · A4 R2 (D150)
 
 **Section result:** The real inspection Command accepts the complete F9, SM and FE reports and refuses all three independently incomplete visible projections. Only A4 receipt attribution, section tests and this section's evidence changed. [Existing draft #21](https://github.com/UserTxmi/Bedrock2Java/pull/21), [tracking #22](https://github.com/UserTxmi/Bedrock2Java/issues/22). No change to the contract, host, convert, sister modules or integration.

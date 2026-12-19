@@ -1,3 +1,17 @@
+# E02-A · A4 R3: what is and is not established
+
+The specified N1 and N2 exchanges have distinguishable physical evidence. The separate tested controls admit the intact forms and refuse each requested incomplete projection. No common-contract change was needed for them.
+
+**BLOCKED: universal semantic role assignment in arbitrary untagged prose.** Minimal abstract pair: let `L` denote an allowed resolution label. The typed pack has that same literal name, and a declaration has resolution `L`. The heading already displays the name. In both interpretations the same row has all the other fields and exactly one untagged `L`; the structured Report and all projected bytes are identical. Interpretation A: `L` is the result; the row need not repeat the name, so it is complete. Interpretation B: `L` repeats the name and the result was omitted, so it is incomplete. No test on those bytes can discriminate. This is a logical boundary, not an observed runtime failure or a new protocol. Only direction/contract owners could define additional evidence if this stronger guarantee becomes necessary. This section does not assign semantic labels to arbitrary prose.
+
+A4 uses independent literal spans and corroborated display context, not the phrase surrounding any particular field. It does not enumerate all partitions of free-form text or combinations of parent roles. If alternative multi-observation layouts cannot be combined without reusing evidence, it keeps a bounded concrete plan; full completeness for arbitrary interleaving is not claimed. An app deadline is not a constant-time or universal memory bound. Cancellation of a non-cooperative in-process provider and physical power-loss recovery are not established.
+
+**Not run on the predecessor:** intentionally incomplete N1 and N2 reports. Only the old valid inputs were executed. Static source observations cannot be counted as a dynamic old acceptance/rejection. Native Windows/Btrfs qualification remains blocked on this Linux cloud. Sister implementations, integration, product builds, game/server execution and acceptance were outside scope. No host or contract downgrade.
+
+---
+
+## Historical R2 and earlier section records
+
 # E02-A · A4 R2 limits and unexecuted checks
 
 No shared change is required for F9, SM or FE. Old deliberately incomplete projections were **not executed against R1**; the baseline gives only static evidence for those paths. The R1 false rejection on intact F9 was reproduced using both the real Command and the installed launcher.
