@@ -53,8 +53,12 @@ class DisplayNameContractTest {
     }
 
     private static Analysis direct(String name, boolean glint, Mode mode) throws Exception {
+        return direct(name, glint, mode, TYPED_ITEM, TYPED_SOURCE);
+    }
+
+    private static Analysis direct(String name, boolean glint, Mode mode, String id, String itemSource) throws Exception {
         var p = Vectors.plan("lima");
-        var item = new SourceItem(p.pack(), TYPED_SOURCE, TYPED_ITEM, name, 7, p.origin().textureKey(), glint);
+        var item = new SourceItem(p.pack(), itemSource, id, name, p.item().stack(), p.origin().textureKey(), glint);
         return Planner.plan(item, new Asset(p.origin().iconSource(), p.png(), p.pngSha256()), mode);
     }
 
@@ -75,20 +79,23 @@ class DisplayNameContractTest {
         return ready;
     }
 
-    static Stream<Arguments> tableAndMode() {
-        return "0123456789abcdefghijklmnopqrstuvwxyz".chars().boxed()
-                .flatMap(c -> Stream.of(Mode.values()).map(m -> Arguments.of((char) c.intValue(), m)));
+    // E01 literal policy, not a claim about the game's treatment of uppercase.
+    static Stream<Arguments> asciiPairCases() {
+        return "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".chars().boxed()
+                .flatMap(c -> Stream.of(Mode.values()).flatMap(mode -> Stream.of(false, true)
+                        .map(glint -> Arguments.of((char) c.intValue(), mode, glint))));
     }
 
-    @ParameterizedTest(name = "table {0} / {1}") @MethodSource("tableAndMode")
-    void rejectsMicrosoftTableRowsAtBothBoundaries(char code, Mode mode) throws Exception {
+    @ParameterizedTest(name = "BC-01 {0} / {1} / glint={2}") @MethodSource("asciiPairCases")
+    void rejectsEveryAsciiPairAtBothBoundaries(char code, Mode mode, boolean glint) throws Exception {
         String name = "Ci§" + code + "trus";
-        assertAll(() -> rejected(PROVIDER.analyze(named(JSON.writeValueAsString(name), false), mode), ID, LIMA),
-                () -> rejected(direct(name, false, mode), TYPED_ITEM, TYPED_SOURCE));
+        assertAll(() -> rejected(PROVIDER.analyze(named(JSON.writeValueAsString(name), glint), mode), ID, LIMA),
+                () -> rejected(direct(name, glint, mode, ID, LIMA), ID, LIMA));
     }
 
     static Stream<Arguments> wireCases() {
-        var tokens = List.of("\"§cLima\"", "\"\\u00A7cLima\"", "\"Li§lma§r!\"", "\"Li§om§ka\"");
+        var tokens = List.of("\"§CLima\"", "\"\\u00A7CLima\"", "\"Li§Lma§R\"",
+                "\"§cLima\"", "\"\\u00A7cLima\"", "\"Li§lma§r!\"", "\"Li§om§ka\"");
         return tokens.stream().flatMap(token -> Stream.of(Mode.values()).flatMap(mode ->
                 Stream.of(false, true).map(glint -> Arguments.of(token, mode, glint))));
     }
@@ -98,19 +105,20 @@ class DisplayNameContractTest {
             throws Exception {
         var decoded = JSON.readValue(token, String.class);
         assertAll(() -> rejected(PROVIDER.analyze(named(token, glint), mode), ID, LIMA),
-                () -> rejected(direct(decoded, glint, mode), TYPED_ITEM, TYPED_SOURCE));
+                () -> rejected(direct(decoded, glint, mode, ID, LIMA), ID, LIMA));
     }
 
     @ParameterizedTest @EnumSource(Mode.class)
     void literalUnicodeAndLimitsAtBothBoundaries(Mode mode) throws Exception {
-        for (String name : List.of("  e\u0301 • 葉 🍋  ", "ley § 12; fin §", "§🍋", "\\u00A7cLima",
+        for (String name : List.of("§ 2", "§Ω", "fin §", "Limón 🍋", "\\u00A7CLima",
+                "  e\u0301 • 葉 🍋  ", "ley § 12; fin §", "§🍋", "\\u00A7cLima",
                 "x".repeat(79) + "🍋")) {
             readyName(PROVIDER.analyze(named(JSON.writeValueAsString(name), false), mode), name);
-            readyName(direct(name, false, mode), name);
+            readyName(direct(name, false, mode, ID, LIMA), name);
         }
         for (String name : List.of("x".repeat(80) + "🍋", "li\u200Dma", "li\nma")) {
             rejected(PROVIDER.analyze(named(JSON.writeValueAsString(name), false), mode), ID, LIMA);
-            rejected(direct(name, false, mode), TYPED_ITEM, TYPED_SOURCE);
+            rejected(direct(name, false, mode, ID, LIMA), ID, LIMA);
         }
     }
 
@@ -154,5 +162,47 @@ class DisplayNameContractTest {
         assertEquals(ready.plan().item().id(), loss.item());
         assertEquals(ready.plan().origin().itemSource(), loss.source());
         assertEquals(GLINT, loss.property());
+    }
+
+    @ParameterizedTest @EnumSource(Mode.class)
+    void ab01MissingHasExactProvenance(Mode mode) throws Exception {
+        var findings = assertInstanceOf(Rejected.class, PROVIDER.analyze(Vectors.input("missing"), mode)).findings();
+        assertEquals(1, findings.size());
+        var f = findings.getFirst();
+        assertAll(() -> assertEquals("TEXTURE-001", f.code()), () -> assertEquals(Severity.ERROR, f.severity()),
+                () -> assertEquals(Fidelity.INVALID, f.fidelity()), () -> assertEquals("b2j_test:missing", f.item()),
+                () -> assertEquals("RP/textures/items/missing.png", f.source()),
+                () -> assertEquals(COMPONENTS + "minecraft:icon/textures/default", f.property()));
+    }
+
+    @ParameterizedTest @ValueSource(strings = {"snapshot", "typed"})
+    void ba01And02LimaFindingsAreExact(String boundary) throws Exception {
+        var expected = Vectors.plan("lima");
+        for (var mode : Mode.values()) {
+            for (boolean glint : List.of(false, true)) {
+                String name = expected.item().name();
+                var actual = boundary.equals("typed") ? direct(name, glint, mode, ID, LIMA)
+                        : PROVIDER.analyze(named(JSON.writeValueAsString(name), glint), mode);
+                boolean rejects = glint && mode == Mode.STRICT;
+                if (rejects) {
+                    assertInstanceOf(Rejected.class, actual);
+                    assertEquals(1, actual.findings().size(), "strict glint produces only the loss");
+                } else {
+                    var ready = readyName(actual, name);
+                    assertEquals(expected, ready.plan());
+                    exact(ready.findings().stream().filter(f -> !f.code().equals("LOSS-001")).toList(), expected);
+                    assertEquals(glint ? 5 : 4, ready.findings().size());
+                }
+                if (glint) {
+                    var losses = actual.findings().stream().filter(f -> f.code().equals("LOSS-001")).toList();
+                    assertEquals(1, losses.size());
+                    var f = losses.getFirst();
+                    assertAll(() -> assertEquals(rejects ? Severity.ERROR : Severity.WARNING, f.severity()),
+                            () -> assertEquals(rejects ? Fidelity.UNSUPPORTED : Fidelity.PARTIAL, f.fidelity()),
+                            () -> assertEquals(ID, f.item()), () -> assertEquals(LIMA, f.source()),
+                            () -> assertEquals(GLINT, f.property()));
+                }
+            }
+        }
     }
 }

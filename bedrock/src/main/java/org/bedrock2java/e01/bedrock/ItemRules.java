@@ -5,9 +5,9 @@ import java.util.regex.Pattern;
 
 public final class ItemRules {
     private static final Pattern STEM = Pattern.compile("[a-z][a-z0-9_]{0,47}");
-    // Microsoft Learn, Raw Messages / Formatting Codes: the section sign is punctuation,
-    // not a Unicode FORMAT character. Match only the documented pairs in decoded text.
-    private static final Pattern BEDROCK_FORMAT_CODE = Pattern.compile("§[0-9a-z]");
+    // Conservative e01/v1 literal policy on decoded text. Uppercase is reserved by policy,
+    // not a claim about game rendering. No case folding or Unicode-wide alphanumeric class.
+    private static final Pattern RESERVED_DISPLAY_PAIR = Pattern.compile("§[0-9A-Za-z]");
     private static final Set<String> RESERVED = Set.of("minecraft","fabric","java");
     private ItemRules() {}
     public static boolean stem(String text) { return text != null && STEM.matcher(text).matches(); }
@@ -20,7 +20,7 @@ public final class ItemRules {
     }
     public static boolean display(String s) {
         return s != null && !s.isBlank() && s.codePointCount(0,s.length()) <= 80 && StrictJson.scalarString(s)
-                && !BEDROCK_FORMAT_CODE.matcher(s).find()
+                && !RESERVED_DISPLAY_PAIR.matcher(s).find()
                 && s.codePoints().noneMatch(c -> Character.isISOControl(c) || Character.getType(c)==Character.FORMAT);
     }
 }
