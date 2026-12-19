@@ -40,19 +40,32 @@ final class Templates {
             }
             """;
     private static final String README = """
-            # Editable Fabric item
-            E01/v1 generated sources and resources only. Generation is not a successful compilation,
-            runtime observation or gameplay test. Edit the common Java initializer and assets under src/main.
-            Use a private compatible host, verified JDK 25 and dedicated trusted Gradle cache. Gradle 9.8.2,
-            Loom 1.19.6, Minecraft Java 26.3, Loader 0.20.1 and Fabric API 0.169.0+26.3 are pinned.
-            Plugin resolution is local-only: the pinned plugin and its metadata must be present in the
-            verified read-only Maven repository mounted as ../repository next to the private project copy.
-            The checkout does not supply a game cache. Prepare the wrapper distribution and verified inputs
-            first. Only on an authorized host with a new private home, a real network-isolated build, and
-            the reviewed Loom inputs and repository prepared, use ./gradlew --no-daemon --offline clean build
-            (Windows wrapper: gradlew.bat; no Windows containment is claimed). --offline alone does not
-            isolate the process. A successful Loom build writes its production JAR in build/libs.
-            No game files are bundled. Nothing here installs the mod, launches the game or accepts a license.
+            # Proyecto Fabric editable (E01)
+            Este árbol de 14 archivos es independiente del directorio temporal del conversor. Generarlo no
+            demuestra que exista un JAR. Para reconstruirlo, guardá una copia privada del proyecto y el
+            checkout de Bedrock2Java de la revisión de entrega; no uses un perfil personal ni un pack.
+            Desde la carpeta de tu COPIA externa, en Linux x86-64 autorizado con namespaces funcionales,
+            exportá las rutas absolutas del checkout confiable (KIT), JDK 25 verificado (JAVA_HOME),
+            caché de desarrollo privada (GRADLE_USER_HOME) y originales verificados (E01_VERIFIED_CACHE).
+            Prepará antes el wrapper en el KIT y los originales según la guía. No ejecutes directamente
+            ./gradlew aquí: pide ../repository y faltaría la política local y el metadato de Loom.
+
+            ```sh
+            export E01_EDITABLE="$(pwd -P)"        # copia estable, privada (0700), no el directorio del checkout
+            export E01_REBUILD_OUT="$(mktemp -d)"  # directorio de salida privado, vacío y fuera de la copia
+            "$KIT/gradlew" -p "$KIT" --no-daemon --offline -Psection=C :build-adapter:cEditablePrepareOnly
+            # Solo con autorización de este host y sonda positiva, misma configuración:
+            "$KIT/gradlew" -p "$KIT" --no-daemon --offline -Psection=C :build-adapter:cEditableRebuildOffline
+            ```
+
+            El operador es independiente del conversor. Verifica el scaffold fijo antes de usar una copia
+            privada de src/main, aplica la receta de la revisión y prepara un HOME nuevo en cada corrida.
+            No edites settings.gradle, build.gradle, las cuatro propiedades fijadas ni el wrapper. El
+            repositorio de insumos se monta solo lectura; --offline sin aislamiento de red no alcanza.
+            Si el proceso sale con error, no hay evidencia de reconstrucción. Si tiene éxito, el JAR queda
+            solo en E01_REBUILD_OUT. Compará su SHA-256 con el Built original antes de probar una edición.
+            Para la guía completa y la prueba Lima 12→3 sin regenerar: docs/stages/01/sections/C/RECONSTRUIR_ES.md
+            del KIT. No se ejecuta Minecraft, no se aceptan licencias y no se distribuyen dependencias.
             """;
 
     private Templates() {}

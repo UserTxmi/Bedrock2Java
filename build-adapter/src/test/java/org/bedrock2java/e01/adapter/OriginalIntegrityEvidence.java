@@ -2,9 +2,7 @@ package org.bedrock2java.e01.adapter;
 
 import java.nio.file.*;
 import java.time.*;
-import java.util.ServiceLoader;
 import org.bedrock2java.e01.Ports.*;
-import org.bedrock2java.e01.Vectors;
 
 /** Deliberate omission/one-byte change in a disposable deep copy of verified official data, never in the source. */
 public final class OriginalIntegrityEvidence {
@@ -43,11 +41,18 @@ public final class OriginalIntegrityEvidence {
         budget.check();
         var root=Files.createDirectory(temp.resolve(label),PrivatePaths.PRIVATE);
         var before=Instant.now();
-        var result=ServiceLoader.load(Backend.class).findFirst().orElseThrow().build(Vectors.plan("lima"),
-                new Workspace(root,cache,true));
-        if(!(result instanceof Failed f) || !"CACHE-001".equals(f.code()) || !f.generated()
-                || !BuildStop.cache().getMessage().equals(f.reason()) || Files.exists(root.resolve("mod")))
-            throw new AssertionError("Expected verified input rejection");
-        System.out.printf("%s %s..%s PASS expected CACHE-001 generated=true mod=false%n",label,before,Instant.now());
+        var ws=new Workspace(root,cache,true);
+        PrivatePaths.validate(ws);
+        var scratch=Files.createDirectory(temp.resolve(label+"-scratch"),PrivatePaths.PRIVATE);
+        try {
+            IsolatedLoom.prepare(ws,scratch,budget);
+            throw new AssertionError("Accepted changed input");
+        } catch (BuildStop rejected) {
+            if (!"CACHE-001".equals(rejected.code) || !BuildStop.cache().getMessage().equals(rejected.getMessage()))
+                throw rejected;
+        }
+        try (var ls=Files.list(root)) { if(ls.findAny().isPresent()) throw new AssertionError("Unexpected output"); }
+        System.out.printf("%s %s..%s PASS expected CACHE-001; preparation only; workspace unchanged%n",
+                label,before,Instant.now());
     }
 }
