@@ -1,0 +1,25 @@
+object	SHA-256	definition
+Linux Temurin 25.0.5.1+2	760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0	Downloaded archive, verified with pinned official SHA-256.
+Gradle 9.8.2 bin ZIP	21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607	Downloaded archive, verified against pinned wrapper properties.
+distribution/bin/bedrock2java	bdff5032736630fa881a26fd0f63afb455bc241e01e8e15fff56727950d4664a	Private installation, not attached or released.
+distribution/bin/bedrock2java.ps1	f25e1a6277686adb14a0080206234b3be2c05f7ef5df681a9ac8307c582bc2de	Private installation, not attached or released.
+distribution/lib/app.jar	0b0ca9dcc1ee919cd1f6ba35a1a182ed1cfeb42c5f0b61c72598c3fb56b5a0a8	Private installation, not attached or released.
+distribution/lib/contracts.jar	268e0a4cafe21beb25eca755b765449e8daa42737ab4fbe14fcf3983d205cfc4	Private installation, not attached or released.
+distribution/lib/host.jar	7433862df05bf242b08dbc9a4157ecde1ed0f049c383ef25ac89d09ff393a3c0	Private installation, not attached or released.
+distribution/lib/jackson-annotations-2.23.jar	e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c	Private installation, not attached or released.
+distribution/lib/jackson-core-2.23.1.jar	1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2	Private installation, not attached or released.
+distribution/lib/jackson-databind-2.23.1.jar	cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14	Private installation, not attached or released.
+Install	feae5d782fdd7aba5b29c34d620b427c6dd22b0082a18de2fe64e979d32610e7	SHA256 of sorted relative file manifest, each UTF-8 line: SHA256 + two spaces + path + LF.
+Synthetic successful output manifest	0a2a19d96d966058d2ed0a8cb1368bb4ef6a879fa29af26fcb56d8808816fdd2	SHA256 of sorted relative file manifest, each UTF-8 line: SHA256 + two spaces + path + LF.
+Independent A2 sealed publication control	90198f42df735cb032ad81e5d1584cbe720c48d142aaf000dc0c620367fc2b68	Reported by independent worker; test-only and not published.
+Independent privacy check	2ff9c5d8306fc01492888aa5c631870d6ad77b6c70eba1066890a0e85120ef5c	Reported by independent worker; test-only and not published.
+Independent installed recovery check	b692cf17338329766f67d690bd3ad17aadbd3740788fd2147427541091a9cbec	Reported by independent worker; test-only and not published.
+Independent A4 synthetic positive checker	8cab2899fb1d167dec5046126ebd247815dd94e94bf4dda9caa78f80266ffb74	Reported by independent worker; test-only and not published.
+Independent A4 positive synthetic JAR	5ab2463cb130959776b5b3ba3c8e73f3d0ba90ecbc5d505f08e1b9df19b68c9f	Reported by independent worker; test-only and not published.
+app/build/test-results/test/TEST-org.bedrock2java.e01.BoundaryTest.xml	6b0f26195bdec42dcb600301db71ddf9d2d1aab745e716ff9c43c8d72b14efcc	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+app/build/test-results/test/TEST-org.bedrock2java.e01.app.ConversionTest.xml	1bc823bf9182654336df43aa88720d5fe868558d5cb60041653cd2c4c81bfe74	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+app/build/test-results/test/TEST-org.bedrock2java.e01.app.ProductionApplicationTest.xml	73274fe3106a8fdc7cb11b1298d843fde3da532ef3b6882af55abdfba767ae54	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+app/build/test-results/test/TEST-org.bedrock2java.e01.app.ReportsTest.xml	c282fb4b344cf20f2f457c7ae6ef285c19e37448d89ce2da3be25a5216447032	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+host/build/test-results/test/TEST-org.bedrock2java.e01.BoundaryTest.xml	e63e3e077d54f20f4595df4d30295226723e02c3374f24736f1d88b6e098f8c4	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+host/build/test-results/test/TEST-org.bedrock2java.e01.host.HostSessionTest.xml	3fbcba4811105d0d8a70c3a6ed3c0a7107f91707f0e144cfbe6a8f59f0b87b8c	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
+host/build/test-results/test/TEST-org.bedrock2java.e01.host.ProcessProbeTest.xml	88edfb7fccb7771bdd0d692a486039efe142f04de2caeccf15b76b5c0330fee6	Exact final delivery XML fingerprint only; private raw execution metadata not committed.
