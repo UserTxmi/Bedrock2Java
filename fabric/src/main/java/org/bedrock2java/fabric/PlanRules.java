@@ -13,6 +13,8 @@ import org.bedrock2java.e01.Ports.Plan;
 final class PlanRules {
     private static final Pattern PART = Pattern.compile("[a-z][a-z0-9_]{0,47}");
     private static final Pattern DEVICES = Pattern.compile("con|prn|aux|nul|com[1-9]|lpt[1-9]");
+    // The section sign followed by an ASCII code in Bedrock text, not Unicode category FORMAT. Leave literal § punctuation intact.
+    private static final Pattern BEDROCK_FORMAT = Pattern.compile("§[0-9A-Za-z]");
     private static final Set<String> RESERVED = Set.of("minecraft", "fabric", "java");
     private static final UUID NIL = new UUID(0, 0);
 
@@ -34,7 +36,7 @@ final class PlanRules {
     }
 
     private static boolean name(String value) {
-        if (value == null || value.length() > 160 || value.isBlank()) return false;
+        if (value == null || value.length() > 160 || value.isBlank() || BEDROCK_FORMAT.matcher(value).find()) return false;
         return value.codePointCount(0, value.length()) <= 80 && value.codePoints().noneMatch(cp ->
                 Character.isISOControl(cp) || Character.getType(cp) == Character.FORMAT
                         || Character.getType(cp) == Character.SURROGATE);

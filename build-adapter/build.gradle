@@ -22,9 +22,10 @@ tasks.register('cJdkEvidence', JavaExec) {
     mainClass = 'org.bedrock2java.e01.adapter.SectionEvidence'
     args 'jdk'
 }
-['cControl','cPlanEvidence'].each { task ->
-    tasks.named(task) {
-        def approved = providers.systemProperty('org.bedrock2java.e01.loomSeedSha256')
-        if (approved.isPresent()) systemProperty 'org.bedrock2java.e01.loomSeedSha256', approved.get()
-    }
+
+tasks.register('cResolutionEvidence', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.bedrock2java.e01.adapter.ResolutionEvidence'
+    systemProperty 'e01.root', rootDir.absolutePath
 }

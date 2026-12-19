@@ -9,6 +9,13 @@ errors. This is not final-output publication. The frozen `Bytes` accessor suppli
 bounds it at 65,536 bytes before hashing or parsing, and inflates at most 1,041 bytes for a 16×16 RGBA8 PNG.
 It cannot bound the allocation of the original upstream DTO or the first accessor copy.
 
+E01 names are literal text. The validator rejects Bedrock's two-character notation (a section sign
+followed by an ASCII letter or digit, including style/reset and case variants); it does not strip it.
+The code is already decoded in the typed Plan: literal `§c` and the JSON spelling `\u00a7c` denote
+the same string. This is distinct from Unicode category FORMAT. Standalone section punctuation,
+combining marks and supplementary characters otherwise allowed by e01/v1 remain unchanged.
+Source: [Bedrock raw-message formatting codes](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson?view=minecraft-bedrock-stable#formatting-codes).
+
 `emit` writes 14 files: a private editable build, two verified wrapper launchers plus their configuration and JAR,
 README, one common Java entrypoint, Fabric metadata, two models, literal English translation and the **original**
 PNG. Each entrypoint lives in its own pack-UUID-derived package. Code identifiers are typed; the display name

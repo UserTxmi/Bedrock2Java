@@ -9,14 +9,19 @@ final class IsolatedLoom {
     private IsolatedLoom() {}
     static Path build(Path cleanProject, String modId, Workspace ws, Path scratch, Budget budget)
             throws IOException, InterruptedException {
-        String seed = System.getProperty(VerifiedCache.SEED_PROPERTY);
-        if (ws.offline()) VerifiedCache.requirePresent(ws.cache(), seed);
+        // Phase 1 may obtain *only* pinned bytes. Offline misses return before transport or namespace access.
+        var catalog = ArtifactCatalog.bundled();
+        ArtifactStore.Snapshot objects;
+        try (var transport=new OfficialTransport()) {
+            objects = ArtifactStore.prepare(ws.cache(), catalog, ws.offline(), transport, budget);
+        }
+        var image=OfflineImage.bundled();
+        image.requireReviewed(catalog,objects);  // before any subprocess, JDK inventory or namespace attempt
         LinuxCapsule.probe(scratch, budget);
-        VerifiedCache.requirePresent(ws.cache(), seed);
         Path jdk = VerifiedCache.jdk(budget);
         Path staged = scratch.resolve("work"), home = scratch.resolve("gradle");
         Files.createDirectory(home, PrivatePaths.PRIVATE);
-        VerifiedCache.prepare(ws.cache(), scratch, home, seed, budget);
+        image.materialize(catalog,objects,home,budget);
         PrivatePaths.copyProject(cleanProject, staged, budget);
         var result = LinuxCapsule.build(staged, home, jdk, budget);
         if (result.exit() != 0) throw BuildStop.build();

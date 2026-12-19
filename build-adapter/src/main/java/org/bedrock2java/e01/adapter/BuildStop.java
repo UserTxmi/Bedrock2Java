@@ -20,7 +20,17 @@ final class BuildStop extends IOException {
 
     static BuildStop cache() {
         return new BuildStop("CACHE-001", "The verified offline build cache is missing or invalid.",
-                "Use a dedicated private cache with the pinned distribution and an independently approved seed.");
+                "Use a dedicated private cache and reconnect to provision its bundled verified catalog.");
+    }
+
+    static BuildStop download() {
+        return new BuildStop("CACHE-001", "An official pinned artifact could not be retrieved and verified.",
+                "Check connectivity to the fixed official release sources and retry connected preparation.");
+    }
+
+    static BuildStop incompleteCatalog() {
+        return new BuildStop("CACHE-001", "Verified bootstrap objects are present, but the Loom closure is incomplete.",
+                "Use a release with a reviewed complete runtime catalog and offline cache projection.");
     }
 
     static BuildStop limit() {
@@ -30,6 +40,6 @@ final class BuildStop extends IOException {
 
     static BuildStop build() {
         return new BuildStop("BUILD-001", "The pinned isolated build did not produce its expected output.",
-                "Verify the pinned target, reviewed dependency seed and isolated build configuration.");
+                "Verify the pinned target, reviewed dependency catalog and isolated build configuration.");
     }
 }

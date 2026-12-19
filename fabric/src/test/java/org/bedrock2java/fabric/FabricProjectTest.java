@@ -123,6 +123,24 @@ class FabricProjectTest {
         rejected(new Plan(1, p.pack(), p.modId(), p.item(), p.origin(), p.png(), p.pngSha256().toUpperCase()));
     }
 
+    @Test void rejectsBedrockFormatTokensWithoutRemovingOrRewritingThem() throws Exception {
+        Plan lima = Vectors.plan("lima");
+        // Jackson models decoding of the JSON escape only. The real C boundary receives a typed string.
+        String jsonEscaped = JSON.readValue("\"\\u00a7cLima\"", String.class);
+        assertEquals("§cLima", jsonEscaped);
+        for (String name : List.of(jsonEscaped, "red §4", "A§gB", "§mRedstone", "a§kB", "§lBold",
+                "§oItalic", "end§r", "§Lbold§R", "§§c", "§2§lLeaf§r", "§vResin")) {
+            rejected(item(lima, new Item(lima.item().id(), name, 12)));
+        }
+    }
+
+    @Test void preservesUnicodeAndLiteralSectionPunctuation() throws Exception {
+        Plan lima = Vectors.plan("lima");
+        String label = "§ 2, cafe\u0301 · 日本語 🍃; §Ω; final §";
+        verifyTwice(item(lima, new Item(lima.item().id(), label, 12)));
+        FabricProject.validate(item(lima, new Item("other:aux", "🍃".repeat(80), 1)));
+    }
+
     @Test void invalidPixelsWithMatchingDigestFailBeforeWriting() throws Exception {
         var valid = Vectors.plan("ruby");
         for (byte[] data : PngSamples.invalid(valid.png().data())) {
