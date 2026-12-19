@@ -50,7 +50,7 @@ final class Reports {
         var findings = out.putArray("findings");
         for (Finding f : r.findings()) {
             if (f == null || f.severity() == null || f.fidelity() == null) throw invalid();
-            findings.addObject().put("code", ReportPrivacy.code(f.code())).put("severity", f.severity().name())
+            findings.addObject().put("code", ReportPrivacy.findingCode(f)).put("severity", f.severity().name())
                 .put("item", ReportPrivacy.item(f.item())).put("source", ReportPrivacy.source(f.source()))
                 .put("property", ReportPrivacy.pointer(f.property())).put("fidelity", f.fidelity().name())
                 .put("cause", ReportPrivacy.prose(f.cause())).put("impact", ReportPrivacy.prose(f.impact()))
@@ -75,6 +75,7 @@ final class Reports {
             out.put("jar", r.jar());
         }
         if (r.code() != null && !r.code().isEmpty()) out.put("code", ReportPrivacy.code(r.code()));
+        if (r.phase() != null) out.put("phase", r.phase().name());
         String command = "bedrock2java convert --input DIR_ENTRADA --output DESTINO_NUEVO --mode "
                 + r.mode().name().toLowerCase(Locale.ROOT) + (r.offline() ? " --offline" : "");
         out.put("command", command);

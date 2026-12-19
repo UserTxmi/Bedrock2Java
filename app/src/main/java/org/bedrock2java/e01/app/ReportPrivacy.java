@@ -12,7 +12,6 @@ final class ReportPrivacy {
     private static final Pattern POINTER = Pattern.compile("/(?:[a-zA-Z0-9:_-]{1,80})(?:/[a-zA-Z0-9:_~-]{1,80}){0,12}");
     private static final Set<String> ROOTS = Set.of("minecraft:item", "format_version", "header",
             "modules", "dependencies", "texture_data", "texture_name", "resource_pack_name");
-    private static final Pattern CODE = Pattern.compile("[A-Z]{2,18}-[0-9]{3}|CANCELLED");
     private static final Pattern PRIVATE = Pattern.compile(
             "(?iu)(?:[a-z][a-z0-9+.-]*://|[a-z]:[/\\\\]|\\\\|(?<![\\p{L}\\p{N}_./-])/(?!\\s|$)|"
             + "(?:password|passwd|secret|credential|contraseña|token|api[ _-]?key|authorization|bearer|"
@@ -24,7 +23,10 @@ final class ReportPrivacy {
     static boolean credential(String s) { return s != null && CREDENTIAL.matcher(s).find(); }
     private static final Pattern COMPONENT = Pattern.compile("[A-Za-z0-9_+@$.-]{1,140}");
 
-    static String code(String s) { return matches(s, CODE, 24) ? s : "IO-001"; }
+    static String code(String s) { return FindingCodes.diagnostic(s); }
+    static String findingCode(org.bedrock2java.e01.Ports.Finding f) {
+        return FindingCodes.accepts(f) ? f.code() : "IO-001";
+    }
     static String item(String s) { return empty(s) ? "" : matches(s, IDENTIFIER, 97) && !credential(s) ? s : OMITTED; }
     static String source(String s) { return empty(s) ? "" : matches(s, SOURCE, 400) && !credential(s) ? s : OMITTED; }
 

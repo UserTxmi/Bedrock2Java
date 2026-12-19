@@ -47,6 +47,13 @@ def main():
             private=new.pop(); assert private.stat().st_mode & 0o777==0o700
             assert private.name+'/report.html' in text
             j=json.loads((private/'report.json').read_text())
+            if code in ('LIMIT-001','JAR-001','BUILD-001'):
+                phase,word=('ANALYSIS','análisis') if scenario=='timeout' else (
+                    ('BUILD','compilación') if scenario in ('build-limit','build-limit-early','late') else
+                    ('VERIFICATION','recibo' if code=='JAR-001' else 'verificación'))
+                assert j['phase']==phase and word in text
+                for name in ('report.html','conversion.log'):
+                    assert word in (private/name).read_text() and code in (private/name).read_text()
             assert j['status']==stat and j['code']==code and j['jar'] is None and 'COMPILED' not in j['evidence']
             return j
         end(start(['--help'],prod=True),0,'Uso:')
@@ -72,6 +79,29 @@ def main():
         assert set(M)==set(receipt)|{'report.json','report.html','conversion.log'}
         assert all(M[k]==v for k,v in receipt.items()) and len(report['findings'])==4 and calls()==1
         ok('04 fresh installed conversion verifies every synthetic receipt byte and three reports')
+        props='project/gradle.properties'; jar=report['jar']
+        with zipfile.ZipFile(good/jar) as chain:
+            mod_id=json.loads(chain.read('fabric.mod.json'))['id']
+        assert (good/props).read_text().splitlines()==[
+            'archives_base_name='+mod_id, 'org.gradle.daemon=false',
+            'org.gradle.jvmargs=-Xmx1G','org.gradle.java.installations.auto-download=false']
+        assert receipt[props]==sha((good/props).read_bytes())
+        ok('04b editable project: all four exact properties, mod ID and verified receipt hash')
+        alternate=folder/'inputs'/'ordinary'
+        shutil.copytree(folder/'inputs'/'lima',alternate)
+        item=alternate/'BP/items/lima.json'; data=json.loads(item.read_text())
+        data['minecraft:item']['description']['identifier']='other:aux'
+        item.write_text(json.dumps(data,ensure_ascii=False))
+        before=calls();end(start(args('ordinary','aux-output')),0,'SUCCESS'); assert calls()==before+1
+        aux=folder/'aux-output'; ar=json.loads((aux/'report.json').read_text())
+        assert ar['status']=='SUCCESS' and {f['item'] for f in ar['findings']}=={'other:aux'}
+        with zipfile.ZipFile(aux/ar['jar']) as z:
+            for asset in ('items/aux.json','models/item/aux.json','textures/item/aux.png','lang/en_us.json'):
+                name='assets/other/'+asset; path='project/src/main/resources/'+name
+                assert z.read(name)==(aux/path).read_bytes() and ar['hashes'][path]==sha(z.read(name))
+            assert json.loads(z.read('assets/other/lang/en_us.json'))['item.other.aux']=='Test Lima'
+        ok('04c ordinary input names and real Linux output: other:aux unchanged in project, JAR and report')
+
         before=calls();end(start(args(out='good')),1,'OUTPUT-001')
         assert M==manifest(good) and calls()==before
         ok('05 occupied destination preserves the complete byte manifest, zero additional backend calls')
@@ -80,8 +110,14 @@ def main():
         end(start(args(out='late')),0,'SUCCESS')
         assert M==manifest(good)
         ok('06 partial backend failure leaves no destination and clean retry succeeds')
-        for n in ('bad-hash','short-receipt','unexpected','version','truncated-jar','no-class','jar-icon','wrapper','properties','invalid-model','empty-jar-dir'):
+        for n in ('bad-hash','short-receipt','unexpected','version','truncated-jar','no-class','jar-icon','wrapper','properties','invalid-model','empty-jar-dir',
+                  'near-key','wrong-id','auto-true','daemon-true','jvmargs-extra','duplicate-key',
+                  'decoded-duplicate','conflicting-key','wrapper-duplicate'):
             rejected(args(out='negative-'+n),n,'JAR-001');ok('07-'+n+' receipt fails closed')
+        for n in ('build-limit','build-limit-early','verification-limit','receipt-property-budget','archive-count-limit'):
+            rejected(args(out='negative-'+n),n,'LIMIT-001')
+            ok('07-'+n+' uses actual phase, correct Spanish guidance, no publication')
+        assert M==manifest(good)
         before=calls(); rejected(args(out='strict-loss'),'loss','LOSS-001','REJECTED',2);assert calls()==before
         end(start(args(out='permissive-loss',mode='permissive'),'loss'),0,'PARTIAL')
         j=json.loads((folder/'permissive-loss'/'report.json').read_text())

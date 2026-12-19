@@ -43,6 +43,7 @@ public final class HostSession implements AutoCloseable {
                 if (cache!=null && input.lineage.contains(cache.stat().id())) throw HostFailure.path();
             }
             stage=PrivateDir.create(fs,parent.handle,"run");
+            proveGeneratedNames(fs,stage);
             provePublication(fs,stage);
             parent.current(); input.current(); stage.current();
             return new HostSession(fs,input,parent,out.getFileName().toString(),stage);
@@ -70,6 +71,26 @@ public final class HostSession implements AutoCloseable {
             } finally { probe.discard(); }
             }
         } catch (IOException | RuntimeException e) { throw HostFailure.unsupported(); }
+    }
+    /** Require ordinary Linux resource spellings in the selected output store, before reading pack contents.
+     * A failed capability check is HOST-001, not a claim that a producer returned a corrupt artifact. */
+    private static void proveGeneratedNames(LinuxFs fs,PrivateDir probe) throws HostFailure {
+        try {
+            if (!fs.mkdir(probe.handle,"aux")) throw HostFailure.unsupported();
+            try(var directory=fs.child(probe.handle,"aux",false)) {
+                fs.ownPrivate(directory);
+                if (directory.mount()!=probe.handle.mount()) throw HostFailure.unsupported();
+                Path file=directory.view().resolve("aux.json");
+                Files.createFile(file);
+                try(var pinned=fs.child(directory,"aux.json",false)) {
+                    var stat=pinned.stat();
+                    if (pinned.mount()!=directory.mount() || stat.type()!=LinuxFs.REG || stat.links()!=1)
+                        throw HostFailure.unsupported();
+                }
+                Files.delete(file);
+            }
+            Files.delete(probe.handle.view().resolve("aux"));
+        } catch(IOException | RuntimeException unavailable) { throw HostFailure.unsupported(); }
     }
     /** Exercise success and actual refusal on an existing EMPTY directory on this filesystem. */
     private static void provePublication(LinuxFs fs,PrivateDir probe) throws IOException {

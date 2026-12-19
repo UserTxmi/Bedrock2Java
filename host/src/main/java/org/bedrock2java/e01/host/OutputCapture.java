@@ -13,7 +13,6 @@ import java.util.regex.Pattern;
 final class OutputCapture {
     static final Set<String> REPORTS=Set.of("report.json","report.html","conversion.log");
     private static final Pattern NAME=Pattern.compile("[A-Za-z0-9._-]{1,128}");
-    private static final Pattern DEVICE=Pattern.compile("(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\\..*)?",Pattern.CASE_INSENSITIVE);
     private static final long MAX_FILE=4L*1024*1024,MAX_TOTAL=16L*1024*1024;
     private final LinuxFs fs;
     private final long mount,deadline=System.nanoTime()+30_000_000_000L;
@@ -25,7 +24,7 @@ final class OutputCapture {
     OutputCapture(LinuxFs fs,long mount,int maxEntries) { this.fs=fs;this.mount=mount;this.maxEntries=maxEntries; }
     private void check() throws IOException,InterruptedException {
         if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
-        if (deadline-System.nanoTime()<=0) throw HostFailure.jar();
+        if (deadline-System.nanoTime()<=0) throw HostFailure.limit();
     }
     Map<String,byte[]> read(PrivateDir root) throws IOException,InterruptedException {
         check();root.current(); seen.add(root.id);
@@ -39,8 +38,10 @@ final class OutputCapture {
         try(var siblings=Files.newDirectoryStream(dir.view())) {
             for(var e:siblings) {
                 check();String name=e.getFileName().toString();
-                if (++entries>maxEntries || depth+1>24 || !NAME.matcher(name).matches() ||
-                        name.endsWith(".") || DEVICE.matcher(name).matches() || !names.add(name.toLowerCase(Locale.ROOT)))
+                if (++entries>maxEntries || depth+1>24) throw HostFailure.limit();
+                // This is generated output on a qualified Linux filesystem, not portable pack intake.
+                // A spelling such as aux.json is ordinary here; the pinned inode must actually be regular.
+                if (!NAME.matcher(name).matches() || name.endsWith(".") || !names.add(name.toLowerCase(Locale.ROOT)))
                     throw HostFailure.jar();
                 try(var item=fs.child(dir,name,false)) {
                     var stat=item.stat();
@@ -55,12 +56,13 @@ final class OutputCapture {
                     }
                 }
             }
-        } catch(DirectoryIteratorException e) { throw HostFailure.jar(); }
+        } catch(DirectoryIteratorException e) { throw e.getCause(); }
         if ((depth!=0 && names.isEmpty()) || !before.equals(dir.stat())) throw HostFailure.jar();
     }
     private byte[] regular(LinuxFs.Handle pinned,LinuxFs.Stat before) throws IOException,InterruptedException {
         long n=before.size();
-        if(n<0 || n>MAX_FILE || n>MAX_TOTAL-bytes) throw HostFailure.jar();
+        if(n<0) throw HostFailure.jar();
+        if(n>MAX_FILE || n>MAX_TOTAL-bytes) throw HostFailure.limit();
         byte[] contents=new byte[(int)n];
         try(InputStream is=Files.newInputStream(pinned.view())) {
             for(int off=0;off<contents.length;) {

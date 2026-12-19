@@ -12,12 +12,18 @@ import static org.bedrock2java.e01.app.Receipts.*;
 final class ArchiveReceipt {
     private ArchiveReceipt() {}
     private static final int MAX_FILE=4<<20, MAX_TOTAL=16<<20;
+    private static void budget(boolean within) throws IOException {
+        if(!within) throw new Boundaries.Failure("LIMIT-001");
+    }
     static void check(byte[] binary, Map<String,byte[]> project, Plan plan, ProjectLayout layout, Path privateStage) throws IOException {
         // ZipFile validates the central directory. Independently compare the local records to it.
         var modes=PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------"));
-        Path scratch=Files.createTempFile(privateStage,"b2j-verified-archive-",".tmp",modes);
+        final Path scratch;
+        try { scratch=Files.createTempFile(privateStage,"b2j-verified-archive-",".tmp",modes); }
+        catch (IOException failure) { throw storage(failure); }
         try {
-            Files.write(scratch,binary,StandardOpenOption.TRUNCATE_EXISTING);
+            try { Files.write(scratch,binary,StandardOpenOption.TRUNCATE_EXISTING); }
+            catch (IOException failure) { throw storage(failure); }
             Map<String,byte[]> members=new TreeMap<>();
             Set<String> directories=new HashSet<>();
             int count=0; long total=0;
@@ -26,10 +32,10 @@ final class ArchiveReceipt {
                 for(var sequence=zip.entries();sequence.hasMoreElements();) {
                     var e=sequence.nextElement();
                     String name=e.getName();
-                    need(++count<=256 && names.add(name.toLowerCase(Locale.ROOT)) && safeName(name));
+                    budget(++count<=256); need(names.add(name.toLowerCase(Locale.ROOT)) && safeName(name));
                     if(e.isDirectory()) { need(e.getSize()==0 && directories.add(name));continue; }
                     long size=e.getSize();
-                    need(size>=0 && size<=MAX_FILE && (total+=size)<=MAX_TOTAL);
+                    need(size>=0); budget(size<=MAX_FILE && (total+=size)<=MAX_TOTAL);
                     byte[] data;
                     try(InputStream in=zip.getInputStream(e)) { data=in.readNBytes((int)size+1); }
                     need(data.length==size && crc(data)==e.getCrc());
@@ -40,7 +46,7 @@ final class ArchiveReceipt {
             try(var local=new ZipInputStream(new ByteArrayInputStream(binary))) {
                 var seen=new HashSet<String>(); var seenDirectories=new HashSet<String>(); int entries=0;
                 for (ZipEntry e;(e=local.getNextEntry())!=null;) {
-                    String n=e.getName();need(++entries<=256 && safeName(n));
+                    String n=e.getName();budget(++entries<=256);need(safeName(n));
                     if(e.isDirectory()) {need(local.read()==-1 && directories.contains(n) && seenDirectories.add(n));continue;}
                     byte[] expected=members.get(n); need(expected!=null && seen.add(n));
                     need(Arrays.equals(expected,local.readNBytes(expected.length+1)));
@@ -89,7 +95,15 @@ final class ArchiveReceipt {
                 (layout.namespace()+":item/"+layout.item()).equals(model.path("textures").path("layer0").asText()));
             var lang = JSON.readTree(members.get("assets/"+layout.namespace()+"/lang/en_us.json"));
             need(plan.item().name().equals(lang.path("item."+layout.namespace()+"."+layout.item()).asText()));
-        } finally { Files.deleteIfExists(scratch); }
+        } catch (FileSystemException | FileNotFoundException failure) {
+            throw storage(failure);
+        } finally {
+            try { Files.deleteIfExists(scratch); }
+            catch (IOException failure) { throw storage(failure); }
+        }
+    }
+    private static IOException storage(IOException failure) {
+        return failure instanceof InterruptedIOException ? failure : new Boundaries.Failure("IO-001");
     }
     private static boolean safeName(String name) {
         if(name==null || name.isEmpty() || name.length()>768 || name.startsWith("/") ||

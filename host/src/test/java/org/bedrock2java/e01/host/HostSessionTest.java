@@ -43,6 +43,36 @@ class HostSessionTest {
         }
         assertEquals("done",Files.readString(output.resolve("complete")));
     }
+    @ParameterizedTest @ValueSource(strings={"other:aux","aux:marble","nul:com1"})
+    void generatedResourceNamesAreNotPortableIntakeNames(String id) throws Exception {
+        Path input=directory("input"), output=temp.resolve("result");
+        String ordinary="BP/items/marble.json";
+        Path file=input.resolve(ordinary);
+        Files.createDirectories(file.getParent());
+        byte[] data=("{\"identifier\":\""+id+"\"}").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        Files.write(file,data,StandardOpenOption.CREATE_NEW);
+        String[] parts=id.split(":");
+        String assets="project/src/main/resources/assets/"+parts[0]+"/";
+        try(var session=HostSession.open(input,output)) {
+            assertArrayEquals(data,session.snapshot(deadline()).files().get(ordinary).data());
+            Path work=session.workspace(true).root();
+            var keys=Set.of(assets+"items/"+parts[1]+".json", assets+"models/item/"+parts[1]+".json",
+                    assets+"textures/item/"+parts[1]+".png");
+            for(String key:keys) {
+                Path item=work.resolve(key);
+                Files.createDirectories(item.getParent());
+                Files.write(item,data,StandardOpenOption.CREATE_NEW);
+            }
+            var sealed=session.verifiedOutputs();
+            assertEquals(keys,sealed.keySet());
+            for(String key:keys) assertArrayEquals(data,sealed.get(key));
+            reports(work); session.publish();
+            for(String key:keys) assertArrayEquals(data,Files.readAllBytes(output.resolve(key)));
+        }
+        code("OUTPUT-001",()->HostSession.open(input,output));
+        assertArrayEquals(data,Files.readAllBytes(file));
+    }
+
     @Test void deadlineAndInterruption() throws Exception {
         Path input=directory("in");
         try(var s=HostSession.open(input,temp.resolve("out"))) {
@@ -208,13 +238,39 @@ class HostSessionTest {
         try(var s=HostSession.open(input,result)) {
             Path work=s.workspace(false).root(), large=work.resolve("big.jar");
             try(var f=new java.io.RandomAccessFile(large.toFile(),"rw")) { f.setLength(4L*1024*1024+1); }
-            code("JAR-001",s::verifiedOutputs);Files.delete(large);
+            code("LIMIT-001",s::verifiedOutputs);Files.delete(large);
             Files.writeString(work.resolve("valid.jar"),"ok");
             s.verifiedOutputs();reports(work);Files.createFile(work.resolve("unexpected"));
             code("JAR-001",s::publish);
         }
         assertFalse(Files.exists(result));
     }
+    @ParameterizedTest @ValueSource(strings={"depth","entries","total"})
+    void verificationBudgetsAreNotCorruptReceipts(String budget) throws Exception {
+        Path input=directory("input"), result=temp.resolve("result");
+        try(var session=HostSession.open(input,result)) {
+            Path work=session.workspace(false).root();
+            switch(budget) {
+                case "depth" -> {
+                    Path parent=work;
+                    for(int i=0;i<24;i++) parent=Files.createDirectory(parent.resolve("d"));
+                    Files.createFile(parent.resolve("data"));
+                }
+                case "entries" -> {
+                    for(int i=0;i<257;i++) Files.createFile(work.resolve("f"+i));
+                }
+                case "total" -> {
+                    for(int i=0;i<5;i++) try(var file=new java.io.RandomAccessFile(work.resolve("data"+i).toFile(),"rw")) {
+                        file.setLength(4L*1024*1024);
+                    }
+                }
+                default -> throw new AssertionError(budget);
+            }
+            code("LIMIT-001",session::verifiedOutputs);
+        }
+        assertFalse(Files.exists(result));
+    }
+
     private static String race(CyclicBarrier gate,HostSession s) throws Exception {
         gate.await(5,TimeUnit.SECONDS);
         try { s.publish(); return "OK"; } catch (HostFailure e) { return e.code(); }

@@ -31,7 +31,7 @@ final class ReportPage {
         if (m.has("code")) {
             String code = m.path("code").asText();
             lines.add(new Line("Diagnóstico", code));
-            lines.add(new Line("Próximo paso", advice(code)));
+            lines.add(new Line("Próximo paso", advice(code,m.path("phase").asText())));
         }
         lines.add(new Line("Comando con rutas de ejemplo", m.path("command").asText()));
         StringBuilder e = new StringBuilder();
@@ -45,7 +45,7 @@ final class ReportPage {
         return lines;
     }
 
-    private static List<Line> details(JsonNode f) {
+    private static List<Line> details(JsonNode f,String phase) {
         List<Line> lines = new ArrayList<>();
         if ("LOSS-001".equals(f.path("code").asText())) {
             lines.add(new Line("Pérdida", "El brillo del objeto no se conserva."));
@@ -56,13 +56,13 @@ final class ReportPage {
         }
         if ("WARNING".equals(f.path("severity").asText()) || "ERROR".equals(f.path("severity").asText()) ||
                 "FATAL".equals(f.path("severity").asText())) {
-            lines.add(new Line("Orientación", advice(f.path("code").asText())));
+            lines.add(new Line("Orientación", advice(f.path("code").asText(),phase)));
         }
         return lines;
     }
 
     /** Human guidance is in Spanish even if an injected provider supplies its diagnostic in another language. */
-    private static String advice(String code) {
+    static String advice(String code,String phase) {
         return switch (code) {
             case "TEXTURE-001" -> "Restaurá el PNG referenciado y comprobá que el atlas apunte a ese archivo.";
             case "TEXTURE-002" -> "Revisá el formato y la integridad del PNG según el perfil de entrada.";
@@ -70,8 +70,16 @@ final class ReportPage {
             case "CACHE-001" -> "Prepará y verificá la caché de dependencias aprobadas antes de repetir sin conexión.";
             case "OUTPUT-001" -> "Elegí otro destino nuevo; no borres ni reemplaces la salida anterior.";
             case "HOST-001", "PATH-001" -> "Comprobá las capacidades del host y usá directorios compatibles. No omitas los controles.";
-            case "BUILD-001", "JAR-001" -> "Revisá el recibo, las versiones y las huellas antes de repetir en un destino nuevo.";
-            case "LIMIT-001" -> "Comprobá el tamaño, la profundidad y la cantidad de archivos del paquete.";
+            case "BUILD-001" -> "Falló la compilación. Revisá la configuración y las dependencias fijadas antes de reintentar.";
+            case "JAR-001" -> "No se pudo verificar el recibo o sus archivos. Comprobá la estructura y las huellas antes de reintentar.";
+            case "LIMIT-001" -> switch (phase) {
+                case "ANALYSIS" -> "Se alcanzó un límite durante el análisis o la captura de entrada. Revisá el tiempo, el tamaño y la cantidad y profundidad de archivos.";
+                case "BUILD" -> "Se alcanzó un límite durante la compilación. Revisá el tiempo y los recursos de construcción.";
+                case "VERIFICATION" -> "Se alcanzó un límite durante la verificación de la salida. Revisá el tamaño, la cantidad de archivos y el tiempo de inspección.";
+                default -> "Se alcanzó un límite de recursos. Revisá en qué etapa se detuvo la conversión.";
+            };
+            case "IO-001" -> "No se completó una operación de entrada o salida. Comprobá el almacenamiento y los permisos del directorio privado.";
+            case "PROVIDER-001" -> "Comprobá que la instalación de confianza contenga un único proveedor de análisis y uno de compilación.";
             case "CANCELLED" -> "Cuando quieras reintentar, elegí un destino nuevo.";
             default -> "Revisá el diagnóstico y la propiedad señalada antes de reintentar.";
         };
@@ -92,7 +100,7 @@ final class ReportPage {
             if (m.path("findings").isEmpty()) tag(x, "p", "Sin hallazgos.");
             for (JsonNode f : m.path("findings")) {
                 x.writeStartElement("section"); tag(x, "h3", f.path("code").asText());
-                for (Line v : details(f)) line(x, v);
+                for (Line v : details(f,m.path("phase").asText())) line(x, v);
                 x.writeEndElement();
             }
             for (String key : List.of("versions", "hashes")) {
@@ -115,7 +123,7 @@ final class ReportPage {
     static String log(JsonNode m) {
         StringBuilder out = new StringBuilder("Bedrock2Java: informe de conversión\n");
         for (Line l : summary(m)) append(out, l);
-        for (JsonNode f : m.path("findings")) for (Line l : details(f)) append(out, l);
+        for (JsonNode f : m.path("findings")) for (Line l : details(f,m.path("phase").asText())) append(out, l);
         for (String key : List.of("versions", "hashes")) for (var v : m.path(key).properties()) {
             append(out, new Line(key.equals("versions") ? "Versión" : "SHA-256", v.getKey() + ": " + v.getValue().asText()));
         }

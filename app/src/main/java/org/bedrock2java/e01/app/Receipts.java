@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import java.io.IOException;
 import java.io.ByteArrayInputStream;
-import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.util.*;
 import static org.bedrock2java.e01.Ports.*;
@@ -46,8 +45,23 @@ final class Receipts {
             ArchiveReceipt.check(files.get(jar), files, plan, structure, workspace.root().getParent());
         } catch (RuntimeException | IOException malformed) {
             if (malformed instanceof java.io.InterruptedIOException interrupted) throw interrupted;
+            if (malformed instanceof Boundaries.Failure classified) throw classified;
             throw invalid();
         }
+    }
+
+    /** Use the JDK .properties decoder, but never silently accept its last-value-wins behavior. */
+    private static Properties uniqueProperties(byte[] bytes) throws IOException {
+        need(bytes != null);
+        if (bytes.length > 64 * 1024) throw new Boundaries.Failure("LIMIT-001");
+        var values = new Properties() {
+            @Override public synchronized Object put(Object key, Object value) {
+                if (containsKey(key)) throw new IllegalArgumentException("Duplicate property");
+                return super.put(key,value);
+            }
+        };
+        values.load(new ByteArrayInputStream(bytes));
+        return values;
     }
 
     record ProjectLayout(String id, String namespace, String item, String resources) {
@@ -78,8 +92,7 @@ final class Receipts {
                 need(e.startsWith(resources) && assets().contains(e.substring(resources.length())));
             }
             need(source);
-            var props=new Properties();
-            try(var in=new ByteArrayInputStream(files.get("project/gradle/wrapper/gradle-wrapper.properties"))) { props.load(in); }
+            var props=uniqueProperties(files.get("project/gradle/wrapper/gradle-wrapper.properties"));
             Set<String> wrapperKeys=Set.of("distributionBase","distributionPath","distributionSha256Sum","distributionUrl",
                     "networkTimeout","retries","retryBackOffMs","validateDistributionUrl","zipStoreBase","zipStorePath");
             need(wrapperKeys.containsAll(props.stringPropertyNames()));
@@ -90,17 +103,10 @@ final class Receipts {
             for(String k:List.of("networkTimeout","retries","retryBackOffMs"))
                 need(props.getProperty(k,"0").matches("[0-9]{1,6}"));
             if(files.containsKey("project/gradle.properties")) {
-                var gp=new Properties(); gp.load(new ByteArrayInputStream(files.get("project/gradle.properties")));
-                for (String k:gp.stringPropertyNames()) {
-                    String v=gp.getProperty(k);
-                    if(k.equals("org.gradle.jvmargs")) {
-                        for (String opt:v.split(" +")) need(opt.matches("-Xm[sx][0-9]{1,5}[mMgG]|-Dfile[.]encoding=UTF-8"));
-                    } else if(k.startsWith("org.gradle.")) {
-                        need(Set.of("org.gradle.parallel","org.gradle.caching","org.gradle.configuration-cache",
-                            "org.gradle.daemon").contains(k) && Set.of("true","false").contains(v));
-                    } else need(k.matches("(minecraft|loom|loader|fabric|fabric_api|mod|yarn|archives|maven)[._][a-z_]{1,32}")
-                        && v.matches("[A-Za-z0-9_+.-]{1,128}"));
-                }
+                var expected=Map.of("archives_base_name",id, "org.gradle.daemon","false",
+                        "org.gradle.jvmargs","-Xmx1G", "org.gradle.java.installations.auto-download","false");
+                var gp=uniqueProperties(files.get("project/gradle.properties"));
+                for(String key:gp.stringPropertyNames()) need(gp.getProperty(key).equals(expected.get(key)));
             }
             need("https://services.gradle.org/distributions/gradle-9.8.2-bin.zip".equals(props.getProperty("distributionUrl")) &&
                 "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607".equals(props.getProperty("distributionSha256Sum")) &&

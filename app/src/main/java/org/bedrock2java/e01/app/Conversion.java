@@ -43,6 +43,7 @@ final class Conversion {
     private int convert(Command command, Analyzer analyzer, Backend backend, Session session)
             throws InterruptedException {
         Mode mode = command.mode();
+        RunReport.Phase phase = RunReport.Phase.ANALYSIS;
         List<Finding> findings = List.of();
         List<Evidence> evidence = List.of();
         try {
@@ -54,10 +55,11 @@ final class Conversion {
             evidence = List.of(Evidence.ANALYZED);
             if (result instanceof Rejected) {
                 var code = findings.stream().filter(Conversion::error).findFirst().orElseThrow().code();
-                return stopped(session, command, "REJECTED", findings, evidence, code, 2);
+                return stopped(session, command, "REJECTED", findings, evidence, code, 2, phase);
             }
             checkCancellation();
             var plan = ((Ready) result).plan();
+            phase = RunReport.Phase.BUILD;
             var workspace = session.workspace(command.offline());
             var outcome = backend.build(plan, workspace);
             checkCancellation();
@@ -66,8 +68,9 @@ final class Conversion {
                 var all = new java.util.ArrayList<>(findings);
                 all.add(new Finding(safeCode(failed.code()), Severity.ERROR, plan.item().id(), "", "",
                         Fidelity.INVALID, failed.reason(), "No se publicó.", "Detener la conversión.", failed.remedy()));
-                return stopped(session, command, "FAILED", all, evidence, failed.code(), 1);
+                return stopped(session, command, "FAILED", all, evidence, failed.code(), 1, phase);
             }
+            phase = RunReport.Phase.VERIFICATION;
             if (!(outcome instanceof Built built)) throw new Failure("JAR-001");
             receipt.verify(plan, built, workspace, session);
             String status = findings.stream().anyMatch(Conversion::loss) ? "PARTIAL" : "SUCCESS";
@@ -82,13 +85,13 @@ final class Conversion {
         } catch (InterruptedException cancelled) {
             // No final tree may be visible. Keep the interrupt set for the caller.
             Thread.currentThread().interrupt();
-            return stopped(session, command, "FAILED", findings, evidence, "CANCELLED", 130);
+            return stopped(session, command, "FAILED", findings, evidence, "CANCELLED", 130, phase);
         } catch (IOException | RuntimeException failure) {
             if (Thread.currentThread().isInterrupted() || failure instanceof java.io.InterruptedIOException) {
                 Thread.currentThread().interrupt();
-                return stopped(session, command, "FAILED", findings, evidence, "CANCELLED", 130);
+                return stopped(session, command, "FAILED", findings, evidence, "CANCELLED", 130, phase);
             }
-            return stopped(session, command, "FAILED", findings, evidence, code(failure), 1);
+            return stopped(session, command, "FAILED", findings, evidence, code(failure), 1, phase);
         }
     }
 
@@ -96,7 +99,7 @@ final class Conversion {
         if (result == null || result.findings() == null || result.findings().size() > 512)
             throw new Failure("ANALYSIS-001");
         for (Finding f : result.findings()) {
-            if (f == null || f.severity() == null || f.fidelity() == null || !safeCode(f.code()).equals(f.code()))
+            if (!FindingCodes.accepts(f))
                 throw new Failure("ANALYSIS-001");
         }
         if (result instanceof Rejected && result.findings().stream().noneMatch(Conversion::error))
@@ -117,19 +120,17 @@ final class Conversion {
                     || plan.item().stack() < 1 || plan.item().stack() > 64 || plan.png() == null
                     || plan.pngSha256() == null || !plan.pngSha256().matches("[a-f0-9]{64}"))
                 throw new Failure("PLAN-001");
-            String base = "/minecraft:item/components/minecraft:";
+            var named = new java.util.HashSet<String>();
             var traces = new java.util.HashSet<String>();
             for (var f : ready.findings()) {
                 if (f.item() == null || !f.item().equals(plan.item().id()) || f.source() == null ||
                         f.property() == null || !f.property().startsWith("/")) throw new Failure("ANALYSIS-001");
-                if (loss(f) && !f.source().equals(plan.origin().itemSource())) throw new Failure("ANALYSIS-001");
-                if (f.source().equals(plan.origin().itemSource())) traces.add(f.property());
+                boolean origin = f.source().equals(plan.origin().itemSource());
+                if (loss(f) && !origin || FindingCodes.namedExact(f.code()) && (!origin || !named.add(f.code())))
+                    throw new Failure("ANALYSIS-001");
+                if (origin) traces.add(f.property());
             }
-            if (!traces.contains("/minecraft:item/description/identifier") ||
-                traces.stream().noneMatch(Set.of(base + "display_name", base + "display_name/value")::contains) ||
-                !traces.contains(base + "max_stack_size") ||
-                traces.stream().noneMatch(Set.of(base + "icon", base + "icon/textures/default")::contains))
-                throw new Failure("ANALYSIS-001");
+            if (!FindingCodes.hasAllProperties(traces)) throw new Failure("ANALYSIS-001");
         }
     }
 
@@ -157,22 +158,27 @@ final class Conversion {
     }
 
     private int stopped(Session s, Command cmd, String status, List<Finding> findings,
-                        List<Evidence> evidence, String code, int exit) {
+                        List<Evidence> evidence, String code, int exit, RunReport.Phase phase) {
         String safe = safeCode(code);
         try {
             var directory = s.failureDirectory();
-            reports.write(directory, new RunReport(status, cmd.mode(), evidence, findings, Map.of(), Map.of(), null, safe, cmd.offline()));
+            reports.write(directory, new RunReport(status, cmd.mode(), evidence, findings, Map.of(), Map.of(), null, safe, cmd.offline(), phase));
             String name = directory.getFileName().toString();
             if (name.matches("[.]b2j-failure-[a-f0-9-]{36}"))
                 err.println("Informe privado junto al destino solicitado: " + name + "/report.html");
         }
         catch (IOException | RuntimeException reportUnavailable) { err.println("Informe privado no disponible."); }
-        return diagnostic(safe, exit);
+        err.println("Bedrock2Java: " + safe + ". " + ReportPage.advice(safe, phase.name()));
+        return exit;
     }
     private static String safeCode(String code) {
-        return code != null && code.matches("[A-Z]{2,18}-[0-9]{3}|CANCELLED") ? code : "IO-001";
+        return FindingCodes.diagnostic(code);
     }
     private static String code(Exception exception) { return exception instanceof Failure f ? safeCode(f.code()) :
             exception instanceof org.bedrock2java.e01.host.HostFailure h ? safeCode(h.code()) : "IO-001"; }
-    private int diagnostic(String code, int exit) { err.println("Bedrock2Java: " + safeCode(code)); return exit; }
+    private int diagnostic(String code, int exit) {
+        String safe=safeCode(code);
+        err.println("Bedrock2Java: " + safe + ". " + ReportPage.advice(safe,""));
+        return exit;
+    }
 }

@@ -28,6 +28,8 @@ public final class ControlBackend implements Backend {
             Files.writeString(w.root().resolve("partial"),"not publishable");
             return new Failed("BUILD-001","Fallo sintético tardío.","Reintentar.",true);
         }
+        if(key.equals("build-limit") || key.equals("build-limit-early"))
+            return new Failed("LIMIT-001","Presupuesto sintético agotado.","Revisar límites.",!key.endsWith("-early"));
         if(key.equals("cancel")) throw new InterruptedException();
         if(key.equals("wait")) {Thread.sleep(60000);throw new AssertionError("test timeout");}
         var out=new TreeMap<String,byte[]>();
@@ -38,13 +40,13 @@ public final class ControlBackend implements Backend {
         out.put("project/settings.gradle",utf("rootProject.name='control'"));
         out.put("project/src/main/java/"+BASE+".java",utf("package org.bedrock2java.e01.app.testing; public final class FixtureMod {}"));
         var members=new TreeMap<String,byte[]>();
-        String root="assets/b2j_demo/", model="lima";
+        String[] item=p.item().id().split(":"); String ns=item[0], model=item[1], root="assets/"+ns+"/";
         members.put("fabric.mod.json",utf("{\"schemaVersion\":1,\"id\":\""+p.modId()+
             "\",\"version\":\"0.1.0\",\"entrypoints\":{\"main\":[\""+BASE.replace('/','.')+"\"]}}"));
-        members.put(root+"items/"+model+".json",utf("{\"model\":{\"type\":\"minecraft:model\",\"model\":\"b2j_demo:item/lima\"}}"));
-        members.put(root+"models/item/"+model+".json",utf("{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\"b2j_demo:item/lima\"}}"));
+        members.put(root+"items/"+model+".json",utf("{\"model\":{\"type\":\"minecraft:model\",\"model\":\""+ns+":item/"+model+"\"}}"));
+        members.put(root+"models/item/"+model+".json",utf("{\"parent\":\"minecraft:item/generated\",\"textures\":{\"layer0\":\""+ns+":item/"+model+"\"}}"));
         members.put(root+"textures/item/"+model+".png",p.png().data());
-        members.put(root+"lang/en_us.json",utf("{\"item.b2j_demo.lima\":\"Test Lima\"}"));
+        members.put(root+"lang/en_us.json",utf("{\"item."+ns+"."+model+"\":\"Test Lima\"}"));
         if(key.equals("invalid-model")) members.put(root+"models/item/"+model+".json",utf("{}"));
         members.forEach((n,b)->out.put("project/src/main/resources/"+n,b));
         try(var in=ControlBackend.class.getResourceAsStream("/"+BASE+".class")) {
@@ -54,6 +56,10 @@ public final class ControlBackend implements Backend {
         if(key.equals("jar-icon")) members.put(root+"textures/item/"+model+".png",new byte[]{1,2,3});
         var bytes=new ByteArrayOutputStream();
         try(var zip=new ZipOutputStream(bytes)) {
+            if(key.equals("archive-count-limit")) for(int i=0;i<257;i++) {
+                var extra=new ZipEntry("fixtures/resource"+i+".txt"); extra.setTime(315532800000L);
+                zip.putNextEntry(extra); zip.write(i); zip.closeEntry();
+            }
             if(key.equals("empty-jar-dir")) { var extra=new ZipEntry("other/");extra.setTime(315532800000L);zip.putNextEntry(extra);zip.closeEntry(); }
             for(var e:members.entrySet()) {var z=new ZipEntry(e.getKey());z.setTime(315532800000L);
                 zip.putNextEntry(z);zip.write(e.getValue());zip.closeEntry();}
@@ -64,7 +70,24 @@ public final class ControlBackend implements Backend {
         out.put(jar,contents);
         if(key.equals("unexpected")) out.put("project/unexpected.txt",utf("control"));
         if(key.equals("wrapper")) out.put("project/gradle/wrapper/gradle-wrapper.jar",new byte[]{42});
-        if(key.equals("properties")) out.put("project/gradle.properties",utf("unsupported.test=off"));
+        String auto="org.gradle.java.installations.auto-download", daemon="org.gradle.daemon";
+        String gp="archives_base_name="+p.modId()+"\n"+daemon+"=false\norg.gradle.jvmargs=-Xmx1G\n"+auto+"=false\n";
+        gp=switch(key) {
+            case "properties" -> gp+"unsupported.test=off\n";
+            case "near-key" -> gp+"mod_unrecognized=false\n";
+            case "wrong-id" -> gp.replace(p.modId(),"other_id");
+            case "auto-true" -> gp.replace(auto+"=false",auto+"=true");
+            case "daemon-true" -> gp.replace(daemon+"=false",daemon+"=true");
+            case "jvmargs-extra" -> gp.replace("-Xmx1G","-Xmx1G -Xmx2G");
+            case "duplicate-key" -> gp+auto+"=false\n";
+            case "decoded-duplicate" -> gp+"org.gradle.daem\\u006fn=false\n";
+            case "conflicting-key" -> auto+"=true\n"+gp;
+            default -> gp;
+        };
+        out.put("project/gradle.properties",utf(key.equals("receipt-property-budget") ? "#".repeat(65537) : gp));
+        if(key.equals("verification-limit")) out.put("project/README.md",new byte[(4<<20)+1]);
+        String wp="project/gradle/wrapper/gradle-wrapper.properties";
+        if(key.equals("wrapper-duplicate")) out.put(wp,utf(new String(out.get(wp),StandardCharsets.ISO_8859_1)+"\nvalidateDistributionUrl=true\n"));
         var hashes=new TreeMap<String,String>();
         for (var e:out.entrySet()) {
             Path target=w.root().resolve(e.getKey());Files.createDirectories(target.getParent());
