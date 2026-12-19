@@ -1,0 +1,4 @@
+# Release-owned gate. A cache entry, environment value or JVM property cannot override it.
+# Do not change this state until the whole transitive graph, derived objects and offline projection
+# have been independently reviewed against the exact Gradle/Loom versions on an authorized host.
+e01-offline-image/v1 INCOMPLETE

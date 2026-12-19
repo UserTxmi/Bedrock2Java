@@ -1,0 +1,85 @@
+E01-C R3 | authorized cloud | 2026-12-19 UTC | text evidence only
+Code checkpoint ad08801a65ff2f03d41be0d644036a2fe3842a0f tree 49bd9be7c5ef4996835a25811d9ee3a4d5b8b34e.
+
+[final-bootstrap] full private transcript SHA-256 ac8415475a643a5a26f4f8805f9306d529c855525544e4f8ad14982118f4d868
+Verified gradle-wrapper.jar
+Verified junit-platform-console-standalone-1.14.1.jar
+Verified picocli-4.7.7.jar
+Verified jackson-annotations-2.23.jar
+Verified jackson-core-2.23.1.jar
+Verified jackson-databind-2.23.1.jar
+Verified javapoet-0.24.0.jar
+
+[jdk] full private transcript SHA-256 e0e9b0d089da4d1a065216bedfdaf54aa95900a65231e5107a148e9c88cd1439
+PASS Linux x64 JDK tree baa3faa58dcc855367214e6feb339511eecd3e9608b81fc32871f4f448bbd862
+BUILD SUCCESSFUL in 3s
+10 actionable tasks: 1 executed, 9 up-to-date
+
+[host] full private transcript SHA-256 f229dc7700171bd13107ce6d9fa45287066767d60540d213b0d27a71c5bce298
+2026-12-19T05:39:16.078730962Z
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+bubblewrap 0.12.0
+UTC=2026-12-19T05:39:16.097672481Z os=Linux arch=amd64 requiredTools=true verifiedLibraryBindings=9
+Inventory only; no namespace creation or network access. Not a successful host probe.
+2026-12-19T05:39:16.121360361Z
+
+[final-normal] full private transcript SHA-256 2792bb46f3f80f8f0567d24f2746b3e184b8fa2e9e51fda9910acd2ed9effaee
+2026-12-19T05:42:01.570688323Z
+BUILD SUCCESSFUL in 7s
+14 actionable tasks: 5 executed, 9 up-to-date
+2026-12-19T05:42:09.002560033Z
+
+[final-delivery] full private transcript SHA-256 dfe484d42ebf87ba09a894560f567086ab770eb29be0e3d9e26fd4238129f209
+2026-12-19T05:42:09.069050632Z
+BUILD SUCCESSFUL in 7s
+14 actionable tasks: 14 executed
+2026-12-19T05:42:16.872582145Z
+
+[final-resolution] full private transcript SHA-256 825824d7428125cb96c56630dd4456b473781d8410937a3abda3009bedf40210
+2026-12-19T05:42:21.976894782Z
+offline-miss 2026-12-19T05:42:24.986999932Z..2026-12-19T05:42:24.996903726Z PASS expected CACHE-001; data only
+VERIFIED 269 raw objects, bytes=369943816; fresh home+repo files=268 bytes=369630212 manifest=a8ce1c904e88ad48c083a9ddd731d2b41224886740424616e4666e812ce5a951
+connected-cold 2026-12-19T05:42:24.999360661Z..2026-12-19T05:43:36.615695669Z PASS verified preparation only (no process)
+Independent SHA-256 reread of 268 materialized files PASS
+VERIFIED 269 raw objects, bytes=369943816; fresh home+repo files=268 bytes=369630212 manifest=a8ce1c904e88ad48c083a9ddd731d2b41224886740424616e4666e812ce5a951
+connected-warm 2026-12-19T05:43:36.631995893Z..2026-12-19T05:43:37.485540420Z PASS verified preparation only (no process)
+Independent SHA-256 reread of 268 materialized files PASS
+VERIFIED 269 raw objects, bytes=369943816; fresh home+repo files=268 bytes=369630212 manifest=a8ce1c904e88ad48c083a9ddd731d2b41224886740424616e4666e812ce5a951
+offline-warm 2026-12-19T05:43:37.499408126Z..2026-12-19T05:43:38.346329670Z PASS verified preparation only (no process)
+Independent SHA-256 reread of 268 materialized files PASS
+BUILD SUCCESSFUL in 1m 16s
+10 actionable tasks: 1 executed, 9 up-to-date
+2026-12-19T05:43:38.493461419Z
+
+[final-integrity] full private transcript SHA-256 90847cebbb7c8946452f746909edeaf2bd0cf70cb71abd4781084e571ed75f7f
+2026-12-19T05:43:38.494244929Z
+omitted 2026-12-19T05:43:46.039008965Z..2026-12-19T05:43:46.047522159Z PASS expected CACHE-001; preparation only; workspace unchanged
+altered-same-size 2026-12-19T05:43:46.050263204Z..2026-12-19T05:43:46.259871214Z PASS expected CACHE-001; preparation only; workspace unchanged
+2026-12-19T05:43:46.452445295Z source unchanged: 94b20051f58813d27b046cc2dc566c53283a841c9c11777ee99fbbefdd1f6145 269 verified entries (369943816 bytes). No subprocess or Loom.
+2026-12-19T05:43:47.401091373Z verified data only: 268 files, 369630212 bytes, layout SHA256=a8ce1c904e88ad48c083a9ddd731d2b41224886740424616e4666e812ce5a951 (no Loom)
+BUILD SUCCESSFUL in 8s
+11 actionable tasks: 2 executed, 9 up-to-date
+2026-12-19T05:43:47.538823467Z
+
+[final-edit-data] full private transcript SHA-256 4987fe69cad932fd791be82360ef82186b35fe75281bc71220c161ac0e2a0fae
+2026-12-19T05:42:16.891405058Z
+2026-12-19T05:42:21.347468879Z PREPARED DATA ONLY project=b2j_01eea15b7e6255b0b0ba3c867aaf677a files=14 originals=a8ce1c904e88ad48c083a9ddd731d2b41224886740424616e4666e812ce5a951 catalog=94b20051f58813d27b046cc2dc566c53283a841c9c11777ee99fbbefdd1f6145; no Loom or JAR
+2026-12-19T05:42:21.825522696Z PREPARED DATA ONLY project=b2j_01eea15b7e6255b0b0ba3c867aaf677a files=14 originals=a8ce1c904e88ad48c083a9ddd731d2b41224886740424616e4666e812ce5a951 catalog=94b20051f58813d27b046cc2dc566c53283a841c9c11777ee99fbbefdd1f6145; no Loom or JAR
+PASS preparation of two external copies (one Java operand edit); no product baseline, no Loom, no JAR or receipt.
+BUILD SUCCESSFUL in 4s
+10 actionable tasks: 1 executed, 9 up-to-date
+2026-12-19T05:42:21.974557633Z
+
+[final-detached] full private transcript SHA-256 c35f6ca683b1a62ab057b34439673763ab96356c81058208d9dd6cfbfd78adf3
+2026-12-19T05:42:53.951131249Z
+2026-12-19T05:43:42.408703774Z PREPARED DATA ONLY project=b2j_01eea15b7e6255b0b0ba3c867aaf677a files=14 originals=a8ce1c904e88ad48c083a9ddd731d2b41224886740424616e4666e812ce5a951 catalog=94b20051f58813d27b046cc2dc566c53283a841c9c11777ee99fbbefdd1f6145; no Loom or JAR
+BUILD SUCCESSFUL in 48s
+10 actionable tasks: 1 executed, 9 up-to-date
+2026-12-19T05:43:42.536480457Z
+
+Detached project manifests (hash of the sorted UTF-8 lines <file-sha256><two spaces><relative-path> LF):
+reference and unchanged copy: 14 files, 74d8dd52925ba4df99ceb05bf0c89c3f05f7bf51b8d02a318f5d26ee70df5b5a
+edited copy: 14 files, b5b950d9b555a91c314f268967286fbed23f0f07a2ca8508c96eeca1f43f70ff
+No Loom process, dynamic host probe, product/control JAR or Built in this cloud run.
