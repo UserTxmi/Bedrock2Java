@@ -1,6 +1,8 @@
 # E01-C blockers and unverified capabilities
 
-**Current R4 boundary:** the D134 C3 false rejection is fixed and demonstrated with an inert crossing. Neither the private intermediate nor any fresh production artifact was inspected in cloud R4. Only a separately authorized repeat of real Lima on the corrected head can verify a product receipt. The original class is not needed for section work; do not request it, relax verification or retry known host denials. [Evidence and next steps](R4.md).
+**Current R5 boundary:** No known ES-1 failure category is blocked. Unknown future producer shapes return a neutral Spanish diagnostic; review them rather than guessing a cause. The real three downstream reports, live transport, a namespace probe and product builds were intentionally not run; this change does not authorize integration, a real build or a fresh qualification campaign. #15 remains open. [Evidence and remaining scope](R5.md).
+
+**Prior R4 boundary:** the D134 C3 false rejection is fixed and demonstrated with an inert crossing. Neither the private intermediate nor any fresh production artifact was inspected in cloud R4. Only a separately authorized repeat of real Lima on the corrected head can verify a product receipt. The original class is not needed for section work; do not request it, relax verification or retry known host denials. [Evidence and next steps](R4.md).
 
 **Prior R3 boundary:** the exact D132 control was qualified offline by direction; its local execution permission is not reusable by the section. The prior cloud namespace prerequisite has not changed. Do not repeat the denial or relax it. Recheck both the editable rebuild and actual plan receipts using the [R3 runbook](R3.md) only on a compatible, separately authorized host. A different catalog, projection or recipe remains unqualified, even on that host.
 

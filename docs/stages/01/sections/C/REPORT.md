@@ -1,6 +1,8 @@
 # E01-C · DOT 03 · editable Fabric generation and production JAR boundary
 
-**Current R4:** [D134, causal regression and cloud checks](R4.md). The director reached successful Loom compilation on the prior head but got JAR-001, not a Built. The C3 correction accepts the inert registry-type crossing, including through C4’s receipt boundary; it does not claim to verify a new real mod or external rebuild.
+**Current R5:** [ES-1 cause inventory, genuine offline port, no-request transport controls, mutations and reinforced non-author review](R5.md). Public failure prose now originates in C. The adapter preserves the e01/v1 code, generation flag and side effects; the old English reconnect advice is gone from an offline failure. The product and integration are not accepted by this evidence.
+
+**Prior R4:** [D134, causal regression and cloud checks](R4.md). The director reached successful Loom compilation on the prior head but got JAR-001, not a Built. The C3 correction accepts the inert registry-type crossing, including through C4’s receipt boundary; it does not claim to verify a new real mod or external rebuild.
 
 **Prior R3:** [R3 evidence, checks and reproduction](R3.md). Technical direction observed one fixed offline control, not five product builds. C independently verified the evidence binding, unchanged effective recipe, data-only preparation and section behavior. No production JAR or `Built` receipt was produced in this cloud run.
 

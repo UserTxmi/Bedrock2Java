@@ -1,6 +1,8 @@
 # E01-C status · 2026-12-19 UTC
 
-**Current R4 status:** D134 identified a false rejection after a real offline Lima compilation on the preceding revision. The inspector now uses the single reviewed 26.3 interface fact. Synthetic inspectors and receipt-boundary tests prove the correction and its reversal; there is no corrected-revision product receipt yet. [R4 evidence and reviewer results](R4.md).
+**Current R5 status:** ES-1 is corrected at the real C output port. With a new empty offline cache, Lima returns Spanish `CACHE-001`, `generated=true`, its 14 editable files and no mod. The independent R4 review found the D132 qualification unchanged. These tests do not claim a product build. [Public outcomes and D108](R5.md).
+
+**Prior R4 status:** D134 identified a false rejection after a real offline Lima compilation on the preceding revision. The inspector now uses the single reviewed 26.3 interface fact. Synthetic inspectors and receipt-boundary tests prove the correction and its reversal; there is no corrected-revision product receipt yet. [R4 evidence and reviewer results](R4.md).
 
 **Prior R3 status:** the installed Backend recognizes only the D132 catalog/layout/recipe attestation. It still checks its own host, pins and containment. Section verification and external-project preparation are not product builds. The five real products, a byte-identical external rebuild and the edited-stack build await a separately authorized capable host. [R3 evidence](R3.md).
 
