@@ -1,8 +1,9 @@
 rootProject.name = 'bedrock2java'
-def sections = [A: ['host', 'app'], B: ['bedrock', 'analysis'], C: ['fabric', 'build-adapter']]
+def sections = [A: ['host', 'app'], B: ['bedrock', 'analysis'], C: ['inspection-report']]
 def selected = providers.gradleProperty('section').getOrElse('all')
 if (selected != 'all' && !sections.containsKey(selected)) throw new GradleException('Use A, B, C or all')
 include 'contracts'
+if (selected == 'all') include 'fabric', 'build-adapter'
 sections.each { letter, modules ->
     if (selected in ['all', letter]) modules.each { include it }
 }

@@ -41,7 +41,8 @@ if __name__ == '__main__':
     home = Path(os.environ['GRADLE_USER_HOME'])
     if not home.is_absolute():
         raise SystemExit('Set GRADLE_USER_HOME to an absolute private path')
-    for line in (ROOT / 'gradle/e01.lock').read_text(encoding='ascii').splitlines():
-        if line and not line.startswith('#'):
-            checksum, relative = line.split()
-            provision(relative, checksum, home / 'b2j', args.offline)
+    for lock in ('e01.lock', 'inspect.lock'):
+        for line in (ROOT / 'gradle' / lock).read_text(encoding='ascii').splitlines():
+            if line and not line.startswith('#'):
+                checksum, relative = line.split()
+                provision(relative, checksum, home / 'b2j', args.offline)

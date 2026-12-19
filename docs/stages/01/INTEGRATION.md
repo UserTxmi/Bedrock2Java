@@ -1,5 +1,7 @@
 # INTEGRATION · E01 · accepted scope and stage consolidation
 
+Final update · 2026-12-19 UTC. D146 completed five merges including #17, then stopped after two HOST-001 app failures on unsupported Btrfs test inputs. D147 used the same tree with separate read-only tmpfs examples: 779 passed including both app cases, four conditional skips, zero failures, installation 13/13 and 39 output files equal to D140. D148 merged [#18](https://github.com/UserTxmi/Bedrock2Java/pull/18) at `b84f37c21bebed761c1a70ed624197c274d395d1`, tree `30218b27106800f829056b5493cf765d097d2492` identical to tested `stage/01` head `e84060a8ea1a64297c3d70e5cb2ec6f7bfb8e14b`. D149 annotated `stage-01` on that merge. No Release. The earlier cutoffs below are historical.
+
 Cutoff: 2026-12-19 20:43 UTC, after four stage merges and before the documentation PR and final regression. This supplements the original D130 checklist below and the experimental [DOT 01 report](integration/REPORT.md). That report used an empty cache; it does not claim successful product builds. D145 accepted the later private candidate, not the experimental branch in isolation.
 
 ## Identity and review

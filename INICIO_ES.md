@@ -1,5 +1,7 @@
 # Bedrock2Java · Inicio de la FASE 00.10
 
+**Archivo histórico, no ejecutar estos pasos de inicialización.** El repositorio ya existe. E01 quedó identificada como `stage-01`. Para E02 consultá el [plan de verificación](docs/stages/02/ACCEPTANCE_ES.md).
+
 Se aprobaron D01–D100. Este paquete prepara el repositorio y los encargos. Todavía no hay un conversor ejecutable. El nombre previsto del repositorio es Bedrock2Java. No se comprobó su disponibilidad ni se publicó el contenido.
 
 ## Preparar la base una sola vez

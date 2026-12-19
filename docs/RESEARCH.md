@@ -1,5 +1,7 @@
 # Research register
 
+[E02 P01 record](stages/02/TOOLS.md): legacy intake, official manifest reference, bounded ZIP metadata and real inspection oracle. Hostile archive validation remains a section responsibility.
+
 ENV-01 and [TECH-01](research/TECH-01-CLOSURE.md) closed H00. This register lists research questions, not automatic execution authority. See the [E01 selection record](stages/01/TOOLS.md). Review the legacy toolkit by family before implementation, recording the inspected commit. Its internal audit remains partial.
 
 | ID | Question and evidence |

@@ -150,6 +150,10 @@ All entries approved. A dash identifies direct instructions. Preserve the origin
 | D144 | - | Test first connected conversion and cache reuse under bounded observation. Consumed. |
 | D145 | - | Accept and close [E01](stages/01/INTEGRATION.md) for the tested Linux x64 synthetic profile only. Retain D08 and documented limitations. No implicit merge, release or next stage. |
 | D146 | - | Consolidate the four audited PRs and one documentation PR into stage/01, then one bounded offline regression. Only on success, open a draft PR to main. No merge to main, CI, tag, release or E02. |
+| D147 | - | One new offline regression of the same tree with corrected storage for examples. Draft PR on success only. Consumed. |
+| D148 | - | Integrate the verified E01 tree in main by merge commit through PR #18. Completed. |
+| D149 | - | Mark the E01 integration commit with annotated tag `stage-01`. No Release. Completed. |
+| D150 | - | Advance to [E02](stages/02/STAGE.md): inspect real pack layouts and declared dependencies, retaining E01 conversion as a regression baseline. No automatic integration or acceptance. |
 
 ## ENV-01 acceptance · 2026-12-18
 
