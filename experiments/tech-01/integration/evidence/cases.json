@@ -1,0 +1,287 @@
+{
+  "azure-1": {
+    "build_admitted": true,
+    "c_report": "GENERATED",
+    "c_report_sha256": "e530df198b4c6494498b6c2a4dc9ddd1780f90692977d2e56a688c6708ff4961",
+    "events": [
+      {
+        "elapsed_s": 0.647,
+        "exit": 0,
+        "stage": "converter"
+      },
+      {
+        "elapsed_s": 0.281,
+        "exit": 0,
+        "stage": "emitter"
+      }
+    ],
+    "input_manifest_sha256": "2290947a89d9fafe34e2cd639ded69c101392b7a992d8a2a9d71ffda93eaaaba",
+    "input_png_sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+    "invocation_counts": {
+      "converter": 1,
+      "emitter": 1,
+      "gradle": 0
+    },
+    "isolation_preflight": "oracle absent; both allowed files opened and read; socket creation denied",
+    "item_json_sha256": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87",
+    "payload": {
+      "icon": "icon.png",
+      "id": "b2j_test:azure",
+      "maxStackSize": 8,
+      "name": "Test Azure",
+      "schema": 1,
+      "sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c"
+    },
+    "payload_manifest_sha256": "ec267175c057f1e8fb3548c9a898ec3da2a5d02d85fee25d7eb486509dfea07e",
+    "project_files_sha256": "eebac03af27f4edbc0d68443d29295d1ba9a962d72ee66a1289c8cfe50e8d6c5",
+    "source_resource_manifest": {
+      "src/main/java/org/bedrock2java/probe/ProbeMod.java": "7b0fa5a774b8490de21671f31904a1ec9d545e6ca49d6bd9ceb544ebf17e8b2c",
+      "src/main/resources/assets/b2j_test/items/azure.json": "12700b465962d898bac8ec6c4c3e0a87243df05e2abf49fdecabec6bb6e780d5",
+      "src/main/resources/assets/b2j_test/lang/en_us.json": "b537a0290a5fe46fe0936d51a72b91411a7b82adfb9d3d3fef0c6eac58776e6f",
+      "src/main/resources/assets/b2j_test/models/item/azure.json": "dde50d4650bf3da1274e72aefacba031988249100aa9e719165b6a301c87584d",
+      "src/main/resources/assets/b2j_test/textures/item/azure.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+      "src/main/resources/fabric.mod.json": "d008dfea2424301a51e71d51a755292043b83fe2726179dadacff1d29a1f4b65"
+    },
+    "source_resource_manifest_sha256": "8372eb5f11aae094af3801143e8728944a49f624520bc6c54a129c7bd1ad6bd8"
+  },
+  "azure-2": {
+    "build_admitted": true,
+    "c_report": "GENERATED",
+    "c_report_sha256": "e530df198b4c6494498b6c2a4dc9ddd1780f90692977d2e56a688c6708ff4961",
+    "events": [
+      {
+        "elapsed_s": 0.398,
+        "exit": 0,
+        "stage": "converter"
+      },
+      {
+        "elapsed_s": 0.214,
+        "exit": 0,
+        "stage": "emitter"
+      }
+    ],
+    "input_manifest_sha256": "2290947a89d9fafe34e2cd639ded69c101392b7a992d8a2a9d71ffda93eaaaba",
+    "input_png_sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+    "invocation_counts": {
+      "converter": 1,
+      "emitter": 1,
+      "gradle": 0
+    },
+    "isolation_preflight": "oracle absent; both allowed files opened and read; socket creation denied",
+    "item_json_sha256": "17d508dafb774777c514b578f68520bb6ccf6afc839f863f098d8b73b46b2e87",
+    "payload": {
+      "icon": "icon.png",
+      "id": "b2j_test:azure",
+      "maxStackSize": 8,
+      "name": "Test Azure",
+      "schema": 1,
+      "sha256": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c"
+    },
+    "payload_manifest_sha256": "ec267175c057f1e8fb3548c9a898ec3da2a5d02d85fee25d7eb486509dfea07e",
+    "project_files_sha256": "eebac03af27f4edbc0d68443d29295d1ba9a962d72ee66a1289c8cfe50e8d6c5",
+    "source_resource_manifest": {
+      "src/main/java/org/bedrock2java/probe/ProbeMod.java": "7b0fa5a774b8490de21671f31904a1ec9d545e6ca49d6bd9ceb544ebf17e8b2c",
+      "src/main/resources/assets/b2j_test/items/azure.json": "12700b465962d898bac8ec6c4c3e0a87243df05e2abf49fdecabec6bb6e780d5",
+      "src/main/resources/assets/b2j_test/lang/en_us.json": "b537a0290a5fe46fe0936d51a72b91411a7b82adfb9d3d3fef0c6eac58776e6f",
+      "src/main/resources/assets/b2j_test/models/item/azure.json": "dde50d4650bf3da1274e72aefacba031988249100aa9e719165b6a301c87584d",
+      "src/main/resources/assets/b2j_test/textures/item/azure.png": "93478d8f5eb117bdf25ddc0d132b6c6f098e1a72b80d3444a13fcf8575ce7b3c",
+      "src/main/resources/fabric.mod.json": "d008dfea2424301a51e71d51a755292043b83fe2726179dadacff1d29a1f4b65"
+    },
+    "source_resource_manifest_sha256": "8372eb5f11aae094af3801143e8728944a49f624520bc6c54a129c7bd1ad6bd8"
+  },
+  "missing-empty": {
+    "build_admitted": false,
+    "events": [
+      {
+        "elapsed_s": 0.328,
+        "exit": 2,
+        "stage": "converter"
+      }
+    ],
+    "failure_object": {
+      "code": "TEXTURE-001",
+      "id": "b2j_test:missing",
+      "schema": 1,
+      "source": "RP/textures/items/missing.png",
+      "status": "REJECTED"
+    },
+    "input_manifest_sha256": "ad5d7aa339d4e4423fda1f8f68d4b9e4f54551c5e1e03cd200b467587f03a370",
+    "invocation_counts": {
+      "converter": 1,
+      "emitter": 0,
+      "gradle": 0
+    },
+    "isolation_preflight": "oracle absent; both allowed files opened and read; socket creation denied",
+    "output_after_sha256": "5666a890c1e1bb81d112ea33e5fc30a926d5163dae4cd704a906e8e3d95bc266",
+    "output_before_sha256": "5666a890c1e1bb81d112ea33e5fc30a926d5163dae4cd704a906e8e3d95bc266",
+    "prior_payload": false,
+    "prior_project": false,
+    "prior_real_mod_jars": 0,
+    "stderr_code": "TEXTURE-001"
+  },
+  "missing-prior": {
+    "build_admitted": false,
+    "events": [
+      {
+        "elapsed_s": 0.339,
+        "exit": 2,
+        "stage": "converter"
+      }
+    ],
+    "failure_object": {
+      "code": "TEXTURE-001",
+      "id": "b2j_test:missing",
+      "schema": 1,
+      "source": "RP/textures/items/missing.png",
+      "status": "REJECTED"
+    },
+    "input_manifest_sha256": "ad5d7aa339d4e4423fda1f8f68d4b9e4f54551c5e1e03cd200b467587f03a370",
+    "invocation_counts": {
+      "converter": 1,
+      "emitter": 0,
+      "gradle": 0
+    },
+    "isolation_preflight": "oracle absent; both allowed files opened and read; socket creation denied",
+    "output_after_sha256": "e297a9911497ccc33d8c4cacb3669d2957633c130173deeb6a5ecce843f2b076",
+    "output_before_sha256": "e297a9911497ccc33d8c4cacb3669d2957633c130173deeb6a5ecce843f2b076",
+    "prior_payload": true,
+    "prior_project": true,
+    "prior_real_mod_jars": 0,
+    "stderr_code": "TEXTURE-001"
+  },
+  "ruby-1": {
+    "build_admitted": true,
+    "c_report": "GENERATED",
+    "c_report_sha256": "002f8340f3acdc8e758a526bc017cddfd92d7804e8ab6bb262edb55149cf5125",
+    "events": [
+      {
+        "elapsed_s": 0.651,
+        "exit": 0,
+        "stage": "converter"
+      },
+      {
+        "elapsed_s": 0.253,
+        "exit": 0,
+        "stage": "emitter"
+      }
+    ],
+    "input_manifest_sha256": "0ff99a28dda633d0d34305c156baf515a881eba9b665eab6ac80cb939ae637c6",
+    "input_png_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+    "invocation_counts": {
+      "converter": 1,
+      "emitter": 1,
+      "gradle": 0
+    },
+    "isolation_preflight": "oracle absent; both allowed files opened and read; socket creation denied",
+    "item_json_sha256": "74226c0b0f5d0a447e407141f337adf347a503f30804ec0c9ce01ddc78f964fd",
+    "payload": {
+      "icon": "icon.png",
+      "id": "b2j_test:ruby",
+      "maxStackSize": 16,
+      "name": "Test Ruby",
+      "schema": 1,
+      "sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+    },
+    "payload_manifest_sha256": "82690b676a0d27c3e061ff73392c4b9735b06e6209fa16a8175f3414425d3c9e",
+    "project_files_sha256": "2488f88cdb0e35e17cd1b88525ef684302f0d2bdd492af461169e769a1797b6f",
+    "source_resource_manifest": {
+      "src/main/java/org/bedrock2java/probe/ProbeMod.java": "23a38f5eb49f16c716993c198f4ac1d5e57f70d522ad877023a9db34b8714710",
+      "src/main/resources/assets/b2j_test/items/ruby.json": "9228b49e29397c5734aade10fafd6a2a8294312eede5adad2d431bfe4c74165c",
+      "src/main/resources/assets/b2j_test/lang/en_us.json": "6733e47629d25bec2cccdc6a1b959f7b24969428b173f1e5ff0507a6fdf496a1",
+      "src/main/resources/assets/b2j_test/models/item/ruby.json": "056f96afeff7a6290e92c595c1ce6dac66fc751163741e35c570b18ce4258b40",
+      "src/main/resources/assets/b2j_test/textures/item/ruby.png": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+      "src/main/resources/fabric.mod.json": "d008dfea2424301a51e71d51a755292043b83fe2726179dadacff1d29a1f4b65"
+    },
+    "source_resource_manifest_sha256": "de668fce885ae2cf69e82d9eba0041ca46104f1d2cf797bb5de1e1ec28979014"
+  },
+  "ruby-2": {
+    "build_admitted": true,
+    "c_report": "GENERATED",
+    "c_report_sha256": "002f8340f3acdc8e758a526bc017cddfd92d7804e8ab6bb262edb55149cf5125",
+    "events": [
+      {
+        "elapsed_s": 0.434,
+        "exit": 0,
+        "stage": "converter"
+      },
+      {
+        "elapsed_s": 0.34,
+        "exit": 0,
+        "stage": "emitter"
+      }
+    ],
+    "input_manifest_sha256": "0ff99a28dda633d0d34305c156baf515a881eba9b665eab6ac80cb939ae637c6",
+    "input_png_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+    "invocation_counts": {
+      "converter": 1,
+      "emitter": 1,
+      "gradle": 0
+    },
+    "isolation_preflight": "oracle absent; both allowed files opened and read; socket creation denied",
+    "item_json_sha256": "74226c0b0f5d0a447e407141f337adf347a503f30804ec0c9ce01ddc78f964fd",
+    "payload": {
+      "icon": "icon.png",
+      "id": "b2j_test:ruby",
+      "maxStackSize": 16,
+      "name": "Test Ruby",
+      "schema": 1,
+      "sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+    },
+    "payload_manifest_sha256": "82690b676a0d27c3e061ff73392c4b9735b06e6209fa16a8175f3414425d3c9e",
+    "project_files_sha256": "2488f88cdb0e35e17cd1b88525ef684302f0d2bdd492af461169e769a1797b6f",
+    "source_resource_manifest": {
+      "src/main/java/org/bedrock2java/probe/ProbeMod.java": "23a38f5eb49f16c716993c198f4ac1d5e57f70d522ad877023a9db34b8714710",
+      "src/main/resources/assets/b2j_test/items/ruby.json": "9228b49e29397c5734aade10fafd6a2a8294312eede5adad2d431bfe4c74165c",
+      "src/main/resources/assets/b2j_test/lang/en_us.json": "6733e47629d25bec2cccdc6a1b959f7b24969428b173f1e5ff0507a6fdf496a1",
+      "src/main/resources/assets/b2j_test/models/item/ruby.json": "056f96afeff7a6290e92c595c1ce6dac66fc751163741e35c570b18ce4258b40",
+      "src/main/resources/assets/b2j_test/textures/item/ruby.png": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+      "src/main/resources/fabric.mod.json": "d008dfea2424301a51e71d51a755292043b83fe2726179dadacff1d29a1f4b65"
+    },
+    "source_resource_manifest_sha256": "de668fce885ae2cf69e82d9eba0041ca46104f1d2cf797bb5de1e1ec28979014"
+  },
+  "ruby-stack5": {
+    "build_admitted": true,
+    "c_report": "GENERATED",
+    "c_report_sha256": "45719219f676a43431c081c62b0edb78f96f78b6787069c48f2372288dbcca8d",
+    "events": [
+      {
+        "elapsed_s": 0.38,
+        "exit": 0,
+        "stage": "converter"
+      },
+      {
+        "elapsed_s": 0.255,
+        "exit": 0,
+        "stage": "emitter"
+      }
+    ],
+    "input_manifest_sha256": "a95c3a4082b0f9b2c9bc7c05209f4027da802de5009b8b7cb38ea69993a68e86",
+    "input_png_sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+    "invocation_counts": {
+      "converter": 1,
+      "emitter": 1,
+      "gradle": 0
+    },
+    "isolation_preflight": "oracle absent; both allowed files opened and read; socket creation denied",
+    "item_json_sha256": "711150b62d2ac1029023569199b2b6b49528bb5ed73667dc5511e4e2ef72aeb4",
+    "payload": {
+      "icon": "icon.png",
+      "id": "b2j_test:ruby",
+      "maxStackSize": 5,
+      "name": "Test Ruby",
+      "schema": 1,
+      "sha256": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa"
+    },
+    "payload_manifest_sha256": "b2a55b37848e8ffe60585d6b7ff69d5b54fb76d9b81291816850a431d58e50d9",
+    "project_files_sha256": "fb53bfb9810f7f1d092876832b4670c51927a690acb2b8f8cf08b02de100ac6d",
+    "source_resource_manifest": {
+      "src/main/java/org/bedrock2java/probe/ProbeMod.java": "7f719b25259c24ca6b02914ee22d033e19707ba3103c05ef49d1532686b45eb0",
+      "src/main/resources/assets/b2j_test/items/ruby.json": "9228b49e29397c5734aade10fafd6a2a8294312eede5adad2d431bfe4c74165c",
+      "src/main/resources/assets/b2j_test/lang/en_us.json": "6733e47629d25bec2cccdc6a1b959f7b24969428b173f1e5ff0507a6fdf496a1",
+      "src/main/resources/assets/b2j_test/models/item/ruby.json": "056f96afeff7a6290e92c595c1ce6dac66fc751163741e35c570b18ce4258b40",
+      "src/main/resources/assets/b2j_test/textures/item/ruby.png": "5e2e3182c6a049dd4757e2ec6e5c7855ad9d59183c348e330e15088c8e1430aa",
+      "src/main/resources/fabric.mod.json": "d008dfea2424301a51e71d51a755292043b83fe2726179dadacff1d29a1f4b65"
+    },
+    "source_resource_manifest_sha256": "c19460692358372ec85f37282d7a458e3da5f861ddf9e7cf920f239f6730cc27"
+  }
+}

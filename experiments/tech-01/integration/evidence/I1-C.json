@@ -1,0 +1,462 @@
+{
+  "commit": "f4da03d517f14aa7b281793851d9c8a78de83f92",
+  "date_utc": "2026-12-19",
+  "dependencies": [
+    {
+      "bytes": 603591,
+      "name": "jackson-core-2.23.1.jar",
+      "sha256": "1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2",
+      "status": "PASS"
+    },
+    {
+      "bytes": 108010,
+      "name": "javapoet-0.24.0.jar",
+      "sha256": "5c3e67c253150147ddd553f5ec36c5bd2febbf6d49141f7dd5871df97c73eb21",
+      "status": "PASS"
+    }
+  ],
+  "end_suites_utc": "00:10:04",
+  "freeze": {
+    "entries_after": 27,
+    "entries_before": 27,
+    "manifest_sha256": "87c62275256cc298555b201bcface3a5ef96ab2c3ef1571da22e73cbaa3a1eea",
+    "status": "PASS"
+  },
+  "package": {
+    "availability": "Private, this cloud session; not a production mod; no binary published.",
+    "bytes": 746782,
+    "command": "sh c/emitter/build.sh c/control /PRIVATE/emitter.jar",
+    "exit": 0,
+    "matches_reference": true,
+    "sha256": "a3a91872138e463ea3446aa488af08369ff60676a98b9b1a801e11e2926335a8",
+    "status": "PASS"
+  },
+  "scope": "I1-C, independent pinned clean C checkout; golden payloads only in these two regression programs, never integration inputs; no Gradle, Loom control, client, server or CI.",
+  "section_tree": "e6d1620b58e339033357b3dff2a3aef518968363",
+  "start_build_utc": "00:09:39",
+  "suites": [
+    {
+      "checked": 59,
+      "command": "python3 -B c/emitter/tests/EmitterTest.py EMITTER_JAR FROZEN_CASES",
+      "criteria": [
+        {
+          "criterion": "ruby/cli",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/item-definition",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/model",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/png-integrity",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/translation",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/mod-metadata",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/registration-source",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/honest-evidence",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/editable-wrapper",
+          "status": "PASS"
+        },
+        {
+          "criterion": "ruby/all-project-bytes-repeat",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/cli",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/item-definition",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/model",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/png-integrity",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/translation",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/mod-metadata",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/registration-source",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/honest-evidence",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/editable-wrapper",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure/all-project-bytes-repeat",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/cli",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/item-definition",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/model",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/png-integrity",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/translation",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/mod-metadata",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/registration-source",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/honest-evidence",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutated/editable-wrapper",
+          "status": "PASS"
+        },
+        {
+          "criterion": "unknown-schema/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "boolean-schema/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "uppercase-id/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "relative-id/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "absolute-id/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "nonportable-id/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "wrong-icon-path/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "absolute-icon/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "decimal-stack/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "high-stack/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "zero-stack/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "string-stack/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "hash-mismatch/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "uppercase-digest/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "empty-name/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "unexpected-key/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "duplicate-key/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "malformed-json/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "trailing-json/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "non-utf8/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "too-big-json/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "missing-field/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "unexpected-entry/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "wrong-image-format-with-matching-hash/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "linked-input/rejected-before-writing",
+          "status": "PASS"
+        },
+        {
+          "criterion": "linked-output-parent",
+          "status": "PASS"
+        },
+        {
+          "criterion": "existing-output-preserved",
+          "status": "PASS"
+        },
+        {
+          "criterion": "no-input-overlap",
+          "status": "PASS"
+        },
+        {
+          "criterion": "missing-has-no-emittable-payload",
+          "status": "PASS"
+        },
+        {
+          "criterion": "usage-status",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "stdout_sha256": "3e7bdb356c71b9fc1b710e2785364b781bda34174ab0e04e27d8193fa286f42a",
+      "test_sha256": "adb5887061f4948419633e9f91197beae162e29c847403b0f424b36bbd753543"
+    },
+    {
+      "checked": 40,
+      "command": "python3 -B c/emitter/tests/R1ProfileTest.py EMITTER_JAR FROZEN_CASES",
+      "criteria": [
+        {
+          "criterion": "ruby-16",
+          "status": "PASS"
+        },
+        {
+          "criterion": "azure-8",
+          "status": "PASS"
+        },
+        {
+          "criterion": "mutation-5",
+          "status": "PASS"
+        },
+        {
+          "criterion": "stack-1",
+          "status": "PASS"
+        },
+        {
+          "criterion": "stack-64",
+          "status": "PASS"
+        },
+        {
+          "criterion": "stack-0",
+          "status": "PASS"
+        },
+        {
+          "criterion": "stack-65",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-256-letters",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-256-including-supplementary",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-257",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-embedded-format",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-no-silent-normalization",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-blank",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-iso-control",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-lone-high-surrogate",
+          "status": "PASS"
+        },
+        {
+          "criterion": "name-lone-low-surrogate",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-160",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-161",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-101-segment",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-100-namespace",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-101-namespace",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-con-aux",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-reserved-extension",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-trailing-dot",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-empty-segment",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-dot-segment",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-parent-segment",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-nested-reserved",
+          "status": "PASS"
+        },
+        {
+          "criterion": "id-nested-valid",
+          "status": "PASS"
+        },
+        {
+          "criterion": "png-256x256",
+          "status": "PASS"
+        },
+        {
+          "criterion": "png-257x256",
+          "status": "PASS"
+        },
+        {
+          "criterion": "png-256x257",
+          "status": "PASS"
+        },
+        {
+          "criterion": "png-one-mib",
+          "status": "PASS"
+        },
+        {
+          "criterion": "png-over-one-mib",
+          "status": "PASS"
+        },
+        {
+          "criterion": "json-8192-valid",
+          "status": "PASS"
+        },
+        {
+          "criterion": "json-8193-valid",
+          "status": "PASS"
+        },
+        {
+          "criterion": "preserve-existing-file",
+          "status": "PASS"
+        },
+        {
+          "criterion": "preserve-existing-empty-directory",
+          "status": "PASS"
+        },
+        {
+          "criterion": "preserve-existing-directory",
+          "status": "PASS"
+        },
+        {
+          "criterion": "missing-no-payload",
+          "status": "PASS"
+        }
+      ],
+      "exit": 0,
+      "status": "PASS",
+      "stdout_sha256": "e74ca8b49f56e25b12d3b23ec32676904a3827c5144a851cf2157618e46d0c24",
+      "test_sha256": "0778427614b83384462987a12d685f111f0edce35eae471c6702dc365a755562"
+    }
+  ],
+  "template": {
+    "command": "(cd c/control && sha256sum -c ../emitter/template.sha256)",
+    "entries": 9,
+    "manifest_sha256": "6710f7c20db02d7b650407a27f0ebee1b38ac1451c72c40b1bbf5c75e73bcf92",
+    "status": "PASS"
+  },
+  "toolchain": "Linux x86_64 / Debian 13; Eclipse Temurin 25.0.5.1+2-LTS; javac 25.0.5.1; Python 3.12.16"
+}

@@ -1,0 +1,85 @@
+{
+  "base": {
+    "commit": "341a36ad1bb246c83429bcca4e02ef14f1eb56ef",
+    "ref": "research/tech-01",
+    "tree": "d1784007214412655f493694eed457d51e6a54ac"
+  },
+  "frozen_package": {
+    "entries": 27,
+    "git_blob": "72ce319dd08168affcfaec030cac9e978e60764b",
+    "path": "docs/research/TECH-01/SHA256SUMS",
+    "sha256": "87c62275256cc298555b201bcface3a5ef96ab2c3ef1571da22e73cbaa3a1eea"
+  },
+  "local_test_checkpoint": "5e35356611b32c8dab1ae640780f3e5a518d3614",
+  "repository": "https://github.com/UserTxmi/Bedrock2Java",
+  "runnable_only_full_tree": "4234e0a2d556e87963471469899b608f157e19b0",
+  "runnable_only_integration_subtree": "e5032a1c0c01d3f1211fdd142b7cf9b7aa986ca3",
+  "sections": {
+    "a": {
+      "added_files": 33,
+      "commit": "f1f3bd81569df217b52a86488924b0d6a15c6ed9",
+      "executable_files": 1,
+      "merge_sha": null,
+      "path": "experiments/tech-01/a",
+      "ref": "research/tech-01-a",
+      "source_pr": 8,
+      "subtree": "ff95ed50ae4de42898606fbffd7477c3de578fe8"
+    },
+    "b": {
+      "added_files": 42,
+      "commit": "fa116df7fdfb2ef325357de69bac20e0cb05573a",
+      "executable_files": 0,
+      "merge_sha": null,
+      "path": "experiments/tech-01/b",
+      "ref": "research/tech-01-b",
+      "source_pr": 6,
+      "subtree": "b4460d68d32deb32614feb38082aa81268a19564"
+    },
+    "c": {
+      "added_files": 45,
+      "commit": "f4da03d517f14aa7b281793851d9c8a78de83f92",
+      "executable_files": 3,
+      "merge_sha": null,
+      "path": "experiments/tech-01/c",
+      "ref": "research/tech-01-c",
+      "source_pr": 7,
+      "subtree": "e6d1620b58e339033357b3dff2a3aef518968363"
+    }
+  },
+  "temporary_composition": {
+    "executables": 4,
+    "experiments/tech-01": "aae5e5196819d1ad07f48adfdd61e82e2b96fb73",
+    "files": 120,
+    "full_git_tree": "1a220b3d2ca80bf37dee084a8a568dd168ff7a05",
+    "published": false
+  },
+  "tested_runnable_files": {
+    "assemble.py": "cda9fd36c2a1e565b0e7335fb6c9698a5ae47d93f333dbc38341b82ca78d33cb",
+    "build_projects.py": "56e97ef10aee8a18c5859f5d4efb167bb0033f1b01391e509317fb49156dde0c",
+    "cases.py": "3c1f438a6c5fe74f90a20b0827af5369a9ba05b5538dbdee752154a7db2097c4",
+    "validate_components.sh": "64f0985f253b3946110d2118bf0152ab1bde9bcc72b79b89414163a25ad5621c"
+  },
+  "toolchain": {
+    "frozen_coordinates": {
+      "fabricApi": "net.fabricmc.fabric-api:fabric-api:0.169.0+26.3",
+      "loader": "net.fabricmc:fabric-loader:0.20.1",
+      "loom": "net.fabricmc:fabric-loom:1.19.6",
+      "minecraft": "26.3"
+    },
+    "gradle": {
+      "bytes": 151620138,
+      "distribution": "https://downloads.gradle.org/distributions/gradle-9.8.2-bin.zip",
+      "license": "Apache-2.0; see Gradle distribution LICENSE and NOTICE",
+      "publishedChecksums": "https://gradle.org/release-checksums/",
+      "sha256": "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607",
+      "version": "9.8.2",
+      "wrapperJarSha256": "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
+    },
+    "jdk": {
+      "bytes": 141362230,
+      "file": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+      "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+    }
+  }
+}

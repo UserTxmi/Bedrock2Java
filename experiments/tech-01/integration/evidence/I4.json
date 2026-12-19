@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "case": "ruby-1",
+      "gradle_home": "private fresh cache/ruby-1",
+      "phases": {
+        "cold": {
+          "command": "./gradlew --no-daemon --console=plain clean build",
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "measurement": {
+            "cache_after": {
+              "dependencies": {
+                "logical_bytes": 16535015,
+                "regular_files": 89
+              },
+              "whole_home": {
+                "logical_bytes": 228557993,
+                "regular_files": 1474
+              },
+              "wrapper": {
+                "logical_bytes": 170459209,
+                "regular_files": 719
+              }
+            },
+            "cache_before": {
+              "dependencies": {
+                "logical_bytes": 0,
+                "regular_files": 0
+              },
+              "whole_home": {
+                "logical_bytes": 0,
+                "regular_files": 0
+              },
+              "wrapper": {
+                "logical_bytes": 0,
+                "regular_files": 0
+              }
+            },
+            "elapsed_s": 46.412,
+            "exit": 1,
+            "label": "cold",
+            "largest_reaped_child_maxrss_kib": 512244,
+            "max_sampled_processes": 2,
+            "nominal_sample_interval_s": 0.2,
+            "readable_rss_samples": 230,
+            "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+            "sampled_tree_peak_rss_kib": 660784,
+            "utc_start": "2026-12-19T00:16:00.035+00:00"
+          },
+          "private_log_sha256": "dd8ea5bcac6a6a7efc76e3454c3c57f89a159d75c51799f623307ff249096bbb",
+          "reason": "Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "BLOCKED"
+        },
+        "offline": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "no successful preceding build or established complete cache",
+          "status": "UNTESTED"
+        },
+        "warm": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "no successful preceding build or established complete cache",
+          "status": "UNTESTED"
+        }
+      },
+      "project_manifest_sha256": "2488f88cdb0e35e17cd1b88525ef684302f0d2bdd492af461169e769a1797b6f",
+      "template": "PASS"
+    },
+    {
+      "case": "azure-1",
+      "gradle_home": "private fresh cache/azure-1",
+      "phases": {
+        "cold": {
+          "command": "./gradlew --no-daemon --console=plain clean build",
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "measurement": {
+            "cache_after": {
+              "dependencies": {
+                "logical_bytes": 16535015,
+                "regular_files": 89
+              },
+              "whole_home": {
+                "logical_bytes": 228558047,
+                "regular_files": 1474
+              },
+              "wrapper": {
+                "logical_bytes": 170459209,
+                "regular_files": 719
+              }
+            },
+            "cache_before": {
+              "dependencies": {
+                "logical_bytes": 0,
+                "regular_files": 0
+              },
+              "whole_home": {
+                "logical_bytes": 0,
+                "regular_files": 0
+              },
+              "wrapper": {
+                "logical_bytes": 0,
+                "regular_files": 0
+              }
+            },
+            "elapsed_s": 27.86,
+            "exit": 1,
+            "label": "cold",
+            "largest_reaped_child_maxrss_kib": 504504,
+            "max_sampled_processes": 2,
+            "nominal_sample_interval_s": 0.2,
+            "readable_rss_samples": 139,
+            "rss_source": "proc_stat_resident_pages_by_launch_session_and_descendants",
+            "sampled_tree_peak_rss_kib": 660464,
+            "utc_start": "2026-12-19T00:16:46.579+00:00"
+          },
+          "private_log_sha256": "2b9ec675a424f34c22eaa447c5c31e6f6ed3634931a47e3ccbb22045450c2aa7",
+          "reason": "Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "BLOCKED"
+        },
+        "offline": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "no successful preceding build or established complete cache",
+          "status": "UNTESTED"
+        },
+        "warm": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "no successful preceding build or established complete cache",
+          "status": "UNTESTED"
+        }
+      },
+      "project_manifest_sha256": "eebac03af27f4edbc0d68443d29295d1ba9a962d72ee66a1289c8cfe50e8d6c5",
+      "template": "PASS"
+    },
+    {
+      "case": "ruby-stack5",
+      "gradle_home": "private fresh cache/ruby-stack5",
+      "phases": {
+        "cold": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        },
+        "offline": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        },
+        "warm": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        }
+      },
+      "project_manifest_sha256": "fb53bfb9810f7f1d092876832b4670c51927a690acb2b8f8cf08b02de100ac6d",
+      "template": "PASS"
+    },
+    {
+      "case": "ruby-2",
+      "gradle_home": "private fresh cache/ruby-2",
+      "phases": {
+        "cold": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        },
+        "offline": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        },
+        "warm": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        }
+      },
+      "project_manifest_sha256": "2488f88cdb0e35e17cd1b88525ef684302f0d2bdd492af461169e769a1797b6f",
+      "template": "PASS"
+    },
+    {
+      "case": "azure-2",
+      "gradle_home": "private fresh cache/azure-2",
+      "phases": {
+        "cold": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        },
+        "offline": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        },
+        "warm": {
+          "inspection": {
+            "status": "UNTESTED"
+          },
+          "reason": "repeated host-level blocker: Loom CurrentPlatform.isUnixDomainSocketsSupported: SocketException: Operation not permitted",
+          "status": "UNTESTED"
+        }
+      },
+      "project_manifest_sha256": "eebac03af27f4edbc0d68443d29295d1ba9a962d72ee66a1289c8cfe50e8d6c5",
+      "template": "PASS"
+    }
+  ],
+  "rss": "A's sampled process-tree RSS in KiB",
+  "scope": "Gradle offline is not physical disconnection; inspection is not gameplay.",
+  "timestamp_utc": "2026-12-19T00:15:59.967339+00:00"
+}

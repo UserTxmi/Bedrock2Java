@@ -1,0 +1,284 @@
+{
+  "criterion": "I1-B",
+  "evidence_type": "allowlisted summary of live commands, not historical and not raw logs",
+  "source_commit": "fa116df7fdfb2ef325357de69bac20e0cb05573a",
+  "source_tree": "b4460d68d32deb32614feb38082aa81268a19564",
+  "frozen_checks": 27,
+  "lock_sha256": "532ef106df0dd7e02d4c61c0999956c08439bfbba1086de94f086fd62e1fea23",
+  "preflight": {
+    "status": "PASS",
+    "existing_host_targets": {
+      "repo_directory": 1,
+      "repo_file": 1,
+      "oracle_files": 5
+    },
+    "child": "oracle absent; both allowed files opened and read; socket creation denied",
+    "jdk_sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+    "jar_sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb",
+    "host": "Linux x86_64"
+  },
+  "environment": {
+    "system": "Linux x86_64",
+    "bwrap": "bubblewrap 0.12.0",
+    "seccomp": "libseccomp.so.2",
+    "user_namespace": "Effective: original bubblewrap child with --unshare-user successfully executed controlled preflight and CLI."
+  },
+  "commands": [
+    {
+      "command": "python3 -B build.py --cache \"$B_CACHE\" --verify",
+      "started_utc": "2026-12-19T00:08:57Z",
+      "finished_utc": "2026-12-19T00:10:21Z",
+      "exit": 0,
+      "status": "PASS",
+      "suites": {
+        "typed_domain": {
+          "checks_passed": 27,
+          "status": "PASS"
+        },
+        "parser": {
+          "checks_passed": 11,
+          "status": "PASS"
+        },
+        "descriptor": {
+          "checks_passed": 13,
+          "status": "PASS"
+        },
+        "artifact": {
+          "checks_passed": 12,
+          "status": "PASS",
+          "checks": {
+            "container-crcs": "PASS",
+            "no-duplicate-members": "PASS",
+            "executable-manifest": "PASS",
+            "java25-entrypoint": "PASS",
+            "typed-domain-included": "PASS",
+            "runtime-parser-included": "PASS",
+            "no-comparison-or-generation-libraries": "PASS",
+            "no-embedded-oracles-or-png": "PASS",
+            "no-fixture-literals-in-section-classes": "PASS",
+            "no-section-test-classes": "PASS",
+            "dependency-notices": "PASS",
+            "project-license": "PASS"
+          }
+        },
+        "black_box": {
+          "checks_passed": 28,
+          "status": "PASS",
+          "checks": {
+            "isolation-preflight": "PASS",
+            "ruby-golden": "PASS",
+            "azure-golden": "PASS",
+            "existing-empty-dir": "PASS",
+            "missing-clean": "PASS",
+            "missing-preserves": "PASS",
+            "wrong-rp-uuid": "PASS",
+            "wrong-rp-version": "PASS",
+            "traversal": "PASS",
+            "absolute-path": "PASS",
+            "escaping-link": "PASS",
+            "stack-zero": "PASS",
+            "stack-65": "PASS",
+            "stack-text": "PASS",
+            "stack-float": "PASS",
+            "stack-bool": "PASS",
+            "duplicate-key": "PASS",
+            "invalid-png": "PASS",
+            "oversized-png-dimensions": "PASS",
+            "oversized-json-input": "PASS",
+            "unknown-atlas-key": "PASS",
+            "ambiguous-item-files": "PASS",
+            "edited-missing-diagnostic": "PASS",
+            "two-writers-no-clobber": "PASS",
+            "occupied-output": "PASS",
+            "unseen-stack": "PASS",
+            "unseen-compound": "PASS",
+            "clean-path-repeat": "PASS"
+          }
+        }
+      },
+      "gradle_test_task": "SKIPPED; no JUnit engine. Counts below are actual probes."
+    },
+    {
+      "command": "python3 -B build.py --cache \"$B_CACHE\" --offline --verify",
+      "started_utc": "2026-12-19T00:10:31Z",
+      "finished_utc": "2026-12-19T00:11:04Z",
+      "exit": 0,
+      "status": "PASS",
+      "suites": {
+        "typed_domain": {
+          "checks_passed": 27,
+          "status": "PASS"
+        },
+        "parser": {
+          "checks_passed": 11,
+          "status": "PASS"
+        },
+        "descriptor": {
+          "checks_passed": 13,
+          "status": "PASS"
+        },
+        "artifact": {
+          "checks_passed": 12,
+          "status": "PASS",
+          "checks": {
+            "container-crcs": "PASS",
+            "no-duplicate-members": "PASS",
+            "executable-manifest": "PASS",
+            "java25-entrypoint": "PASS",
+            "typed-domain-included": "PASS",
+            "runtime-parser-included": "PASS",
+            "no-comparison-or-generation-libraries": "PASS",
+            "no-embedded-oracles-or-png": "PASS",
+            "no-fixture-literals-in-section-classes": "PASS",
+            "no-section-test-classes": "PASS",
+            "dependency-notices": "PASS",
+            "project-license": "PASS"
+          }
+        },
+        "black_box": {
+          "checks_passed": 28,
+          "status": "PASS",
+          "checks": {
+            "isolation-preflight": "PASS",
+            "ruby-golden": "PASS",
+            "azure-golden": "PASS",
+            "existing-empty-dir": "PASS",
+            "missing-clean": "PASS",
+            "missing-preserves": "PASS",
+            "wrong-rp-uuid": "PASS",
+            "wrong-rp-version": "PASS",
+            "traversal": "PASS",
+            "absolute-path": "PASS",
+            "escaping-link": "PASS",
+            "stack-zero": "PASS",
+            "stack-65": "PASS",
+            "stack-text": "PASS",
+            "stack-float": "PASS",
+            "stack-bool": "PASS",
+            "duplicate-key": "PASS",
+            "invalid-png": "PASS",
+            "oversized-png-dimensions": "PASS",
+            "oversized-json-input": "PASS",
+            "unknown-atlas-key": "PASS",
+            "ambiguous-item-files": "PASS",
+            "edited-missing-diagnostic": "PASS",
+            "two-writers-no-clobber": "PASS",
+            "occupied-output": "PASS",
+            "unseen-stack": "PASS",
+            "unseen-compound": "PASS",
+            "clean-path-repeat": "PASS"
+          }
+        }
+      },
+      "gradle_test_task": "SKIPPED; no JUnit engine. Counts below are actual probes."
+    },
+    {
+      "command": "python3 -B tests/r1_profile.py --jdk \"$B_JDK\" --jar \"$B_JAR\" --cases \"$CASES\"",
+      "started_utc": "2026-12-19T00:11:04Z",
+      "finished_utc": "2026-12-19T00:11:31Z",
+      "exit": 0,
+      "status": "PASS",
+      "suites": {
+        "r1_profile": {
+          "checks_passed": 42,
+          "status": "PASS",
+          "checks": {
+            "ruby-16": "PASS",
+            "azure-8": "PASS",
+            "stack-5": "PASS",
+            "stack-1": "PASS",
+            "stack-64": "PASS",
+            "stack-0": "PASS",
+            "stack-65": "PASS",
+            "name-256": "PASS",
+            "name-256-supplementary": "PASS",
+            "name-257": "PASS",
+            "name-format-zwj": "PASS",
+            "name-blank": "PASS",
+            "name-iso-control": "PASS",
+            "name-lone-surrogate": "PASS",
+            "id-160": "PASS",
+            "id-161": "PASS",
+            "segment-101": "PASS",
+            "namespace-100": "PASS",
+            "namespace-101": "PASS",
+            "reserved-namespace-and-path": "PASS",
+            "reserved-namespace-only": "PASS",
+            "reserved-with-extension": "PASS",
+            "reserved-nested": "PASS",
+            "not-reserved": "PASS",
+            "trailing-dot": "PASS",
+            "empty-segment": "PASS",
+            "png-256x256": "PASS",
+            "png-257x256": "PASS",
+            "png-256x257": "PASS",
+            "png-read-1048576-invalid-signature": "PASS",
+            "png-read-1048577": "PASS",
+            "png-256-chunks": "PASS",
+            "png-257-chunks": "PASS",
+            "png-phys-valid": "PASS",
+            "png-phys-duplicate": "PASS",
+            "png-phys-bad-unit": "PASS",
+            "png-zero-gamma": "PASS",
+            "png-invalid-srgb-intent": "PASS",
+            "png-valid-indexed": "PASS",
+            "png-indexed-no-palette": "PASS",
+            "missing-clean-and-prior-valid": "PASS",
+            "adapter-serialized-8192-vs-8193": "PASS"
+          }
+        }
+      }
+    }
+  ],
+  "pins": {
+    "java": {
+      "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+      "bytes": 141362230,
+      "status": "PASS"
+    },
+    "gradle": {
+      "sha256": "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607",
+      "bytes": 151620138,
+      "status": "PASS"
+    },
+    "jackson-annotations-2.23.jar": {
+      "sha256": "e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c",
+      "bytes": 84212,
+      "status": "PASS"
+    },
+    "jackson-core-2.23.1.jar": {
+      "sha256": "1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2",
+      "bytes": 603591,
+      "status": "PASS"
+    },
+    "jackson-databind-2.23.1.jar": {
+      "sha256": "cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14",
+      "bytes": 1724153,
+      "status": "PASS"
+    },
+    "gson-2.15.0.jar": {
+      "sha256": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d",
+      "bytes": 316396,
+      "status": "PASS"
+    },
+    "javapoet-0.24.0.jar": {
+      "sha256": "5c3e67c253150147ddd553f5ec36c5bd2febbf6d49141f7dd5871df97c73eb21",
+      "bytes": 108010,
+      "status": "PASS"
+    }
+  },
+  "jar": {
+    "bytes": 2417011,
+    "sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb",
+    "expected_sha256": "4ceef7db8b1444143247dd23e6bf96449fbc559a598a2fa6814285a953a9e0fb",
+    "status": "PASS",
+    "availability": "Private cloud build only; reconstruct from pinned sources, no public artifact."
+  },
+  "d108": "PASS",
+  "limits": [
+    "No unrestricted converter JVM, public socket listener, game run or CI run.",
+    "Bootstrap --offline denies downloads and Gradle used --offline; not evidence that the build host was physically disconnected.",
+    "Sandboxed socket-creation denial is the policy for process B, not evidence about host AF_UNIX support."
+  ],
+  "captured_at_utc": "2026-12-19T00:11:59+00:00"
+}
