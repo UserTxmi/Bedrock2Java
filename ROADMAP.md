@@ -1,6 +1,6 @@
 # Bedrock2Java roadmap
 
-Approved scope · 2026-12-18 · D91–D100. H00 accepted (D101, D129); [E01](docs/stages/01/STAGE.md) authorized (D130), not accepted. Plan only the next stage after director acceptance.
+Approved scope · 2026-12-18 · D91–D100. H00 accepted (D101, D129). On 2026-12-19 the director accepted [E01](docs/stages/01/STAGE.md) for the tested Linux x64 profile (D145). Native Windows remains a product target, not a qualified platform. E02 is next for planning; execution is not authorized by D145 or D146.
 
 
 ## H00 · Foundations

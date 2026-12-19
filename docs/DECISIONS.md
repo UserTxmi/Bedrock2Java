@@ -134,6 +134,22 @@ All entries approved. A dash identifies direct instructions. Preserve the origin
 | D128 | - | Prepare three private authenticated loopback servers for director testing. No automatic launch or acceptance of agreements. |
 | D129 | - | Close and accept [TECH-01](research/TECH-01-CLOSURE.md) within its experimental Linux scope, retaining the listed limitations. |
 | D130 | - | Start [E01](stages/01/STAGE.md): prepare and publish the common base and four branches, three manual assignments, twelve tasks by the DOT teams, progress and draft section PRs, audit and corrections. |
+| D131 | - | Authorize one private Linux control campaign for C and verified inputs. Blocked; consumed. |
+| D132 | - | Qualify the fixed isolated Loom control separately. Consumed; preserve its verified reference. |
+| D133 | - | Authorize an offline C product campaign. Supervisor blocked before builds; consumed. |
+| D134 | - | Authorize a separate offline C campaign. Inspection failed after compilation; consumed. |
+| D135 | - | Test corrected C offline. First real Lima build; independent observer failed. Consumed. |
+| D136 | - | Verify C products and editable reconstruction offline. Eight builds; consumed. |
+| D137 | - | Commission DOT 01 to coordinate experimental integration in a separate draft PR without merging. Delivered. |
+| D138 | - | Test installed conversion offline. Products built; report corrections required. Consumed. |
+| D139 | - | Refresh experimental integration with corrected section heads and report evidence. Delivered without merging. |
+| D140 | - | Verify the updated private installation, offline products and negative cases. Consumed. |
+| D141 | - | Prepare a private Linux candidate, separate rehearsal and director verification. Completed. |
+| D142 | - | Test connected provisioning. Interrupted transfer; consumed without a build. |
+| D143 | - | Diagnose four dependencies with two independent clients, without running the converter. Consumed. |
+| D144 | - | Test first connected conversion and cache reuse under bounded observation. Consumed. |
+| D145 | - | Accept and close [E01](stages/01/INTEGRATION.md) for the tested Linux x64 synthetic profile only. Retain D08 and documented limitations. No implicit merge, release or next stage. |
+| D146 | - | Consolidate the four audited PRs and one documentation PR into stage/01, then one bounded offline regression. Only on success, open a draft PR to main. No merge to main, CI, tag, release or E02. |
 
 ## ENV-01 acceptance · 2026-12-18
 
