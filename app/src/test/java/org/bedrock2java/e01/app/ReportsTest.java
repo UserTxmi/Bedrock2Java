@@ -98,6 +98,23 @@ class ReportsTest {
         assertFalse(all().contains("MANUALLY_VERIFIED"));assertTrue(all().contains(ReportPrivacy.OMITTED));
     }
 
+    @Test void redactLabelledPathsAndExplicitCredentialMarkersInValidStructuredFields() throws Exception {
+        String sample="ghp_inert_marker", harmless="token_bucket";
+        var sensitive=new Finding("ITEM-001",Severity.ERROR,"demo:"+sample,"RP/textures/items/"+sample+".png",
+                "/minecraft:item/components/"+sample,Fidelity.INVALID,"indicio42:/zona/control",
+                "Sin recurso.","Detener.","Revisar.");
+        var ordinary=new Finding("ITEM-001",Severity.ERROR,"demo:"+harmless,"BP/items/"+harmless+".json",
+                "/minecraft:item/components/minecraft:icon",Fidelity.INVALID,"Entrada normal.","Sin icono.","Detener.","Revisar.");
+        Reports.write(root,new RunReport("REJECTED",Mode.STRICT,List.of(Evidence.ANALYZED),
+                List.of(sensitive,ordinary),Map.of(),Map.of(),null,"ITEM-001"));
+        for(String n:NAMES) {
+            var out=read(n);assertFalse(out.contains(sample));assertFalse(out.contains("zona/control"));
+            assertTrue(out.contains("demo:token_bucket"));assertTrue(out.contains("BP/items/token_bucket.json"));
+        }
+        var first=model().path("findings").get(0);
+        for(String key:List.of("item","source","property","cause")) assertEquals(ReportPrivacy.OMITTED,first.path(key).asText());
+    }
+
     @Test void healthySuccessIsDeterministicAndRefusesAnOccupiedReport() throws Exception {
         RunReport ok=new RunReport("SUCCESS",Mode.STRICT,COMPILE,List.of(),Map.of("java","25"),
                 Map.of("project/README.md",HASH,JAR,HASH),JAR,"",false);

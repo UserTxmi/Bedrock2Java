@@ -14,18 +14,23 @@ final class ReportPrivacy {
             "modules", "dependencies", "texture_data", "texture_name", "resource_pack_name");
     private static final Pattern CODE = Pattern.compile("[A-Z]{2,18}-[0-9]{3}|CANCELLED");
     private static final Pattern PRIVATE = Pattern.compile(
-            "(?iu)(?:[a-z][a-z0-9+.-]*://|[a-z]:[/\\\\]|\\\\|(?<![\\p{L}\\p{N}_.:/-])/(?!\\s|$)|"
+            "(?iu)(?:[a-z][a-z0-9+.-]*://|[a-z]:[/\\\\]|\\\\|(?<![\\p{L}\\p{N}_./-])/(?!\\s|$)|"
             + "(?:password|passwd|secret|credential|contraseña|token|api[ _-]?key|authorization|bearer|"
             + "cookie|private[ _-]?key|gh[pousr]_|github_pat_|xox[baprs]-|AKIA[0-9A-Z])|"
             + "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}|[A-Za-z0-9_+/=-]{32,})");
+    // Distinguish explicit credential formats from ordinary item names such as token_bucket.
+    private static final Pattern CREDENTIAL = Pattern.compile("(?i)(?:gh[pousr]_|github_pat_|xox[baprs]-|"
+            + "glpat-|sk-(?:proj-|svcacct-)|sk_(?:live|test)_|(?:AKIA|ASIA)[A-Z0-9]{12,})");
+    static boolean credential(String s) { return s != null && CREDENTIAL.matcher(s).find(); }
     private static final Pattern COMPONENT = Pattern.compile("[A-Za-z0-9_+@$.-]{1,140}");
 
     static String code(String s) { return matches(s, CODE, 24) ? s : "IO-001"; }
-    static String item(String s) { return empty(s) ? "" : matches(s, IDENTIFIER, 97) ? s : OMITTED; }
-    static String source(String s) { return empty(s) ? "" : matches(s, SOURCE, 400) ? s : OMITTED; }
+    static String item(String s) { return empty(s) ? "" : matches(s, IDENTIFIER, 97) && !credential(s) ? s : OMITTED; }
+    static String source(String s) { return empty(s) ? "" : matches(s, SOURCE, 400) && !credential(s) ? s : OMITTED; }
 
     static String pointer(String s) {
         if (empty(s)) return "";
+        if (credential(s)) return OMITTED;
         if (matches(s, IDENTIFIER, 97) && s.startsWith("minecraft:")) return s;
         if (!matches(s, POINTER, 400)) return OMITTED;
         String first = s.substring(1).split("/", 2)[0];
@@ -34,7 +39,7 @@ final class ReportPrivacy {
 
     static String prose(String s) {
         if (empty(s)) return "";
-        if (s.length() > 1024 || PRIVATE.matcher(s).find() || s.codePoints().anyMatch(c ->
+        if (s.length() > 1024 || credential(s) || PRIVATE.matcher(s).find() || s.codePoints().anyMatch(c ->
                 Character.isISOControl(c) || Character.getType(c) == Character.FORMAT ||
                 Character.getType(c) == Character.SURROGATE || c == 0xfffe || c == 0xffff ||
                 c == 0x2028 || c == 0x2029)) return OMITTED;
@@ -42,7 +47,7 @@ final class ReportPrivacy {
     }
 
     static boolean artifact(String s) {
-        if (s == null || s.length() > 768 || !(s.startsWith("mod/") || s.startsWith("project/"))) return false;
+        if (s == null || s.length() > 768 || credential(s) || !(s.startsWith("mod/") || s.startsWith("project/"))) return false;
         String[] parts = s.split("/", -1);
         if (parts.length > 24) return false;
         for (String p : parts) {

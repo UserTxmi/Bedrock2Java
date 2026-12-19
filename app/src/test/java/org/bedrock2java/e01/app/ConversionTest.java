@@ -30,7 +30,7 @@ final class ConversionTest {
                 public void publish() { published++; }
                 public void close() {}
             };
-        }, (p,b,w) -> {}, (path, report) -> recorded.add(report), new PrintStream(OutputStream.nullOutputStream()));
+        }, (p,b,w,s) -> {}, (path, report) -> recorded.add(report), new PrintStream(OutputStream.nullOutputStream()));
     }
     private static Finding finding(String code, Severity s, Fidelity f, String pointer) {
         return new Finding(code,s,"b2j_test:ruby","BP/items/probe.json",pointer,f,"causa","impacto","acción","remedio");

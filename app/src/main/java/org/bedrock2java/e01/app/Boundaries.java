@@ -13,10 +13,11 @@ final class Boundaries {
         Snapshot snapshot(long deadlineNanos) throws IOException, InterruptedException;
         Workspace workspace(boolean offline) throws IOException;
         Path failureDirectory() throws IOException;
+        default java.util.Map<String,byte[]> verifiedOutputs() throws IOException,InterruptedException { throw new Failure("JAR-001"); }
         void publish() throws IOException;
         void close() throws IOException;
     }
-    interface Receipt { void verify(Plan plan, Built built, Workspace workspace) throws IOException; }
+    interface Receipt { void verify(Plan plan, Built built, Workspace workspace, Session session) throws IOException,InterruptedException; }
     interface ReportSink { void write(Path dir, RunReport report) throws IOException; }
 
     static final class Failure extends IOException {

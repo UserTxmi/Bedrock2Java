@@ -69,7 +69,7 @@ final class Conversion {
                 return stopped(session, command, "FAILED", all, evidence, failed.code(), 1);
             }
             if (!(outcome instanceof Built built)) throw new Failure("JAR-001");
-            receipt.verify(plan, built, workspace);
+            receipt.verify(plan, built, workspace, session);
             String status = findings.stream().anyMatch(Conversion::loss) ? "PARTIAL" : "SUCCESS";
             var report = new RunReport(status, mode, List.of(Evidence.ANALYZED, Evidence.GENERATED, Evidence.COMPILED),
                     findings, built.versions(), built.hashes(), built.jar(), "", command.offline());
@@ -84,6 +84,10 @@ final class Conversion {
             Thread.currentThread().interrupt();
             return stopped(session, command, "FAILED", findings, evidence, "CANCELLED", 130);
         } catch (IOException | RuntimeException failure) {
+            if (Thread.currentThread().isInterrupted() || failure instanceof java.io.InterruptedIOException) {
+                Thread.currentThread().interrupt();
+                return stopped(session, command, "FAILED", findings, evidence, "CANCELLED", 130);
+            }
             return stopped(session, command, "FAILED", findings, evidence, code(failure), 1);
         }
     }
@@ -168,6 +172,7 @@ final class Conversion {
     private static String safeCode(String code) {
         return code != null && code.matches("[A-Z]{2,18}-[0-9]{3}|CANCELLED") ? code : "IO-001";
     }
-    private static String code(Exception exception) { return exception instanceof Failure f ? safeCode(f.code()) : "IO-001"; }
+    private static String code(Exception exception) { return exception instanceof Failure f ? safeCode(f.code()) :
+            exception instanceof org.bedrock2java.e01.host.HostFailure h ? safeCode(h.code()) : "IO-001"; }
     private int diagnostic(String code, int exit) { err.println("Bedrock2Java: " + safeCode(code)); return exit; }
 }

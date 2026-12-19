@@ -60,7 +60,7 @@ final class Reports {
         for (String k : VERSIONS) {
             String v = r.versions().get(k);
             if (v == null) continue;
-            if (!v.matches("[0-9][A-Za-z0-9.+_-]{0,79}")) throw invalid();
+            if (!v.matches("[0-9][A-Za-z0-9.+_-]{0,79}") || ReportPrivacy.credential(v)) throw invalid();
             versions.put(k, v);
         }
         ObjectNode hashes = out.putObject("hashes");
