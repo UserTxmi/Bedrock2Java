@@ -93,7 +93,7 @@ final class ExactFindingsTest {
             checkReports(run, "SUCCESS", fs);
         }
     }
-    @Test void permissiveLossAndStrictRejectionKeepTheirExactTraces() throws Exception {
+    @Test void projectionsRetainAnyValidPrecedingTracesWhenSuppliedByThePort() throws Exception {
         Plan p = Vectors.plan("lima");
         for (Mode mode : Mode.values()) {
             boolean strict = mode == Mode.STRICT;
@@ -128,6 +128,28 @@ final class ExactFindingsTest {
         assertEquals("ANALYSIS-001", JSON.readTree(Files.readAllBytes(run.reports().resolve("report.json")))
                 .path("code").asText());
     }
+    @Test void identifierAndDisplayNamePointersCannotBeInterchanged() throws Exception {
+        Plan p = Vectors.plan("lima");
+        var fs = exact(p, false);
+        fs.set(0, finding(p, "EXACT-ID", COMPONENT + "display_name/value", Severity.INFO, Fidelity.EXACT));
+        fs.set(1, finding(p, "EXACT-NAME", ID, Severity.INFO, Fidelity.EXACT));
+        var run = run(new Ready(p, fs), Mode.STRICT);
+        assertEquals(1, run.exit()); assertEquals(0, run.calls()); assertEquals(0, run.published());
+        for (String name : List.of("report.json", "report.html", "conversion.log")) {
+            String text = Files.readString(run.reports().resolve(name));
+            assertTrue(text.contains("ANALYSIS-001"));
+            assertFalse(text.contains("EXACT-ID")); assertFalse(text.contains("EXACT-NAME"));
+        }
+        // Even a direct sink call cannot promote a mislabeled exact trace.
+        Reports.write(tmp, new RunReport("FAILED", Mode.STRICT, List.of(), fs.subList(0, 2),
+                Map.of(), Map.of(), null, "ANALYSIS-001"));
+        for (String name : List.of("report.json", "report.html", "conversion.log")) {
+            String text = Files.readString(tmp.resolve(name));
+            assertTrue(text.contains("IO-001"));
+            assertFalse(text.contains("EXACT-ID")); assertFalse(text.contains("EXACT-NAME"));
+        }
+    }
+
     @Test void renderBoundaryPreservesTheFourLiteralCodesWithoutOrchestration() throws Exception {
         var fs = exact(Vectors.plan("ruby"), false);
         Reports.write(tmp, new RunReport("SUCCESS", Mode.STRICT, List.of(), fs, Map.of(), Map.of(), null, ""));

@@ -31,7 +31,7 @@ final class ReportPage {
         if (m.has("code")) {
             String code = m.path("code").asText();
             lines.add(new Line("Diagnóstico", code));
-            lines.add(new Line("Próximo paso", advice(code,m.path("phase").asText())));
+            lines.add(new Line("Próximo paso", m.path("guidance").asText()));
         }
         lines.add(new Line("Comando con rutas de ejemplo", m.path("command").asText()));
         StringBuilder e = new StringBuilder();
@@ -45,7 +45,7 @@ final class ReportPage {
         return lines;
     }
 
-    private static List<Line> details(JsonNode f,String phase) {
+    private static List<Line> details(JsonNode f, String phase, boolean offline) {
         List<Line> lines = new ArrayList<>();
         if ("LOSS-001".equals(f.path("code").asText())) {
             lines.add(new Line("Pérdida", "El brillo del objeto no se conserva."));
@@ -56,18 +56,22 @@ final class ReportPage {
         }
         if ("WARNING".equals(f.path("severity").asText()) || "ERROR".equals(f.path("severity").asText()) ||
                 "FATAL".equals(f.path("severity").asText())) {
-            lines.add(new Line("Orientación", advice(f.path("code").asText(),phase)));
+            lines.add(new Line("Orientación", advice(f.path("code").asText(), phase, offline)));
         }
         return lines;
     }
 
     /** Human guidance is in Spanish even if an injected provider supplies its diagnostic in another language. */
-    static String advice(String code,String phase) {
+    static String advice(String code, String phase, boolean offline) {
         return switch (code) {
             case "TEXTURE-001" -> "Restaurá el PNG referenciado y comprobá que el atlas apunte a ese archivo.";
             case "TEXTURE-002" -> "Revisá el formato y la integridad del PNG según el perfil de entrada.";
             case "LOSS-001" -> "Si necesitás conservar el brillo, no uses la conversión parcial.";
-            case "CACHE-001" -> "Prepará y verificá la caché de dependencias aprobadas antes de repetir sin conexión.";
+            case "CACHE-001" -> offline
+                    ? "Con --offline, comprobá que la caché privada sea legible, íntegra y contenga las versiones fijadas. "
+                        + "Si falta una dependencia, preparala por un medio autorizado y verificá su huella antes de reintentar."
+                    : "Sin --offline, revisá los permisos y la integridad de la caché privada; verificá las versiones fijadas "
+                        + "y el acceso al repositorio aprobado. Reconectar por sí solo no corrige una caché inválida.";
             case "OUTPUT-001" -> "Elegí otro destino nuevo; no borres ni reemplaces la salida anterior.";
             case "HOST-001", "PATH-001" -> "Comprobá las capacidades del host y usá directorios compatibles. No omitas los controles.";
             case "BUILD-001" -> "Falló la compilación. Revisá la configuración y las dependencias fijadas antes de reintentar.";
@@ -100,7 +104,7 @@ final class ReportPage {
             if (m.path("findings").isEmpty()) tag(x, "p", "Sin hallazgos.");
             for (JsonNode f : m.path("findings")) {
                 x.writeStartElement("section"); tag(x, "h3", f.path("code").asText());
-                for (Line v : details(f,m.path("phase").asText())) line(x, v);
+                for (Line v : details(f, m.path("phase").asText(), m.path("offline").asBoolean())) line(x, v);
                 x.writeEndElement();
             }
             for (String key : List.of("versions", "hashes")) {
@@ -123,7 +127,7 @@ final class ReportPage {
     static String log(JsonNode m) {
         StringBuilder out = new StringBuilder("Bedrock2Java: informe de conversión\n");
         for (Line l : summary(m)) append(out, l);
-        for (JsonNode f : m.path("findings")) for (Line l : details(f,m.path("phase").asText())) append(out, l);
+        for (JsonNode f : m.path("findings")) for (Line l : details(f, m.path("phase").asText(), m.path("offline").asBoolean())) append(out, l);
         for (String key : List.of("versions", "hashes")) for (var v : m.path(key).properties()) {
             append(out, new Line(key.equals("versions") ? "Versión" : "SHA-256", v.getKey() + ": " + v.getValue().asText()));
         }

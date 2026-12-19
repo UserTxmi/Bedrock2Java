@@ -87,6 +87,19 @@ def main():
             'org.gradle.jvmargs=-Xmx1G','org.gradle.java.installations.auto-download=false']
         assert receipt[props]==sha((good/props).read_bytes())
         ok('04b editable project: all four exact properties, mod ID and verified receipt hash')
+        before=calls()
+        end(start(args(out='reordered'), 'reordered-properties'),0,'SUCCESS')
+        reordered=folder/'reordered'; reordered_report=json.loads((reordered/'report.json').read_text())
+        assert calls()==before+1 and reordered_report['status']=='SUCCESS'
+        assert sorted((good/props).read_text().splitlines())==sorted((reordered/props).read_text().splitlines())
+        assert (good/props).read_bytes()!=(reordered/props).read_bytes()
+        assert reordered_report['hashes'][props]==sha((reordered/props).read_bytes()) and M==manifest(good)
+        ok('04d reordered four-property editable project publishes through the installed launcher')
+        for scenario in ('without-name','without-daemon','without-jvmargs','without-autodownload','without-properties-file'):
+            before=calls()
+            rejected(args(out='incomplete-'+scenario),scenario,'JAR-001')
+            assert calls()==before+1 and M==manifest(good)
+            ok('04e-'+scenario+' JAR-001 exit 1; no new output; previous complete manifest unchanged')
         alternate=folder/'inputs'/'ordinary'
         shutil.copytree(folder/'inputs'/'lima',alternate)
         item=alternate/'BP/items/lima.json'; data=json.loads(item.read_text())

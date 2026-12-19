@@ -6,43 +6,62 @@ import java.io.IOException;
 import java.security.*;
 import java.util.*;
 
-/** Deliberately synthetic test-only SPI for A's independent installed-command exercises. */
+/** Scripted e01/v1 responses for the installed CLI. This SPI is never shipped or used for analysis. */
 public final class ControlAnalyzer implements Analyzer {
-    static String sha(byte[] b) { try {return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));}
-        catch (NoSuchAlgorithmException impossible){throw new IllegalStateException(impossible);} }
+    private static final String COMPONENT = "/minecraft:item/components/minecraft:";
+    private static final String ID = "/minecraft:item/description/identifier";
+    private static final String NAME = COMPONENT + "display_name/value";
+    private static final String ICON = COMPONENT + "icon/textures/default";
+    private static final String ITEM_SOURCE = "BP/items/lima.json";
+    private static final String ICON_SOURCE = "RP/textures/items/lima.png";
+
+    static String sha(byte[] b) {
+        try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)); }
+        catch (NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
+    }
+
     private static String itemId(Snapshot input) {
         try {
-            return new ObjectMapper().readTree(input.files().get("BP/items/lima.json").data())
-                    .requiredAt("/minecraft:item/description/identifier").textValue();
+            // R1 uses the same ordinary file names for its other:aux path control.
+            return new ObjectMapper().readTree(input.files().get(ITEM_SOURCE).data()).requiredAt(ID).textValue();
         } catch (IOException invalidFixture) {
             throw new IllegalArgumentException("Invalid control input.", invalidFixture);
         }
     }
+
+    private static Finding exact(Plan plan, String code, String pointer) {
+        return new Finding(code, Severity.INFO, plan.item().id(), ITEM_SOURCE, pointer, Fidelity.EXACT,
+                "Valor de prueba.", "Conservado.", "Convertir.", "Ninguno.");
+    }
+
     @Override public Analysis analyze(Snapshot input, Mode mode) {
-        if ("timeout".equals(System.getenv("E01_CONTROL_CASE"))) {
+        String scenario = Objects.toString(System.getenv("E01_CONTROL_CASE"), "");
+        if (scenario.equals("timeout")) {
             try { Thread.sleep(60000); } catch (InterruptedException done) { Thread.currentThread().interrupt(); }
         }
-        var icon = input.files().get("RP/textures/items/lima.png");
-        if(icon==null) return new Rejected(List.of(new Finding("TEXTURE-001",Severity.ERROR,"b2j_test:missing",
-            "RP/textures/items/missing.png","/minecraft:item/components/minecraft:icon",Fidelity.INVALID,
-            "Falta el icono.","No hay textura.","Detener.","Restaurar PNG.")));
-        var uuid=UUID.fromString("01eea15b-7e62-55b0-b0ba-3c867aaf677a");
-        var plan=new Plan(1,uuid,"b2j_"+uuid.toString().replace("-",""),new Item(itemId(input),"Test Lima",12),
-                new Origin("BP/items/lima.json","RP/textures/items/lima.png","icon_lima"),icon,sha(icon.data()));
-        var findings=new ArrayList<Finding>();
-        for (var trace : List.of(Map.entry("EXACT-ID", "/minecraft:item/description/identifier"),
-                Map.entry("EXACT-NAME", "/minecraft:item/components/minecraft:display_name/value"),
-                Map.entry("EXACT-STACK", "/minecraft:item/components/minecraft:max_stack_size"),
-                Map.entry("EXACT-ICON", "/minecraft:item/components/minecraft:icon/textures/default")))
-            findings.add(new Finding(trace.getKey(),Severity.INFO,plan.item().id(),plan.origin().itemSource(),trace.getValue(),
-                Fidelity.EXACT,"Valor de prueba.","Conservado.","Convertir.","Ninguno."));
-        if ("loss".equals(System.getenv("E01_CONTROL_CASE"))) {
-            boolean strict=mode==Mode.STRICT;
-            findings.add(new Finding("LOSS-001",strict?Severity.ERROR:Severity.WARNING,plan.item().id(),plan.origin().itemSource(),
-                "/minecraft:item/components/minecraft:glint",strict?Fidelity.UNSUPPORTED:Fidelity.PARTIAL,
-                "Brillo presente.","Sin brillo.","Omitir brillo.","Revisar."));
-            if(strict) return new Rejected(findings);
+        var icon = input.files().get(ICON_SOURCE);
+        if (icon == null) return new Rejected(List.of(new Finding("TEXTURE-001", Severity.ERROR,
+                "b2j_test:missing", "RP/textures/items/missing.png", ICON, Fidelity.INVALID,
+                "Falta el icono.", "No hay textura.", "Detener.", "Restaurar PNG.")));
+        String id = itemId(input);
+        if (scenario.equals("formatted-name")) return new Rejected(List.of(new Finding("ITEM-001", Severity.ERROR,
+                id, ITEM_SOURCE, NAME, Fidelity.INVALID, "Nombre con formato.", "Elemento inválido.",
+                "Detener.", "Usar texto sin formato.")));
+        var uuid = UUID.fromString("01eea15b-7e62-55b0-b0ba-3c867aaf677a");
+        var plan = new Plan(1, uuid, "b2j_" + uuid.toString().replace("-", ""), new Item(id, "Test Lima", 12),
+                new Origin(ITEM_SOURCE, ICON_SOURCE, "icon_lima"), icon, sha(icon.data()));
+        boolean swap = scenario.equals("swapped-pointers");
+        var findings = new ArrayList<>(List.of(exact(plan, "EXACT-ID", swap ? NAME : ID),
+                exact(plan, "EXACT-NAME", swap ? ID : NAME),
+                exact(plan, "EXACT-STACK", COMPONENT + "max_stack_size"), exact(plan, "EXACT-ICON", ICON)));
+        if (scenario.equals("loss")) {
+            boolean strict = mode == Mode.STRICT;
+            var loss = new Finding("LOSS-001", strict ? Severity.ERROR : Severity.WARNING, id, ITEM_SOURCE,
+                    COMPONENT + "glint", strict ? Fidelity.UNSUPPORTED : Fidelity.PARTIAL,
+                    "Brillo presente.", "Sin brillo.", "Omitir brillo.", "Revisar.");
+            if (strict) return new Rejected(List.of(loss));
+            findings.add(loss);
         }
-        return new Ready(plan,findings);
+        return new Ready(plan, findings);
     }
 }

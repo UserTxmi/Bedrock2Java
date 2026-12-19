@@ -64,6 +64,13 @@ final class Receipts {
         return values;
     }
 
+    /** Both presence and exact decoded entries are mandatory for the editable build. */
+    static void checkEditableProperties(String modId, byte[] bytes) throws IOException {
+        var expected = Map.of("archives_base_name", modId, "org.gradle.daemon", "false",
+                "org.gradle.jvmargs", "-Xmx1G", "org.gradle.java.installations.auto-download", "false");
+        need(expected.equals(uniqueProperties(bytes)));
+    }
+
     record ProjectLayout(String id, String namespace, String item, String resources) {
         ProjectLayout(Plan p) { this(p.modId(), p.item().id().split(":")[0], p.item().id().split(":")[1],
                                      "project/src/main/resources/"); }
@@ -102,12 +109,7 @@ final class Receipts {
                 need("wrapper/dists".equals(props.getProperty(k,"wrapper/dists")));
             for(String k:List.of("networkTimeout","retries","retryBackOffMs"))
                 need(props.getProperty(k,"0").matches("[0-9]{1,6}"));
-            if(files.containsKey("project/gradle.properties")) {
-                var expected=Map.of("archives_base_name",id, "org.gradle.daemon","false",
-                        "org.gradle.jvmargs","-Xmx1G", "org.gradle.java.installations.auto-download","false");
-                var gp=uniqueProperties(files.get("project/gradle.properties"));
-                for(String key:gp.stringPropertyNames()) need(gp.getProperty(key).equals(expected.get(key)));
-            }
+            checkEditableProperties(id, files.get("project/gradle.properties"));
             need("https://services.gradle.org/distributions/gradle-9.8.2-bin.zip".equals(props.getProperty("distributionUrl")) &&
                 "21bd5da2de49b642904077f38c0efdc7778e92b3ed0889392dca61b97e389607".equals(props.getProperty("distributionSha256Sum")) &&
                 "true".equals(props.getProperty("validateDistributionUrl","true")));

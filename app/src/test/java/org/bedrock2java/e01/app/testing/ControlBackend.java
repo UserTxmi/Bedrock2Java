@@ -24,6 +24,8 @@ public final class ControlBackend implements Backend {
         String key=Objects.toString(System.getenv("E01_CONTROL_CASE"),"");
         String marker=System.getenv("E01_CONTROL_MARKER");
         if(marker!=null) Files.writeString(Path.of(marker),"backend\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+        if(key.equals("cache-failure"))
+            return new Failed("CACHE-001","Control de prueba.","Control de prueba.",false);
         if(key.equals("late")) {
             Files.writeString(w.root().resolve("partial"),"not publishable");
             return new Failed("BUILD-001","Fallo sintético tardío.","Reintentar.",true);
@@ -71,7 +73,17 @@ public final class ControlBackend implements Backend {
         if(key.equals("unexpected")) out.put("project/unexpected.txt",utf("control"));
         if(key.equals("wrapper")) out.put("project/gradle/wrapper/gradle-wrapper.jar",new byte[]{42});
         String auto="org.gradle.java.installations.auto-download", daemon="org.gradle.daemon";
-        String gp="archives_base_name="+p.modId()+"\n"+daemon+"=false\norg.gradle.jvmargs=-Xmx1G\n"+auto+"=false\n";
+        // Each installed control emits a new synthetic project, never edits a previous receipt.
+        String name="archives_base_name="+p.modId(), d=daemon+"=false", heap="org.gradle.jvmargs=-Xmx1G", a=auto+"=false";
+        List<String> declarations=switch(key) {
+            case "without-name" -> List.of(d,heap,a);
+            case "without-daemon" -> List.of(name,heap,a);
+            case "without-jvmargs" -> List.of(name,d,a);
+            case "without-autodownload" -> List.of(name,d,heap);
+            case "reordered-properties" -> List.of(a,heap,name,d);
+            default -> List.of(name,d,heap,a);
+        };
+        String gp=String.join("\n",declarations)+"\n";
         gp=switch(key) {
             case "properties" -> gp+"unsupported.test=off\n";
             case "near-key" -> gp+"mod_unrecognized=false\n";
@@ -84,7 +96,8 @@ public final class ControlBackend implements Backend {
             case "conflicting-key" -> auto+"=true\n"+gp;
             default -> gp;
         };
-        out.put("project/gradle.properties",utf(key.equals("receipt-property-budget") ? "#".repeat(65537) : gp));
+        if(!key.equals("without-properties-file"))
+            out.put("project/gradle.properties",utf(key.equals("receipt-property-budget") ? "#".repeat(65537) : gp));
         if(key.equals("verification-limit")) out.put("project/README.md",new byte[(4<<20)+1]);
         String wp="project/gradle/wrapper/gradle-wrapper.properties";
         if(key.equals("wrapper-duplicate")) out.put(wp,utf(new String(out.get(wp),StandardCharsets.ISO_8859_1)+"\nvalidateDistributionUrl=true\n"));

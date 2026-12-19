@@ -74,7 +74,12 @@ final class Reports {
                     !r.jar().endsWith(".jar") || !hashes.has(r.jar())) throw invalid();
             out.put("jar", r.jar());
         }
-        if (r.code() != null && !r.code().isEmpty()) out.put("code", ReportPrivacy.code(r.code()));
+        out.put("offline", r.offline());
+        if (r.code() != null && !r.code().isEmpty()) {
+            String code = ReportPrivacy.code(r.code());
+            out.put("code", code);
+            out.put("guidance", ReportPage.advice(code, r.phase() == null ? "" : r.phase().name(), r.offline()));
+        }
         if (r.phase() != null) out.put("phase", r.phase().name());
         String command = "bedrock2java convert --input DIR_ENTRADA --output DESTINO_NUEVO --mode "
                 + r.mode().name().toLowerCase(Locale.ROOT) + (r.offline() ? " --offline" : "");

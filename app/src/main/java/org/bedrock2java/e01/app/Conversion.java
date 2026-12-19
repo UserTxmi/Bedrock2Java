@@ -26,7 +26,7 @@ final class Conversion {
         final Command cmd;
         try { cmd = Command.parse(args); }
         catch (IllegalArgumentException invalid) { err.println(USAGE); return 64; }
-        if (analyzer == null || backend == null) return diagnostic("PROVIDER-001", 1);
+        if (analyzer == null || backend == null) return diagnostic("PROVIDER-001", 1, cmd.offline());
         try {
             checkCancellation();
             try (Session session = host.open(cmd.input(), cmd.output())) {
@@ -34,9 +34,9 @@ final class Conversion {
             }
         } catch (InterruptedException cancelled) {
             Thread.currentThread().interrupt();
-            return diagnostic("CANCELLED", 130);
+            return diagnostic("CANCELLED", 130, cmd.offline());
         } catch (IOException | RuntimeException failure) {
-            return diagnostic(code(failure), 1);
+            return diagnostic(code(failure), 1, cmd.offline());
         }
     }
 
@@ -168,7 +168,7 @@ final class Conversion {
                 err.println("Informe privado junto al destino solicitado: " + name + "/report.html");
         }
         catch (IOException | RuntimeException reportUnavailable) { err.println("Informe privado no disponible."); }
-        err.println("Bedrock2Java: " + safe + ". " + ReportPage.advice(safe, phase.name()));
+        err.println("Bedrock2Java: " + safe + ". " + ReportPage.advice(safe, phase.name(), cmd.offline()));
         return exit;
     }
     private static String safeCode(String code) {
@@ -176,9 +176,9 @@ final class Conversion {
     }
     private static String code(Exception exception) { return exception instanceof Failure f ? safeCode(f.code()) :
             exception instanceof org.bedrock2java.e01.host.HostFailure h ? safeCode(h.code()) : "IO-001"; }
-    private int diagnostic(String code, int exit) {
+    private int diagnostic(String code, int exit, boolean offline) {
         String safe=safeCode(code);
-        err.println("Bedrock2Java: " + safe + ". " + ReportPage.advice(safe,""));
+        err.println("Bedrock2Java: " + safe + ". " + ReportPage.advice(safe, "", offline));
         return exit;
     }
 }
